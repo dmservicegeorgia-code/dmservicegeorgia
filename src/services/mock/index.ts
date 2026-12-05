@@ -19,7 +19,7 @@ import { slugify, uid } from '@/utils';
 import { processedToProductImage } from '@/utils/image';
 import type { DataService } from '../types';
 
-const STORAGE_KEY = 'dms:db:v3';
+const STORAGE_KEY = 'dms:db:v4';
 const LATENCY = 120;
 
 interface DB {

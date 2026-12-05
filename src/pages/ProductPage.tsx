@@ -107,7 +107,6 @@ export default function ProductPage() {
       <div className="container-x pt-6">
         <Breadcrumbs
           items={[
-            { label: 'კატალოგი', to: ROUTES.products },
             ...(category ? [{ label: category.name, to: ROUTES.category(category.slug) }] : []),
             { label: visible.name },
           ]}

@@ -91,17 +91,6 @@ export interface Paginated<T> {
   totalPages: number;
 }
 
-export interface Advantage {
-  icon: string;
-  title: string;
-  text: string;
-}
-
-export interface StatItem {
-  value: string;
-  label: string;
-}
-
 export interface SiteSettings {
   companyName: string;
   companyTagline: string;
@@ -113,19 +102,12 @@ export interface SiteSettings {
   workingHours: string;
   mapUrl: string;
   facebookUrl: string;
-  hero: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    ctaText: string;
-    bannerUrl: string;
-  };
-  about: {
+  /** "სერვისი და შეკეთება" page content. */
+  service: {
     title: string;
     text: string;
-    stats: StatItem[];
+    items: string[];
   };
-  advantages: Advantage[];
 }
 
 export interface DashboardStats {

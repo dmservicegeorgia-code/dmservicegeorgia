@@ -11,8 +11,7 @@ export default function NotFoundPage() {
         <h1 className="mt-4 text-2xl font-bold text-navy-900">გვერდი ვერ მოიძებნა</h1>
         <p className="mt-2 text-slate-600">შესაძლოა პროდუქტი წაიშალა ან ბმული არასწორია.</p>
         <div className="mt-6 flex justify-center gap-3">
-          <Link to={ROUTES.home} className="btn-ghost">მთავარი</Link>
-          <Link to={ROUTES.products} className="btn-primary">კატალოგი</Link>
+          <Link to={ROUTES.products} className="btn-primary">ყველა პროდუქცია</Link>
         </div>
       </div>
     </div>

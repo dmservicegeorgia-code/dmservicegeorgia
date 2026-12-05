@@ -73,8 +73,7 @@ const productLinks = (list) =>
     .map((p) => `<li><a href="/products/${esc(p.slug)}">${esc(p.name)} ${esc(p.model)}</a> — ${esc(p.brand)}</li>`)
     .join('')}</ul>`;
 
-const HOME = { name: 'მთავარი', path: '/' };
-const CATALOG = { name: 'კატალოგი', path: '/products' };
+const HOME = { name: 'პროდუქცია', path: '/' };
 const AVAIL = { in_stock: 'მარაგშია', on_order: 'შეკვეთით', out_of_stock: 'ამოიწურა' };
 const SCHEMA_AVAIL = {
   in_stock: 'https://schema.org/InStock',
@@ -98,22 +97,15 @@ function buildPages({ products, categories, settings }) {
   };
   const pages = [];
 
+  // Homepage = the full catalog: every category and every product link.
   pages.push({
     path: '/',
-    title: `${BRAND} — ${settings.companyTagline ?? 'ტუმბოები და სამრეწველო აღჭურვილობა'}`,
-    description: truncate(settings.hero?.subtitle ?? '', 160),
+    title: `${BRAND} — ტუმბოები, ძრავები, სერვისი ბათუმში`,
+    description: truncate(`ტუმბოები, ჭაბურღილის ძრავები, საკისრები, ელექტრო აღჭურვილობა, ტივტივები და სარწყავი მილები. ${settings.address}, ${settings.phone}.`, 160),
     ld: [org],
-    body: `<h1>${esc(settings.hero?.title ?? BRAND)}</h1><p>${esc(settings.hero?.subtitle ?? '')}</p>
-<h2>კატეგორიები</h2><ul>${categories.map((c) => `<li><a href="/category/${esc(c.slug)}">${esc(c.name)}</a> — ${esc(c.description)}</li>`).join('')}</ul>
-<h2>ახალი პროდუქცია</h2>${productLinks(newest.slice(0, 8))}`,
-  });
-
-  pages.push({
-    path: '/products',
-    title: 'პროდუქციის კატალოგი',
-    description: 'ტუმბოები, ჭაბურღილის ძრავები, საკისრები, ელექტრო აღჭურვილობა, ტივტივები და სარწყავი მილები — სრული კატალოგი ტექნიკური მახასიათებლებით.',
-    bc: [HOME, CATALOG],
-    body: `<h1>პროდუქციის კატალოგი</h1>${productLinks(newest)}`,
+    body: `<h1>ყველა პროდუქცია</h1>
+<nav aria-label="კატეგორიები"><ul>${categories.map((c) => `<li><a href="/category/${esc(c.slug)}">${esc(c.name)}</a></li>`).join('')}</ul></nav>
+${productLinks(newest)}`,
   });
 
   for (const c of categories) {
@@ -123,7 +115,7 @@ function buildPages({ products, categories, settings }) {
       title: `${c.name} — კატალოგი`,
       description: truncate(`${c.name}: ${c.description}. ${items.length} პროდუქტი მარაგში და შეკვეთით.`, 160),
       image: c.image,
-      bc: [HOME, CATALOG, { name: c.name, path: `/category/${c.slug}` }],
+      bc: [HOME, { name: c.name, path: `/category/${c.slug}` }],
       ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.name, description: c.description, url: `${SITE_URL}/category/${c.slug}` }],
       body: `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${productLinks(items)}`,
     });
@@ -142,7 +134,7 @@ function buildPages({ products, categories, settings }) {
       description: truncate(`${p.brand} ${p.model} — ${p.description}`, 160),
       image: p.images[0]?.url,
       type: 'product',
-      bc: [HOME, CATALOG, ...(c ? [{ name: c.name, path: `/category/${c.slug}` }] : []), { name: p.name, path: `/products/${p.slug}` }],
+      bc: [HOME, ...(c ? [{ name: c.name, path: `/category/${c.slug}` }] : []), { name: p.name, path: `/products/${p.slug}` }],
       ld: [
         {
           '@context': 'https://schema.org',
@@ -171,12 +163,15 @@ ${related.length ? `<h2>მსგავსი პროდუქცია</h2>${
     });
   }
 
+  const service = settings.service ?? { title: 'სერვისი და შეკეთება', text: '', items: [] };
   pages.push({
-    path: '/about',
-    title: 'ჩვენს შესახებ',
-    description: truncate(`${settings.companyName ?? BRAND} — ${settings.companyTagline ?? ''}. ${settings.about?.text ?? ''}`, 160),
-    bc: [HOME, { name: 'ჩვენს შესახებ', path: '/about' }],
-    body: `<h1>ჩვენს შესახებ</h1><p>${esc(settings.about?.text ?? '')}</p>`,
+    path: '/service',
+    title: service.title,
+    description: truncate(`${service.text} ${settings.address}, ${settings.phone}`, 160),
+    bc: [HOME, { name: service.title, path: '/service' }],
+    ld: [org],
+    body: `<h1>${esc(service.title)}</h1><p>${esc(service.text)}</p><ul>${service.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+<p><a href="tel:${esc((settings.phone ?? '').replace(/\s/g, ''))}">${esc(settings.phone)}</a></p>`,
   });
   pages.push({
     path: '/contact',
@@ -213,8 +208,7 @@ function preloads(entry) {
 }
 const ROUTE_ENTRY = (path) =>
   path.startsWith('/products/') ? 'src/pages/ProductPage.tsx'
-  : path === '/products' || path.startsWith('/category/') ? 'src/pages/CatalogPage.tsx'
-  : path === '/about' ? 'src/pages/AboutPage.tsx'
+  : path === '/service' ? 'src/pages/ServicePage.tsx'
   : path === '/contact' ? 'src/pages/ContactPage.tsx'
   : null;
 

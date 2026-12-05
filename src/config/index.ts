@@ -34,10 +34,11 @@ export const SORT_LABELS: Record<ProductSort, string> = {
 
 export const ROUTES = {
   home: '/',
-  products: '/products',
+  /** The catalog is the homepage. */
+  products: '/',
   product: (slug: string) => `/products/${slug}`,
   category: (slug: string) => `/category/${slug}`,
-  about: '/about',
+  service: '/service',
   contact: '/contact',
   admin: '/admin',
 } as const;

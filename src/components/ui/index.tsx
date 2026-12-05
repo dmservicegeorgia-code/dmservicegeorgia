@@ -111,7 +111,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
         <li>
           <Link to="/" className="inline-flex items-center gap-1 hover:text-navy-700">
             <Home className="h-3.5 w-3.5" aria-hidden />
-            <span>მთავარი</span>
+            <span>პროდუქცია</span>
           </Link>
         </li>
         {items.map((c, i) => (

@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { AVAILABILITY_LABELS, PAGE_SIZE, ROUTES, SORT_LABELS } from '@/config';
+import { Search, X } from 'lucide-react';
+import { PAGE_SIZE, ROUTES, SORT_LABELS } from '@/config';
 import { useCategories, useDebounce, useQuery, useSeo } from '@/hooks';
-import type { Availability, Paginated, ProductSort, ProductSummary } from '@/types';
+import type { Paginated, ProductSort, ProductSummary } from '@/types';
 import { cn } from '@/utils';
-import { Breadcrumbs, EmptyState, Pagination } from '@/components/ui';
+import { EmptyState, Pagination } from '@/components/ui';
 import { ProductGrid } from '@/components/product/ProductGrid';
 import NotFoundPage from './NotFoundPage';
 
 const SORTS = Object.keys(SORT_LABELS) as ProductSort[];
-const AVAILS = Object.keys(AVAILABILITY_LABELS) as Availability[];
 
 export default function CatalogPage() {
   const { slug } = useParams();
@@ -21,8 +20,6 @@ export default function CatalogPage() {
   const q = params.get('q') ?? '';
   const sortParam = params.get('sort') as ProductSort | null;
   const sort: ProductSort = sortParam && SORTS.includes(sortParam) ? sortParam : 'newest';
-  const availParam = params.get('stock') as Availability | null;
-  const availability = availParam && AVAILS.includes(availParam) ? availParam : undefined;
   const page = Math.max(1, Number(params.get('page')) || 1);
 
   // local input state → debounced → URL (keeps typing smooth, avoids request per keystroke)
@@ -48,14 +45,14 @@ export default function CatalogPage() {
   const waitingForCategory = !!slug && !category;
   const key = waitingForCategory
     ? null
-    : `products:${JSON.stringify({ c: category?.id, q, sort, availability, page })}`;
+    : `products:${JSON.stringify({ c: category?.id, q, sort, page })}`;
   const { data, loading, error, refetch } = useQuery<Paginated<ProductSummary>>(key, (api) =>
-    api.products.list({ categoryId: category?.id, search: q || undefined, sort, availability, page, pageSize: PAGE_SIZE }),
+    api.products.list({ categoryId: category?.id, search: q || undefined, sort, page, pageSize: PAGE_SIZE }),
   );
 
-  const title = category ? category.name : q ? `ძებნა: „${q}“` : 'პროდუქციის კატალოგი';
+  const title = category ? category.name : q ? `ძებნა: „${q}“` : 'ყველა პროდუქცია';
   useSeo({
-    title: category ? `${category.name} — ფასები და მოდელები` : 'პროდუქციის კატალოგი',
+    title: category ? `${category.name} — ფასები და მოდელები` : 'DM Service Georgia — ტუმბოები, ძრავები, სერვისი ბათუმში',
     description: category
       ? `${category.name}: ${category.description}. იხილეთ მოდელები, ტექნიკური მახასიათებლები და შეუკვეთეთ WhatsApp-ით.`
       : 'ტუმბოები, ჭაბურღილის ძრავები, საკისრები, ელექტრო აღჭურვილობა და სარწყავი სისტემები — სრული კატალოგი ტექნიკური მახასიათებლებით.',
@@ -67,9 +64,8 @@ export default function CatalogPage() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'მთავარი', item: '/' },
-            { '@type': 'ListItem', position: 2, name: 'კატალოგი', item: ROUTES.products },
-            { '@type': 'ListItem', position: 3, name: category.name },
+            { '@type': 'ListItem', position: 1, name: 'პროდუქცია', item: '/' },
+            { '@type': 'ListItem', position: 2, name: category.name },
           ],
         }
       : undefined,
@@ -77,45 +73,35 @@ export default function CatalogPage() {
 
   if (slug && !catLoading && categories && !category) return <NotFoundPage />;
 
-  const hasFilters = !!(q || availability);
+  const hasFilters = !!q;
   const changePage = (p: number) => {
     update({ page: String(p) }, false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="pb-20">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="container-x py-6 sm:py-8">
-          <Breadcrumbs
-            items={category ? [{ label: 'კატალოგი', to: ROUTES.products }, { label: category.name }] : [{ label: 'კატალოგი' }]}
-          />
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{title}</h1>
-          {category && <p className="mt-1 max-w-2xl text-slate-600">{category.description}</p>}
-        </div>
-      </div>
-
-      <div className="container-x mt-6 grid gap-8 lg:grid-cols-[250px_1fr]">
+    <div className="pb-16">
+      <div className="container-x mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
         {/* Sidebar */}
         <aside className="hidden lg:block" aria-label="კატეგორიები">
-          <div className="sticky top-32 space-y-1 rounded-2xl bg-white p-3 shadow-card ring-1 ring-slate-900/5">
+          <div className="sticky top-24 space-y-1 rounded-2xl bg-white p-3 shadow-card ring-1 ring-slate-900/5">
             <Link
               to={{ pathname: ROUTES.products, search: q ? `?q=${encodeURIComponent(q)}` : '' }}
               className={cn('flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold', !slug ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-slate-50')}
             >
-              ყველა პროდუქტი
+              ყველა პროდუქცია
             </Link>
             {categories?.map((c) => (
               <Link
                 key={c.id}
                 to={ROUTES.category(c.slug)}
                 className={cn(
-                  'flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium',
+                  'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium',
                   c.slug === slug ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-slate-50',
                 )}
               >
                 {c.name}
-                <span className={cn('text-xs', c.slug === slug ? 'text-navy-200' : 'text-slate-400')}>{c.productCount}</span>
+                <span className={cn('shrink-0 text-xs', c.slug === slug ? 'text-navy-200' : 'text-slate-400')}>{c.productCount}</span>
               </Link>
             ))}
           </div>
@@ -138,33 +124,31 @@ export default function CatalogPage() {
             ))}
           </div>
 
-          {/* Toolbar */}
-          <div className="mb-5 flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-card ring-1 ring-slate-900/5 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
-              <label htmlFor="cat-search" className="sr-only">ძებნა კატალოგში</label>
-              <input
-                id="cat-search"
-                type="search"
-                value={term}
-                onChange={(e) => setTerm(e.target.value)}
-                placeholder="სახელი, მოდელი ან ბრენდი…"
-                className="input pl-10"
-              />
-            </div>
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <h1 className="flex-1 text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+              {title}
+              <span className="ml-2 align-middle text-sm font-medium text-slate-500" aria-live="polite">
+                {data ? `${data.total}` : ''}
+              </span>
+            </h1>
             <div className="flex gap-2">
-              <label className="sr-only" htmlFor="cat-stock">მარაგი</label>
-              <select
-                id="cat-stock"
-                value={availability ?? ''}
-                onChange={(e) => update({ stock: e.target.value || null })}
-                className="input w-auto pr-8"
-              >
-                <option value="">ყველა სტატუსი</option>
-                {AVAILS.map((a) => (
-                  <option key={a} value={a}>{AVAILABILITY_LABELS[a]}</option>
-                ))}
-              </select>
+              <div className="relative flex-1 sm:w-64 sm:flex-none">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
+                <label htmlFor="cat-search" className="sr-only">ძებნა</label>
+                <input
+                  id="cat-search"
+                  type="search"
+                  value={term}
+                  onChange={(e) => setTerm(e.target.value)}
+                  placeholder="ძებნა…"
+                  className="input pl-10"
+                />
+                {hasFilters && (
+                  <button type="button" onClick={() => { setTerm(''); update({ q: null }); }} className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-slate-500 hover:bg-slate-100" aria-label="ძებნის გასუფთავება">
+                    <X className="h-4 w-4" aria-hidden />
+                  </button>
+                )}
+              </div>
               <label className="sr-only" htmlFor="cat-sort">სორტირება</label>
               <select id="cat-sort" value={sort} onChange={(e) => update({ sort: e.target.value === 'newest' ? null : e.target.value })} className="input w-auto pr-8">
                 {SORTS.map((s) => (
@@ -174,22 +158,12 @@ export default function CatalogPage() {
             </div>
           </div>
 
-          <div className="mb-4 flex min-h-6 flex-wrap items-center gap-2 text-sm text-slate-500">
-            <SlidersHorizontal className="h-4 w-4" aria-hidden />
-            <span aria-live="polite">{data ? `ნაპოვნია ${data.total} პროდუქტი` : 'იტვირთება…'}</span>
-            {hasFilters && (
-              <button type="button" onClick={() => { setTerm(''); update({ q: null, stock: null }); }} className="ml-2 inline-flex items-center gap-1 rounded-full bg-slate-200/70 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200">
-                <X className="h-3 w-3" aria-hidden /> ფილტრის გასუფთავება
-              </button>
-            )}
-          </div>
-
           {error ? (
             <EmptyState title="მონაცემები ვერ ჩაიტვირთა" text={error} action={<button className="btn-primary" onClick={refetch}>თავიდან ცდა</button>} />
           ) : data && data.items.length === 0 && !loading ? (
             <EmptyState
               title="პროდუქტი ვერ მოიძებნა"
-              text="სცადეთ სხვა საძიებო სიტყვა ან შეცვალეთ ფილტრი. ასევე შეგიძლიათ დაგვიკავშირდეთ — მოვიძიებთ შეკვეთით."
+              text="სცადეთ სხვა სიტყვა ან დაგვიკავშირდით — მოვიძიებთ შეკვეთით."
               action={<Link to={ROUTES.products} className="btn-primary">ყველა პროდუქტი</Link>}
             />
           ) : (
