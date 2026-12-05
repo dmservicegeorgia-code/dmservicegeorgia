@@ -25,3 +25,17 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Google Translate (only active after a visitor picks EN/RU): hide its top bar,
+   tooltips and hover highlights so the site looks the same in every language. */
+.gt-active body { top: 0 !important; position: static !important; }
+.gt-active .skiptranslate > iframe,
+.gt-active iframe.skiptranslate,
+.gt-active .goog-te-banner-frame,
+.gt-active #goog-gt-tt,
+.gt-active .goog-te-balloon-frame,
+.gt-active .VIpgJd-ZVi9od-ORHb-OEVmcd,
+.gt-active .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.gt-active .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
+.gt-active .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+.gt-active font { background: none !important; box-shadow: none !important; }

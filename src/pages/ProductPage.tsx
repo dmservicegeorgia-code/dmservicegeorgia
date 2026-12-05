@@ -118,7 +118,7 @@ export default function ProductPage() {
 
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-aqua-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-aqua-800">{visible.brand}</span>
+            <span translate="no" className="notranslate rounded-full bg-aqua-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-aqua-800">{visible.brand}</span>
             <AvailabilityBadge value={visible.availability} />
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-[2rem]">{visible.name}</h1>

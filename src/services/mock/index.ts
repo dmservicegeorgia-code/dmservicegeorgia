@@ -209,6 +209,15 @@ export function createMockService(): DataService {
         await wait(null);
       },
 
+      async removeMany(ids) {
+        const d = await load();
+        const drop = new Set(ids);
+        const before = d.products.length;
+        d.products = d.products.filter((p) => !drop.has(p.id));
+        persist();
+        return wait(before - d.products.length);
+      },
+
       async duplicate(id) {
         const d = await load();
         const src = d.products.find((p) => p.id === id) ?? notFound();
@@ -334,6 +343,8 @@ export function createMockService(): DataService {
           r.onerror = () => reject(r.error);
           r.readAsDataURL(blob);
         }),
+      usage: async () => null,
+      cleanup: async () => ({ removed: 0, freedBytes: 0 }),
     },
   };
 }

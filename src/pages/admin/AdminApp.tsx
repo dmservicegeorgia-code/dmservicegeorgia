@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { ExternalLink, FolderTree, LayoutDashboard, Menu, Package, PlusCircle, Settings, X } from 'lucide-react';
-import { ROUTES } from '@/config';
+import { ExternalLink, FolderTree, LayoutDashboard, LogOut, Menu, Package, PlusCircle, Settings, X } from 'lucide-react';
+import { DATA_SOURCE, ROUTES } from '@/config';
+import { invalidate } from '@/services';
 import { useSeo } from '@/hooks';
 import { cn } from '@/utils';
 import { LogoMark } from '@/components/layout/Logo';
@@ -13,6 +14,7 @@ const ProductsList = lazy(() => import('./ProductsList'));
 const ProductForm = lazy(() => import('./ProductForm'));
 const Categories = lazy(() => import('./Categories'));
 const SettingsPage = lazy(() => import('./SettingsPage'));
+const AdminLogin = lazy(() => import('./AdminLogin'));
 
 const NAV = [
   { to: '/admin', label: 'დაფა', icon: LayoutDashboard, end: true },
@@ -58,10 +60,21 @@ function AdminLayout() {
           </NavLink>
         ))}
       </nav>
-      <div className="m-4 rounded-xl bg-white/5 p-3 text-xs text-navy-300 ring-1 ring-inset ring-white/10">
-        <p className="font-semibold text-amber-300">დემო რეჟიმი</p>
-        <p className="mt-1">მონაცემები ინახება მხოლოდ ამ ბრაუზერში. Supabase-ის დაკავშირება — შემდეგ ეტაპზე.</p>
-      </div>
+      {DATA_SOURCE === 'mock' ? (
+        <div className="m-4 rounded-xl bg-white/5 p-3 text-xs text-navy-300 ring-1 ring-inset ring-white/10">
+          <p className="font-semibold text-amber-300">დემო რეჟიმი</p>
+          <p className="mt-1">მონაცემები ინახება მხოლოდ ამ ბრაუზერში.</p>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => import('@/services/supabase/auth').then((m) => m.signOut())}
+          className="mx-4 mb-1 mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-navy-200 hover:bg-white/5 hover:text-white"
+        >
+          <LogOut className="h-4 w-4" aria-hidden />
+          გასვლა
+        </button>
+      )}
       <a href={ROUTES.home} target="_blank" rel="noopener noreferrer" className="mx-4 mb-5 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-navy-200 hover:bg-white/5 hover:text-white">
         <ExternalLink className="h-4 w-4" aria-hidden />
         საიტის ნახვა
@@ -95,20 +108,53 @@ function AdminLayout() {
   );
 }
 
+/** With Supabase, the admin panel requires a signed-in admin (RLS enforces it server-side too). */
+function AuthGate({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<'loading' | 'out' | 'in'>(DATA_SOURCE === 'supabase' ? 'loading' : 'in');
+  useEffect(() => {
+    if (DATA_SOURCE !== 'supabase') return;
+    let unsub: (() => void) | undefined;
+    let alive = true;
+    import('@/services/supabase/auth').then(async (m) => {
+      const s = await m.getSession();
+      if (alive) setState(s ? 'in' : 'out');
+      unsub = await m.onAuthChange((sess) => {
+        invalidate(); // drop cached reads made with the previous session
+        setState(sess ? 'in' : 'out');
+      });
+    });
+    return () => {
+      alive = false;
+      unsub?.();
+    };
+  }, []);
+  if (state === 'loading') return <PageLoader />;
+  if (state === 'out') {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <AdminLogin />
+      </Suspense>
+    );
+  }
+  return <>{children}</>;
+}
+
 export default function AdminApp() {
   return (
-    <FeedbackProvider>
-      <Routes>
-        <Route element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="products" element={<ProductsList />} />
-          <Route path="products/new" element={<ProductForm />} />
-          <Route path="products/:id" element={<ProductForm />} />
-          <Route path="categories" element={<Categories />} />
-          <Route path="settings" element={<SettingsPage />} />
-          <Route path="*" element={<p className="text-slate-500">გვერდი ვერ მოიძებნა</p>} />
-        </Route>
-      </Routes>
-    </FeedbackProvider>
+    <AuthGate>
+      <FeedbackProvider>
+        <Routes>
+          <Route element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="products" element={<ProductsList />} />
+            <Route path="products/new" element={<ProductForm />} />
+            <Route path="products/:id" element={<ProductForm />} />
+            <Route path="categories" element={<Categories />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="*" element={<p className="text-slate-500">გვერდი ვერ მოიძებნა</p>} />
+          </Route>
+        </Routes>
+      </FeedbackProvider>
+    </AuthGate>
   );
 }

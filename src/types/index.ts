@@ -16,9 +16,9 @@ export interface CategoryWithCount extends Category {
 
 export interface ProductImage {
   id: string;
-  /** Full-size image (max ~1600px). */
+  /** Full-size image (≤1280px, ≤200 KB). */
   url: string;
-  /** Small thumbnail (~480px) used in cards & lists. */
+  /** Small thumbnail (≤400px, ≤30 KB) used in cards & lists. */
   thumb: string;
   width: number;
   height: number;

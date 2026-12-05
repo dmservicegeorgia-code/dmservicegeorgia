@@ -10,34 +10,54 @@
 // index.html) and React renders the interactive page, so there is no layout
 // shift; crawlers that don't execute JS still get full, equivalent content.
 //
-// Data source: the mock seed today. When Supabase is connected, set
-// SUPABASE_URL + SUPABASE_ANON_KEY at build time and the same script reads
-// published rows over the REST API (anon key, RLS read-only).
+// Data source: with VITE_DATA_SOURCE=supabase (+ VITE_SUPABASE_URL and
+// VITE_SUPABASE_ANON_KEY) it reads published rows over the REST API with the
+// anon key (RLS read-only); otherwise it uses the mock seed.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const SITE_URL = (process.env.VITE_SITE_URL ?? 'https://dmservice.ge').replace(/\/$/, '');
 const BRAND = 'DM Service Georgia';
 
 /* ------------------------------ data ------------------------------ */
+function loadEnvFiles() {
+  const out = {};
+  for (const f of ['.env', '.env.local', '.env.production', '.env.production.local']) {
+    try {
+      for (const line of readFileSync(join(root, f), 'utf8').split('\n')) {
+        const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+        if (m) out[m[1]] = m[2];
+      }
+    } catch {
+      /* file not present */
+    }
+  }
+  return out;
+}
+// Same env files Vite reads (real environment variables win, e.g. on Vercel).
+const ENV = { ...loadEnvFiles(), ...process.env };
+const SITE_URL = (ENV.VITE_SITE_URL ?? 'https://dmservice.ge').replace(/\/$/, '');
+
 async function loadData() {
-  const { SUPABASE_URL, SUPABASE_ANON_KEY } = process.env;
-  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+  const env = ENV;
+  const SUPABASE_URL = (env.VITE_SUPABASE_URL ?? env.SUPABASE_URL ?? '').replace(/\/$/, '');
+  const SUPABASE_ANON_KEY = env.VITE_SUPABASE_ANON_KEY ?? env.SUPABASE_ANON_KEY;
+  if (env.VITE_DATA_SOURCE === 'supabase' && SUPABASE_URL && SUPABASE_ANON_KEY) {
     const get = async (path) => {
       const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
       });
-      if (!r.ok) throw new Error(`Supabase ${path}: ${r.status}`);
+      if (!r.ok) throw new Error(`Supabase ${path}: ${r.status} ${await r.text()}`);
       return r.json();
     };
     const [products, categories, [settings]] = await Promise.all([
-      get('products_public?select=*'),
-      get('categories_public?select=*'),
-      get('settings?select=data&limit=1').then((rows) => rows.map((r) => r.data)),
+      get('products?select=id,slug,name,model,brand,categoryId:category_id,description,images,specs,availability,price,published,createdAt:created_at,updatedAt:updated_at&published=is.true&order=created_at.desc'),
+      get('categories?select=id,slug,name,description,image,order:sort_order&order=sort_order.asc'),
+      get('settings?select=data&id=eq.1').then((rows) => rows.map((r) => r.data)),
     ]);
+    console.log(`prerender data: Supabase (${products.length} products)`);
     return { products, categories, settings };
   }
   const seed = (f) => JSON.parse(readFileSync(join(root, 'src/mock/seed', f), 'utf8'));
@@ -189,7 +209,7 @@ ${related.length ? `<h2>მსგავსი პროდუქცია</h2>${
 // browser up front which chunks the page will import (from Vite's manifest).
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 const DATA_ENTRIES =
-  (process.env.VITE_DATA_SOURCE ?? 'mock') === 'mock'
+  (ENV.VITE_DATA_SOURCE ?? 'mock') === 'mock'
     ? ['src/services/mock/index.ts', 'src/mock/seed/products.json', 'src/mock/seed/categories.json']
     : [];
 function preloads(entry) {

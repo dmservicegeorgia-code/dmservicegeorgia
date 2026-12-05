@@ -42,8 +42,12 @@ function validate(f: ProductInput, priceText: string): Errors {
   const e: Errors = {};
   if (!f.name.trim()) e.name = 'შეიყვანეთ პროდუქტის დასახელება';
   else if (f.name.trim().length < 3) e.name = 'დასახელება ძალიან მოკლეა';
+  else if (f.name.length > 200) e.name = 'მაქსიმუმ 200 სიმბოლო';
   if (!f.model.trim()) e.model = 'შეიყვანეთ მოდელი';
+  else if (f.model.length > 100) e.model = 'მაქსიმუმ 100 სიმბოლო';
   if (!f.brand.trim()) e.brand = 'შეიყვანეთ ბრენდი ან მწარმოებელი';
+  else if (f.brand.length > 100) e.brand = 'მაქსიმუმ 100 სიმბოლო';
+  if (f.description.length > 5000) e.description = `აღწერა ძალიან გრძელია (${f.description.length}/5000)`;
   if (!f.categoryId) e.categoryId = 'აირჩიეთ კატეგორია';
   if (priceText.trim() && (Number.isNaN(Number(priceText.replace(',', '.'))) || Number(priceText.replace(',', '.')) < 0))
     e.price = 'ფასი უნდა იყოს დადებითი რიცხვი';
@@ -285,7 +289,9 @@ export default function ProductForm() {
                 value={form.description}
                 onChange={(e) => set('description', e.target.value)}
                 placeholder="პროდუქტის დანიშნულება, უპირატესობები, გამოყენების სფერო…"
-                hint={`${form.description.length} სიმბოლო · Google-ში ჩანს პირველი ~160 სიმბოლო`}
+                maxLength={5000}
+                error={errors.description}
+                hint={`${form.description.length}/5000 სიმბოლო · Google-ში ჩანს პირველი ~160 სიმბოლო`}
               />
             </div>
           </Panel>

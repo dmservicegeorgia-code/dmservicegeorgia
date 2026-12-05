@@ -30,29 +30,51 @@ async function loadBitmap(file: Blob): Promise<ImageBitmap | HTMLImageElement> {
   }
 }
 
-function resize(
-  source: ImageBitmap | HTMLImageElement,
-  max: number,
-  quality: number,
-): Promise<{ blob: Blob; width: number; height: number }> {
-  const scale = Math.min(1, max / Math.max(source.width, source.height));
-  const width = Math.round(source.width * scale);
-  const height = Math.round(source.height * scale);
+function draw(source: ImageBitmap | HTMLImageElement, width: number, height: number, opaque: boolean): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('სურათის დამუშავება ვერ მოხერხდა');
+  if (opaque) {
+    // JPEG has no alpha: paint white instead of letting transparency turn black.
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, height);
+  }
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, 0, 0, width, height);
-  const type = canEncodeWebp() ? 'image/webp' : 'image/jpeg';
+  return canvas;
+}
+
+function encode(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob> {
   return new Promise((resolve, reject) =>
-    canvas.toBlob(
-      (blob) => (blob ? resolve({ blob, width, height }) : reject(new Error('სურათის შეკუმშვა ვერ მოხერხდა'))),
-      type,
-      quality,
-    ),
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('სურათის შეკუმშვა ვერ მოხერხდა'))), type, quality),
   );
+}
+
+/**
+ * Re-encodes the image until it fits `maxBytes`: first lowers quality
+ * (0.82 → 0.5), then shrinks dimensions by 15% and tries again. Re-drawing on a
+ * canvas also strips EXIF/GPS metadata.
+ */
+async function fit(
+  source: ImageBitmap | HTMLImageElement,
+  maxSide: number,
+  maxBytes: number,
+): Promise<{ blob: Blob; width: number; height: number }> {
+  const type = canEncodeWebp() ? 'image/webp' : 'image/jpeg';
+  let scale = Math.min(1, maxSide / Math.max(source.width, source.height));
+  for (let round = 0; round < 8; round++) {
+    const width = Math.max(1, Math.round(source.width * scale));
+    const height = Math.max(1, Math.round(source.height * scale));
+    const canvas = draw(source, width, height, type === 'image/jpeg');
+    for (let q = 0.82; q >= 0.5; q -= 0.08) {
+      const blob = await encode(canvas, type, q);
+      if (blob.size <= maxBytes) return { blob, width, height };
+    }
+    scale *= 0.85;
+  }
+  throw new Error('სურათის საკმარისად შეკუმშვა ვერ მოხერხდა');
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -71,19 +93,35 @@ export interface ProcessedImage {
   height: number;
 }
 
+async function decode(file: File): Promise<ImageBitmap | HTMLImageElement> {
+  if (!file.type.startsWith('image/')) throw new Error(`${file.name}: ფაილი არ არის სურათი`);
+  if (file.size > IMAGE_LIMITS.maxInputBytes) throw new Error(`${file.name}: ფაილი ძალიან დიდია (მაქს. 50 MB)`);
+  return loadBitmap(file);
+}
+
 /**
- * Compresses an uploaded file in the browser before upload: a WebP (or JPEG
- * fallback) full image capped at 1600px and a 480px thumbnail. This keeps
- * Supabase Storage usage and egress low.
+ * Product photo: full image ≤1280px and ≤200 KB + thumbnail ≤400px and ≤30 KB
+ * (WebP, JPEG fallback). Cards and lists only ever load the thumbnail.
  */
 export async function processImage(file: File): Promise<ProcessedImage> {
-  if (!file.type.startsWith('image/')) throw new Error(`${file.name}: ფაილი არ არის სურათი`);
-  if (file.size > IMAGE_LIMITS.maxInputBytes) throw new Error(`${file.name}: ფაილი ძალიან დიდია (მაქს. 15 MB)`);
-  const bmp = await loadBitmap(file);
-  const full = await resize(bmp, IMAGE_LIMITS.fullMax, IMAGE_LIMITS.quality);
-  const thumb = await resize(bmp, IMAGE_LIMITS.thumbMax, IMAGE_LIMITS.thumbQuality);
-  if ('close' in bmp) bmp.close();
-  return { full: full.blob, thumb: thumb.blob, width: full.width, height: full.height };
+  const bmp = await decode(file);
+  try {
+    const full = await fit(bmp, IMAGE_LIMITS.fullMax, IMAGE_LIMITS.fullMaxBytes);
+    const thumb = await fit(bmp, IMAGE_LIMITS.thumbMax, IMAGE_LIMITS.thumbMaxBytes);
+    return { full: full.blob, thumb: thumb.blob, width: full.width, height: full.height };
+  } finally {
+    if ('close' in bmp) bmp.close();
+  }
+}
+
+/** Logo / category image: one file ≤800px and ≤100 KB (WebP keeps transparency). */
+export async function processAsset(file: File): Promise<Blob> {
+  const bmp = await decode(file);
+  try {
+    return (await fit(bmp, IMAGE_LIMITS.assetMax, IMAGE_LIMITS.assetMaxBytes)).blob;
+  } finally {
+    if ('close' in bmp) bmp.close();
+  }
 }
 
 /** Prototype-only: inline the processed image as data URLs (mock storage). */

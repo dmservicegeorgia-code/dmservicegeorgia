@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Loader2, RotateCcw, Save } from 'lucide-react';
+import { HardDrive, Loader2, RotateCcw, Save, Sparkles } from 'lucide-react';
 import { DATA_SOURCE } from '@/config';
 import { useQuery } from '@/hooks';
-import { invalidate } from '@/services';
+import { getApi, invalidate, type StorageUsage } from '@/services';
 import type { SiteSettings } from '@/types';
 import { cn, errorMessage, whatsappHref } from '@/utils';
+import { formatBytes } from '@/utils/image';
 import { Skeleton } from '@/components/ui';
 import { PageHeader, Panel, TextArea, TextField } from '@/components/admin/fields';
 import { useConfirm, useToast } from '@/components/admin/feedback';
@@ -27,6 +28,56 @@ function validate(s: SiteSettings): Record<string, string> {
   if (s.email && !/^\S+@\S+\.\S+$/.test(s.email)) e.email = 'ელ. ფოსტა არასწორია';
   if (!s.service.title.trim()) e.serviceTitle = 'შეიყვანეთ სათაური';
   return e;
+}
+
+/** Supabase Storage usage vs the free-plan quota, plus a one-click orphan cleanup. */
+function StoragePanel() {
+  const [usage, setUsage] = useState<StorageUsage | null>(null);
+  const [busy, setBusy] = useState(false);
+  const toast = useToast();
+  const refresh = () => getApi().then((api) => api.storage.usage()).then(setUsage).catch(() => setUsage(null));
+  useEffect(() => {
+    refresh();
+  }, []);
+
+  const clean = async () => {
+    setBusy(true);
+    try {
+      const api = await getApi();
+      const r = await api.storage.cleanup();
+      toast.success(r.removed ? `წაიშალა ${r.removed} ფაილი (${formatBytes(r.freedBytes)})` : 'ზედმეტი ფაილი არ მოიძებნა');
+      await refresh();
+    } catch (err) {
+      toast.error(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const pct = usage ? Math.min(100, (usage.bytes / usage.quota) * 100) : 0;
+  return (
+    <div className="mt-10 rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-900/5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <HardDrive className="mt-0.5 h-5 w-5 text-navy-700" aria-hidden />
+          <div>
+            <p className="font-semibold text-navy-900">ფოტოების საცავი</p>
+            <p className="text-sm text-slate-500">
+              {usage ? `${formatBytes(usage.bytes)} / ${formatBytes(usage.quota)} · ${usage.files} ფაილი` : 'იტვირთება…'}
+            </p>
+          </div>
+        </div>
+        <button type="button" className="btn-ghost" onClick={clean} disabled={busy}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
+          გამოუყენებელი ფოტოების წაშლა
+        </button>
+      </div>
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+        <div className={cn('h-full rounded-full', pct > 85 ? 'bg-red-500' : pct > 60 ? 'bg-amber-500' : 'bg-aqua-500')} style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-2 text-xs text-slate-500">ფოტოები ავტომატურად იკუმშება ≤200 KB-მდე. წაშლილი და შეცვლილი ფოტოები საცავიდან ავტომატურად იშლება.</p>
+    </div>
+  );
 }
 
 export default function SettingsPage() {
@@ -185,6 +236,8 @@ export default function SettingsPage() {
           <AssetUpload label="ლოგო (ჰორიზონტალური, გამჭვირვალე ფონით)" value={s.logoUrl} onChange={(v) => set('logoUrl', v)} folder="branding" aspect="aspect-[4/1]" />
         </Panel>
       )}
+
+      {DATA_SOURCE === 'supabase' && <StoragePanel />}
 
       {DATA_SOURCE === 'mock' && (
         <div className="mt-10 flex flex-col items-start justify-between gap-3 rounded-2xl border border-dashed border-slate-300 p-5 sm:flex-row sm:items-center">

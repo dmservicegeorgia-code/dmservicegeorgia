@@ -4,6 +4,7 @@ import { Menu, Phone, X } from 'lucide-react';
 import { ROUTES } from '@/config';
 import { useSettings } from '@/hooks';
 import { cn, telHref } from '@/utils';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
 const NAV = [
@@ -46,14 +47,16 @@ export function Header() {
           ))}
         </nav>
 
-        <a href={telHref(s.phone)} className="btn-primary ml-auto hidden h-10 whitespace-nowrap px-4 sm:inline-flex md:ml-2">
+        <LanguageSwitcher className="ml-auto md:ml-3" />
+
+        <a href={telHref(s.phone)} className="btn-primary notranslate hidden h-10 whitespace-nowrap px-4 lg:inline-flex" translate="no">
           <Phone className="h-4 w-4" aria-hidden />
           {s.phone}
         </a>
 
         <button
           type="button"
-          className="ml-auto grid h-11 w-11 place-items-center rounded-xl text-navy-800 hover:bg-slate-100 sm:ml-0 md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-xl text-navy-800 hover:bg-slate-100 md:hidden"
           aria-label={open ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}

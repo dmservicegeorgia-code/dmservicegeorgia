@@ -21,8 +21,8 @@ export const ProductCard = memo(function ProductCard({ product: p, categoryName,
           <Img
             src={p.image.thumb}
             alt={p.image.alt || `${p.name} ${p.model}`}
-            width={480}
-            height={480}
+            width={400}
+            height={400}
             sizes="(min-width:1280px) 280px, (min-width:640px) 33vw, 50vw"
             priority={priority}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
@@ -38,7 +38,7 @@ export const ProductCard = memo(function ProductCard({ product: p, categoryName,
       </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="mb-1 flex min-w-0 items-center gap-2 text-xs font-medium text-slate-500">
-          <span className="truncate whitespace-nowrap font-semibold uppercase tracking-wide text-aqua-700">{p.brand}</span>
+          <span translate="no" className="notranslate truncate whitespace-nowrap font-semibold uppercase tracking-wide text-aqua-700">{p.brand}</span>
           {categoryName && (
             <>
               <span className="hidden text-slate-300 sm:inline">•</span>

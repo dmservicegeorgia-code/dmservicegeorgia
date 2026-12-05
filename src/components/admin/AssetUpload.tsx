@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import { getApi } from '@/services';
 import { cn, errorMessage } from '@/utils';
-import { processImage } from '@/utils/image';
+import { processAsset } from '@/utils/image';
 import { useToast } from './feedback';
 
 /** Single image field (logo, banner, category cover) with compression + preview. */
@@ -30,9 +30,9 @@ export function AssetUpload({
   const pick = async (file: File) => {
     setBusy(true);
     try {
-      const processed = await processImage(file);
+      const blob = await processAsset(file);
       const api = await getApi();
-      onChange(await api.storage.uploadAsset(processed.full, folder));
+      onChange(await api.storage.uploadAsset(blob, folder));
     } catch (e) {
       toast.error(errorMessage(e));
     } finally {

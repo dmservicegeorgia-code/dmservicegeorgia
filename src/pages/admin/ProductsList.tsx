@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Copy, ExternalLink, Eye, EyeOff, Pencil, PlusCircle, Search, Star, Trash2 } from 'lucide-react';
+import { Copy, ExternalLink, Eye, EyeOff, Loader2, Pencil, PlusCircle, Search, Star, Trash2, X } from 'lucide-react';
 import { ADMIN_PAGE_SIZE, AVAILABILITY_LABELS, ROUTES } from '@/config';
 import { useCategories, useDebounce, useQuery } from '@/hooks';
 import type { Availability, Paginated, ProductSummary } from '@/types';
@@ -21,6 +21,8 @@ export default function ProductsList() {
   const stock = (params.get('stock') as Availability) || '';
   const page = Math.max(1, Number(params.get('page')) || 1);
   const [busy, setBusy] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
   const toast = useToast();
   const confirm = useConfirm();
   const navigate = useNavigate();
@@ -48,6 +50,52 @@ export default function ProductsList() {
     }),
   );
 
+  const pageIds = data?.items.map((p) => p.id) ?? [];
+  const selectedOnPage = pageIds.filter((id) => selected.has(id)).length;
+  const allOnPage = pageIds.length > 0 && selectedOnPage === pageIds.length;
+  const headerBox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (headerBox.current) headerBox.current.indeterminate = selectedOnPage > 0 && !allOnPage;
+  }, [selectedOnPage, allOnPage]);
+
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const togglePage = () =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      for (const id of pageIds) {
+        if (allOnPage) next.delete(id);
+        else next.add(id);
+      }
+      return next;
+    });
+
+  const removeSelected = async () => {
+    const ids = [...selected];
+    const yes = await confirm({
+      title: 'მონიშნული პროდუქტების წაშლა',
+      text: `ნამდვილად გსურთ ${ids.length} პროდუქტის წაშლა? მათი ფოტოებიც წაიშლება. ეს მოქმედება შეუქცევადია.`,
+      confirmText: `წაშლა (${ids.length})`,
+      danger: true,
+    });
+    if (!yes) return;
+    setBulkBusy(true);
+    try {
+      const n = await mutate((api) => api.products.removeMany(ids), ['products']);
+      setSelected(new Set());
+      toast.success(`წაიშალა ${n} პროდუქტი`);
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
   const run = async (id: string, fn: () => Promise<unknown>, ok: string) => {
     setBusy(id);
     try {
@@ -70,7 +118,14 @@ export default function ProductsList() {
       confirmText: 'წაშლა',
       danger: true,
     });
-    if (yes) await run(p.id, () => mutate((api) => api.products.remove(p.id), ['products']), 'პროდუქტი წაიშალა');
+    if (yes) {
+      await run(p.id, () => mutate((api) => api.products.remove(p.id), ['products']), 'პროდუქტი წაიშალა');
+      setSelected((prev) => {
+        const next = new Set(prev);
+        next.delete(p.id);
+        return next;
+      });
+    }
   };
 
   const duplicate = (p: ProductSummary) =>
@@ -129,6 +184,19 @@ export default function ProductsList() {
         </select>
       </div>
 
+      {selected.size > 0 && (
+        <div className="sticky top-14 z-20 mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-navy-900 px-4 py-3 text-sm text-white shadow-lift lg:top-2">
+          <span className="font-semibold">მონიშნულია: {selected.size}</span>
+          <button type="button" onClick={() => setSelected(new Set())} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-navy-200 hover:bg-white/10 hover:text-white">
+            <X className="h-4 w-4" aria-hidden /> მონიშვნის გაუქმება
+          </button>
+          <button type="button" onClick={removeSelected} disabled={bulkBusy} className="btn-danger ml-auto py-2">
+            {bulkBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Trash2 className="h-4 w-4" aria-hidden />}
+            წაშლა ({selected.size})
+          </button>
+        </div>
+      )}
+
       {error && <p className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
 
       {data && data.items.length === 0 ? (
@@ -143,6 +211,17 @@ export default function ProductsList() {
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
+                  <th className="w-10 py-3 pl-4">
+                    <input
+                      ref={headerBox}
+                      type="checkbox"
+                      checked={allOnPage}
+                      onChange={togglePage}
+                      disabled={!pageIds.length}
+                      aria-label="გვერდზე ყველას მონიშვნა"
+                      className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-navy-800"
+                    />
+                  </th>
                   <th className="px-4 py-3">პროდუქტი</th>
                   <th className="px-4 py-3">კატეგორია</th>
                   <th className="px-4 py-3">ფასი</th>
@@ -156,13 +235,29 @@ export default function ProductsList() {
                 {!data && loading
                   ? Array.from({ length: 8 }, (_, i) => (
                       <tr key={i}>
-                        <td className="px-4 py-3" colSpan={7}>
+                        <td className="px-4 py-3" colSpan={8}>
                           <Skeleton className="h-11 w-full" />
                         </td>
                       </tr>
                     ))
                   : data?.items.map((p) => (
-                      <tr key={p.id} className={cn('transition hover:bg-slate-50/70', busy === p.id && 'pointer-events-none opacity-50')}>
+                      <tr
+                        key={p.id}
+                        className={cn(
+                          'transition hover:bg-slate-50/70',
+                          selected.has(p.id) && 'bg-aqua-50/60 hover:bg-aqua-50',
+                          (busy === p.id || (bulkBusy && selected.has(p.id))) && 'pointer-events-none opacity-50',
+                        )}
+                      >
+                        <td className="w-10 py-3 pl-4">
+                          <input
+                            type="checkbox"
+                            checked={selected.has(p.id)}
+                            onChange={() => toggle(p.id)}
+                            aria-label={`მონიშვნა: ${p.name}`}
+                            className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-navy-800"
+                          />
+                        </td>
                         <td className="px-4 py-3">
                           <Link to={`/admin/products/${p.id}`} className="flex items-center gap-3">
                             {p.image ? (

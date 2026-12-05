@@ -30,7 +30,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
         <>
           <LogoMark className="h-10 w-10 shrink-0" />
           <span className="leading-tight">
-            <span className={cn('block text-[15px] font-extrabold tracking-tight', light ? 'text-white' : 'text-navy-900')}>
+            <span translate="no" className={cn('notranslate block text-[15px] font-extrabold tracking-tight', light ? 'text-white' : 'text-navy-900')}>
               {s.companyName}
             </span>
             <span className={cn('block text-[11px] font-medium', light ? 'text-navy-200' : 'text-slate-500')}>

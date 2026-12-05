@@ -18,7 +18,7 @@ interface Pending {
 
 /**
  * Product image manager:
- *  1. pick / drop files → compressed in-browser (WebP, 1600px + 480px thumb)
+ *  1. pick / drop files → compressed in-browser to ≤200 KB (WebP, 1280px + 400px thumb)
  *  2. preview with before/after size, then confirm upload
  *  3. reorder (drag & drop or arrows), set main image, delete
  */
