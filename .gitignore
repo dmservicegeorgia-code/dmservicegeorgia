@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log
+
+# private photos (business card contains bank details)
+*.jpeg
+*.jpg
+!public/**/*.jpg
+!public/**/*.jpeg

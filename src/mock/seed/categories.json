@@ -1,0 +1,66 @@
+[
+ {
+  "id": "cat-pumps",
+  "slug": "pumps",
+  "name": "ტუმბოები",
+  "description": "ზედაპირული ცენტრიდანული, თვითშემწოვი და საყოფაცხოვრებო ტუმბოები",
+  "image": "/img/products/surface-blue.svg",
+  "order": 0
+ },
+ {
+  "id": "cat-bearings",
+  "slug": "bearings",
+  "name": "საკისრები",
+  "description": "ბურთულოვანი და როლიკური საკისრები ტუმბოებისა და ძრავებისთვის",
+  "image": "/img/products/bearing-steel.svg",
+  "order": 1
+ },
+ {
+  "id": "cat-vertical-pumps",
+  "slug": "vertical-pumps",
+  "name": "ვერტიკალური ტუმბოები",
+  "description": "მრავალსაფეხურიანი ვერტიკალური ტუმბოები მაღალი წნევისთვის",
+  "image": "/img/products/vertical-red.svg",
+  "order": 2
+ },
+ {
+  "id": "cat-electrical",
+  "slug": "electrical",
+  "name": "ელექტროობა",
+  "description": "მართვის პანელები, კაბელები, დაცვის ავტომატიკა",
+  "image": "/img/products/panel-navy.svg",
+  "order": 3
+ },
+ {
+  "id": "cat-float-switches",
+  "slug": "float-switches",
+  "name": "ტივტივები",
+  "description": "დონის რეგულატორები რეზერვუარებისა და ჭებისთვის",
+  "image": "/img/products/float-orange.svg",
+  "order": 4
+ },
+ {
+  "id": "cat-irrigation-pipes",
+  "slug": "irrigation-pipes",
+  "name": "სარწყავი მილები",
+  "description": "წვეთოვანი და PE მილები სარწყავი სისტემებისთვის",
+  "image": "/img/products/pipe-green.svg",
+  "order": 5
+ },
+ {
+  "id": "cat-borehole-motors",
+  "slug": "borehole-motors",
+  "name": "ჭაბურღილის ძრავები",
+  "description": "ჩასაძირი ძრავები 4\" და 6\" ჭაბურღილის ტუმბოებისთვის",
+  "image": "/img/products/motor-blue.svg",
+  "order": 6
+ },
+ {
+  "id": "cat-misc",
+  "slug": "misc",
+  "name": "სხვადასხვა",
+  "description": "ჰიდროფორები, მანომეტრები და აქსესუარები",
+  "image": "/img/products/tank-blue.svg",
+  "order": 7
+ }
+]

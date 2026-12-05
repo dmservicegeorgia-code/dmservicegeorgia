@@ -1,0 +1,4954 @@
+[
+ {
+  "id": "p-0001",
+  "slug": "pedrollo-pkm-60",
+  "name": "ზედაპირული ვორტექსული ტუმბო Pedrollo",
+  "model": "PKm 60",
+  "brand": "Pedrollo",
+  "categoryId": "cat-pumps",
+  "description": "Pedrollo PKm 60 — საიმედო ზედაპირული ვორტექსული ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-red-0",
+    "url": "/img/products/surface-red.svg",
+    "thumb": "/img/products/surface-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ზედაპირული ვორტექსული ტუმბო Pedrollo PKm 60"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ზედაპირული ვორტექსული ტუმბო Pedrollo PKm 60"
+   },
+   {
+    "id": "img-gauge-red-2",
+    "url": "/img/products/gauge-red.svg",
+    "thumb": "/img/products/gauge-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ზედაპირული ვორტექსული ტუმბო Pedrollo PKm 60"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-1-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.37",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-2",
+    "name": "ნომინალური დენი",
+    "value": "2.6",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-1-6",
+    "name": "მაქს. წარმადობა",
+    "value": "40",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-1-7",
+    "name": "მაქს. დაწნევა",
+    "value": "38",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-1-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-1-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-1-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 189,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-28T07:12:00.000Z",
+  "updatedAt": "2026-11-28T07:12:00.000Z"
+ },
+ {
+  "id": "p-0002",
+  "slug": "pedrollo-jswm-2cx",
+  "name": "თვითშემწოვი ჭავლური ტუმბო Pedrollo",
+  "model": "JSWm 2CX",
+  "brand": "Pedrollo",
+  "categoryId": "cat-pumps",
+  "description": "Pedrollo JSWm 2CX — საიმედო თვითშემწოვი ჭავლური ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-red-0",
+    "url": "/img/products/surface-red.svg",
+    "thumb": "/img/products/surface-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო Pedrollo JSWm 2CX"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო Pedrollo JSWm 2CX"
+   },
+   {
+    "id": "img-gauge-red-2",
+    "url": "/img/products/gauge-red.svg",
+    "thumb": "/img/products/gauge-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო Pedrollo JSWm 2CX"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-2-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-2",
+    "name": "ნომინალური დენი",
+    "value": "7.2",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-2-6",
+    "name": "მაქს. წარმადობა",
+    "value": "80",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-2-7",
+    "name": "მაქს. დაწნევა",
+    "value": "52",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-2-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-2-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-2-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 465,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-26T14:24:00.000Z",
+  "updatedAt": "2026-11-26T14:24:00.000Z"
+ },
+ {
+  "id": "p-0003",
+  "slug": "dab-jet-102-m",
+  "name": "თვითშემწოვი ჭავლური ტუმბო DAB",
+  "model": "JET 102 M",
+  "brand": "DAB",
+  "categoryId": "cat-pumps",
+  "description": "DAB JET 102 M — საიმედო თვითშემწოვი ჭავლური ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-green-0",
+    "url": "/img/products/surface-green.svg",
+    "thumb": "/img/products/surface-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო DAB JET 102 M"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო DAB JET 102 M"
+   },
+   {
+    "id": "img-gauge-green-2",
+    "url": "/img/products/gauge-green.svg",
+    "thumb": "/img/products/gauge-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ჭავლური ტუმბო DAB JET 102 M"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-3-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.75",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-2",
+    "name": "ნომინალური დენი",
+    "value": "4.9",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2800",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-3-6",
+    "name": "მაქს. წარმადობა",
+    "value": "50",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-3-7",
+    "name": "მაქს. დაწნევა",
+    "value": "45",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-3-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-3-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-3-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 389,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-24T21:36:00.000Z",
+  "updatedAt": "2026-11-24T21:36:00.000Z"
+ },
+ {
+  "id": "p-0004",
+  "slug": "grundfos-cm-3-5",
+  "name": "ჰორიზონტალური მრავალსაფეხურიანი ტუმბო Grundfos",
+  "model": "CM 3-5",
+  "brand": "Grundfos",
+  "categoryId": "cat-pumps",
+  "description": "Grundfos CM 3-5 — საიმედო ჰორიზონტალური მრავალსაფეხურიანი ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-steel-0",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰორიზონტალური მრავალსაფეხურიანი ტუმბო Grundfos CM 3-5"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰორიზონტალური მრავალსაფეხურიანი ტუმბო Grundfos CM 3-5"
+   },
+   {
+    "id": "img-gauge-steel-2",
+    "url": "/img/products/gauge-steel.svg",
+    "thumb": "/img/products/gauge-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰორიზონტალური მრავალსაფეხურიანი ტუმბო Grundfos CM 3-5"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-4-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.7",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "230",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-2",
+    "name": "ნომინალური დენი",
+    "value": "3.5",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-4-6",
+    "name": "მაქს. წარმადობა",
+    "value": "70",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-4-7",
+    "name": "მაქს. დაწნევა",
+    "value": "48",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-4-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-4-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-4-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 820,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-23T04:48:00.000Z",
+  "updatedAt": "2026-11-23T04:48:00.000Z"
+ },
+ {
+  "id": "p-0005",
+  "slug": "leo-xkj-1104sa",
+  "name": "თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით Leo",
+  "model": "XKJ-1104SA",
+  "brand": "Leo",
+  "categoryId": "cat-pumps",
+  "description": "Leo XKJ-1104SA — საიმედო თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-blue-0",
+    "url": "/img/products/surface-blue.svg",
+    "thumb": "/img/products/surface-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით Leo XKJ-1104SA"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით Leo XKJ-1104SA"
+   },
+   {
+    "id": "img-gauge-blue-2",
+    "url": "/img/products/gauge-blue.svg",
+    "thumb": "/img/products/gauge-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით Leo XKJ-1104SA"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-5-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-2",
+    "name": "ნომინალური დენი",
+    "value": "5.6",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-5-6",
+    "name": "მაქს. წარმადობა",
+    "value": "60",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-5-7",
+    "name": "მაქს. დაწნევა",
+    "value": "50",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-5-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-5-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-5-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 310,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-21T12:00:00.000Z",
+  "updatedAt": "2026-11-21T12:00:00.000Z"
+ },
+ {
+  "id": "p-0006",
+  "slug": "calpeda-nm-32-16a",
+  "name": "ცენტრიდანული მონობლოკ ტუმბო Calpeda",
+  "model": "NM 32/16A",
+  "brand": "Calpeda",
+  "categoryId": "cat-pumps",
+  "description": "Calpeda NM 32/16A — საიმედო ცენტრიდანული მონობლოკ ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-blue-0",
+    "url": "/img/products/surface-blue.svg",
+    "thumb": "/img/products/surface-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული მონობლოკ ტუმბო Calpeda NM 32/16A"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული მონობლოკ ტუმბო Calpeda NM 32/16A"
+   },
+   {
+    "id": "img-gauge-blue-2",
+    "url": "/img/products/gauge-blue.svg",
+    "thumb": "/img/products/gauge-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული მონობლოკ ტუმბო Calpeda NM 32/16A"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-6-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "3",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-2",
+    "name": "ნომინალური დენი",
+    "value": "6.4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-5",
+    "name": "ფაზა",
+    "value": "სამფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-6-6",
+    "name": "მაქს. წარმადობა",
+    "value": "330",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-6-7",
+    "name": "მაქს. დაწნევა",
+    "value": "36",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-6-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-6-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-6-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1450,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-19T19:12:00.000Z",
+  "updatedAt": "2026-11-19T19:12:00.000Z"
+ },
+ {
+  "id": "p-0007",
+  "slug": "wilo-initial-jet-4-4",
+  "name": "საყოფაცხოვრებო ჭავლური ტუმბო Wilo",
+  "model": "Initial JET 4-4",
+  "brand": "Wilo",
+  "categoryId": "cat-pumps",
+  "description": "Wilo Initial JET 4-4 — საიმედო საყოფაცხოვრებო ჭავლური ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-navy-0",
+    "url": "/img/products/surface-navy.svg",
+    "thumb": "/img/products/surface-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "საყოფაცხოვრებო ჭავლური ტუმბო Wilo Initial JET 4-4"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "საყოფაცხოვრებო ჭავლური ტუმბო Wilo Initial JET 4-4"
+   },
+   {
+    "id": "img-gauge-navy-2",
+    "url": "/img/products/gauge-navy.svg",
+    "thumb": "/img/products/gauge-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "საყოფაცხოვრებო ჭავლური ტუმბო Wilo Initial JET 4-4"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-7-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.8",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "230",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-2",
+    "name": "ნომინალური დენი",
+    "value": "3.8",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-7-6",
+    "name": "მაქს. წარმადობა",
+    "value": "75",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-7-7",
+    "name": "მაქს. დაწნევა",
+    "value": "44",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-7-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-7-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-7-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "on_order",
+  "price": null,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-18T02:24:00.000Z",
+  "updatedAt": "2026-11-18T02:24:00.000Z"
+ },
+ {
+  "id": "p-0008",
+  "slug": "pedrollo-cpm-158",
+  "name": "ცენტრიდანული ტუმბო Pedrollo",
+  "model": "CPm 158",
+  "brand": "Pedrollo",
+  "categoryId": "cat-pumps",
+  "description": "Pedrollo CPm 158 — საიმედო ცენტრიდანული ტუმბო საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-red-0",
+    "url": "/img/products/surface-red.svg",
+    "thumb": "/img/products/surface-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო Pedrollo CPm 158"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო Pedrollo CPm 158"
+   },
+   {
+    "id": "img-gauge-red-2",
+    "url": "/img/products/gauge-red.svg",
+    "thumb": "/img/products/gauge-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო Pedrollo CPm 158"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-8-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.75",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-2",
+    "name": "ნომინალური დენი",
+    "value": "4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-8-6",
+    "name": "მაქს. წარმადობა",
+    "value": "90",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-8-7",
+    "name": "მაქს. დაწნევა",
+    "value": "33.5",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-8-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-8-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-8-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 345,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-16T09:36:00.000Z",
+  "updatedAt": "2026-11-16T09:36:00.000Z"
+ },
+ {
+  "id": "p-0009",
+  "slug": "leo-acm110b2",
+  "name": "ცენტრიდანული ტუმბო თუჯის კორპუსით Leo",
+  "model": "ACm110B2",
+  "brand": "Leo",
+  "categoryId": "cat-pumps",
+  "description": "Leo ACm110B2 — საიმედო ცენტრიდანული ტუმბო თუჯის კორპუსით საცხოვრებელი სახლების, აგარაკებისა და მცირე მეურნეობების წყალმომარაგებისთვის. გამოირჩევა მაღალი ეფექტურობით, ხმაურის დაბალი დონით და ხანგრძლივი მომსახურების ვადით. შესაფერისია სუფთა წყლის გადასატუმბად, ჰიდროფორთან ერთად ავტომატური სისტემის ასაწყობად და ბაღის მორწყვისთვის.",
+  "images": [
+   {
+    "id": "img-surface-blue-0",
+    "url": "/img/products/surface-blue.svg",
+    "thumb": "/img/products/surface-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო თუჯის კორპუსით Leo ACm110B2"
+   },
+   {
+    "id": "img-surface-steel-1",
+    "url": "/img/products/surface-steel.svg",
+    "thumb": "/img/products/surface-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო თუჯის კორპუსით Leo ACm110B2"
+   },
+   {
+    "id": "img-gauge-blue-2",
+    "url": "/img/products/gauge-blue.svg",
+    "thumb": "/img/products/gauge-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ცენტრიდანული ტუმბო თუჯის კორპუსით Leo ACm110B2"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-9-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-2",
+    "name": "ნომინალური დენი",
+    "value": "6.5",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-5",
+    "name": "ფაზა",
+    "value": "ერთფაზიანი",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-9-6",
+    "name": "მაქს. წარმადობა",
+    "value": "115",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-9-7",
+    "name": "მაქს. დაწნევა",
+    "value": "31",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-9-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "1\" / 1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-9-9",
+    "name": "დაცვის კლასი",
+    "value": "IP44",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-9-10",
+    "name": "წყლის მაქს. ტემპერატურა",
+    "value": "60",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 275,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-14T16:48:00.000Z",
+  "updatedAt": "2026-11-14T16:48:00.000Z"
+ },
+ {
+  "id": "p-0010",
+  "slug": "grundfos-cr-5-10",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos",
+  "model": "CR 5-10",
+  "brand": "Grundfos",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Grundfos CR 5-10 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-steel-0",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CR 5-10"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CR 5-10"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CR 5-10"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-10-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "2.2",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-10-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-10-2",
+    "name": "ნომინალური დენი",
+    "value": "4.6",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-10-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-10-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-10-5",
+    "name": "მაქს. წარმადობა",
+    "value": "5",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-10-6",
+    "name": "მაქს. დაწნევა",
+    "value": "80",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-10-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "10",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-10-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-10-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 3250,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-13T00:00:00.000Z",
+  "updatedAt": "2026-11-13T00:00:00.000Z"
+ },
+ {
+  "id": "p-0011",
+  "slug": "grundfos-crn-10-6",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos",
+  "model": "CRN 10-6",
+  "brand": "Grundfos",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Grundfos CRN 10-6 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-steel-0",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CRN 10-6"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CRN 10-6"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Grundfos CRN 10-6"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-11-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "3",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-11-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-11-2",
+    "name": "ნომინალური დენი",
+    "value": "6.1",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-11-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-11-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-11-5",
+    "name": "მაქს. წარმადობა",
+    "value": "10",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-11-6",
+    "name": "მაქს. დაწნევა",
+    "value": "72",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-11-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "9",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-11-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-11-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 4980,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-11T07:12:00.000Z",
+  "updatedAt": "2026-11-11T07:12:00.000Z"
+ },
+ {
+  "id": "p-0012",
+  "slug": "dab-kvc-35-80-m",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო DAB",
+  "model": "KVC 35/80 M",
+  "brand": "DAB",
+  "categoryId": "cat-vertical-pumps",
+  "description": "DAB KVC 35/80 M არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-green-0",
+    "url": "/img/products/vertical-green.svg",
+    "thumb": "/img/products/vertical-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო DAB KVC 35/80 M"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო DAB KVC 35/80 M"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო DAB KVC 35/80 M"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-12-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-12-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-12-2",
+    "name": "ნომინალური დენი",
+    "value": "7",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-12-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-12-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-12-5",
+    "name": "მაქს. წარმადობა",
+    "value": "4.8",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-12-6",
+    "name": "მაქს. დაწნევა",
+    "value": "75",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-12-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "9",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-12-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-12-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1280,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-09T14:24:00.000Z",
+  "updatedAt": "2026-11-09T14:24:00.000Z"
+ },
+ {
+  "id": "p-0013",
+  "slug": "pedrollo-mkm-5-6",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Pedrollo",
+  "model": "MKm 5/6",
+  "brand": "Pedrollo",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Pedrollo MKm 5/6 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-red-0",
+    "url": "/img/products/vertical-red.svg",
+    "thumb": "/img/products/vertical-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Pedrollo MKm 5/6"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Pedrollo MKm 5/6"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Pedrollo MKm 5/6"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-13-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-13-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-13-2",
+    "name": "ნომინალური დენი",
+    "value": "6.8",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-13-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-13-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-13-5",
+    "name": "მაქს. წარმადობა",
+    "value": "6",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-13-6",
+    "name": "მაქს. დაწნევა",
+    "value": "62",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-13-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "8",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-13-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-13-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1190,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-07T21:36:00.000Z",
+  "updatedAt": "2026-11-07T21:36:00.000Z"
+ },
+ {
+  "id": "p-0014",
+  "slug": "wilo-mvi-806",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Wilo",
+  "model": "MVI 806",
+  "brand": "Wilo",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Wilo MVI 806 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-red-0",
+    "url": "/img/products/vertical-red.svg",
+    "thumb": "/img/products/vertical-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Wilo MVI 806"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Wilo MVI 806"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Wilo MVI 806"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-14-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "2.2",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-14-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-14-2",
+    "name": "ნომინალური დენი",
+    "value": "4.8",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-14-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-14-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-14-5",
+    "name": "მაქს. წარმადობა",
+    "value": "8",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-14-6",
+    "name": "მაქს. დაწნევა",
+    "value": "68",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-14-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "9",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-14-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-14-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 2780,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-06T04:48:00.000Z",
+  "updatedAt": "2026-11-06T04:48:00.000Z"
+ },
+ {
+  "id": "p-0015",
+  "slug": "leo-lvr-4-10",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Leo",
+  "model": "LVR 4-10",
+  "brand": "Leo",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Leo LVR 4-10 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-blue-0",
+    "url": "/img/products/vertical-blue.svg",
+    "thumb": "/img/products/vertical-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Leo LVR 4-10"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Leo LVR 4-10"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Leo LVR 4-10"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-15-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.5",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-15-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-15-2",
+    "name": "ნომინალური დენი",
+    "value": "3.4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-15-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-15-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-15-5",
+    "name": "მაქს. წარმადობა",
+    "value": "4",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-15-6",
+    "name": "მაქს. დაწნევა",
+    "value": "85",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-15-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "11",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-15-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-15-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1640,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-04T12:00:00.000Z",
+  "updatedAt": "2026-11-04T12:00:00.000Z"
+ },
+ {
+  "id": "p-0016",
+  "slug": "calpeda-mxv-25-212",
+  "name": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Calpeda",
+  "model": "MXV 25-212",
+  "brand": "Calpeda",
+  "categoryId": "cat-vertical-pumps",
+  "description": "Calpeda MXV 25-212 არის ვერტიკალური მრავალსაფეხურიანი ცენტრიდანული ტუმბო უჟანგავი ფოლადის სამუშაო ნაწილებით. გამოიყენება წნევის ასამაღლებელ სადგურებში, სამრეწველო ციკლებში, სარწყავ სისტემებსა და მრავალსართულიანი შენობების წყალმომარაგებაში. კომპაქტური კონსტრუქცია იკავებს მცირე ფართობს და ადვილად ემსახურება.",
+  "images": [
+   {
+    "id": "img-vertical-blue-0",
+    "url": "/img/products/vertical-blue.svg",
+    "thumb": "/img/products/vertical-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Calpeda MXV 25-212"
+   },
+   {
+    "id": "img-vertical-steel-1",
+    "url": "/img/products/vertical-steel.svg",
+    "thumb": "/img/products/vertical-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Calpeda MXV 25-212"
+   },
+   {
+    "id": "img-panel-navy-2",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ვერტიკალური მრავალსაფეხურიანი ტუმბო Calpeda MXV 25-212"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-16-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.9",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-16-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-16-2",
+    "name": "ნომინალური დენი",
+    "value": "5.2",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-16-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2900",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-16-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-16-5",
+    "name": "მაქს. წარმადობა",
+    "value": "3.6",
+    "unit": "მ³/სთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-16-6",
+    "name": "მაქს. დაწნევა",
+    "value": "55",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-16-7",
+    "name": "საფეხურების რაოდენობა",
+    "value": "7",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-16-8",
+    "name": "შემავალი / გამავალი დიამეტრი",
+    "value": "DN32 / DN32",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-16-9",
+    "name": "სამუშაო ნაწილების მასალა",
+    "value": "AISI 304",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "on_order",
+  "price": null,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-11-02T19:12:00.000Z",
+  "updatedAt": "2026-11-02T19:12:00.000Z"
+ },
+ {
+  "id": "p-0017",
+  "slug": "franklin-electric-4-2w-0-75kw",
+  "name": "ჩასაძირი ძრავა 4\" Franklin Electric",
+  "model": "4\" 2W 0.75kW",
+  "brand": "Franklin Electric",
+  "categoryId": "cat-borehole-motors",
+  "description": "Franklin Electric 4\" 2W 0.75kW — 4 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-blue-0",
+    "url": "/img/products/motor-blue.svg",
+    "thumb": "/img/products/motor-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 2W 0.75kW"
+   },
+   {
+    "id": "img-borehole-blue-1",
+    "url": "/img/products/borehole-blue.svg",
+    "thumb": "/img/products/borehole-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 2W 0.75kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 2W 0.75kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-17-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.75",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-17-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-17-2",
+    "name": "ნომინალური დენი",
+    "value": "5.9",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-17-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-17-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-17-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "4\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-17-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-17-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-17-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "150",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-17-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 980,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-11-01T02:24:00.000Z",
+  "updatedAt": "2026-11-01T02:24:00.000Z"
+ },
+ {
+  "id": "p-0018",
+  "slug": "franklin-electric-4-3w-1-5kw",
+  "name": "ჩასაძირი ძრავა 4\" Franklin Electric",
+  "model": "4\" 3W 1.5kW",
+  "brand": "Franklin Electric",
+  "categoryId": "cat-borehole-motors",
+  "description": "Franklin Electric 4\" 3W 1.5kW — 4 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-blue-0",
+    "url": "/img/products/motor-blue.svg",
+    "thumb": "/img/products/motor-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 3W 1.5kW"
+   },
+   {
+    "id": "img-borehole-blue-1",
+    "url": "/img/products/borehole-blue.svg",
+    "thumb": "/img/products/borehole-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 3W 1.5kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Franklin Electric 4\" 3W 1.5kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-18-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.5",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-18-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-18-2",
+    "name": "ნომინალური დენი",
+    "value": "4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-18-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-18-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-18-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "4\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-18-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-18-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-18-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "150",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-18-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1420,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-30T09:36:00.000Z",
+  "updatedAt": "2026-10-30T09:36:00.000Z"
+ },
+ {
+  "id": "p-0019",
+  "slug": "pedrollo-4pd-1-1kw",
+  "name": "ჩასაძირი ძრავა 4\" Pedrollo",
+  "model": "4PD 1.1kW",
+  "brand": "Pedrollo",
+  "categoryId": "cat-borehole-motors",
+  "description": "Pedrollo 4PD 1.1kW — 4 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-red-0",
+    "url": "/img/products/motor-red.svg",
+    "thumb": "/img/products/motor-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 1.1kW"
+   },
+   {
+    "id": "img-borehole-red-1",
+    "url": "/img/products/borehole-red.svg",
+    "thumb": "/img/products/borehole-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 1.1kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 1.1kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-19-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-19-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-19-2",
+    "name": "ნომინალური დენი",
+    "value": "7.8",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-19-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-19-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-19-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "4\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-19-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-19-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-19-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "150",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-19-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 870,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-28T16:48:00.000Z",
+  "updatedAt": "2026-10-28T16:48:00.000Z"
+ },
+ {
+  "id": "p-0020",
+  "slug": "leo-4xrm-2-2kw",
+  "name": "ჩასაძირი ძრავა 4\" Leo",
+  "model": "4XRM 2.2kW",
+  "brand": "Leo",
+  "categoryId": "cat-borehole-motors",
+  "description": "Leo 4XRM 2.2kW — 4 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-steel-0",
+    "url": "/img/products/motor-steel.svg",
+    "thumb": "/img/products/motor-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Leo 4XRM 2.2kW"
+   },
+   {
+    "id": "img-borehole-steel-1",
+    "url": "/img/products/borehole-steel.svg",
+    "thumb": "/img/products/borehole-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Leo 4XRM 2.2kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Leo 4XRM 2.2kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-20-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "2.2",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-20-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-20-2",
+    "name": "ნომინალური დენი",
+    "value": "5.6",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-20-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-20-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-20-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "4\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-20-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-20-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-20-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "150",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-20-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1150,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-27T00:00:00.000Z",
+  "updatedAt": "2026-10-27T00:00:00.000Z"
+ },
+ {
+  "id": "p-0021",
+  "slug": "franklin-electric-6-7-5kw",
+  "name": "ჩასაძირი ძრავა 6\" Franklin Electric",
+  "model": "6\" 7.5kW",
+  "brand": "Franklin Electric",
+  "categoryId": "cat-borehole-motors",
+  "description": "Franklin Electric 6\" 7.5kW — 6 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-blue-0",
+    "url": "/img/products/motor-blue.svg",
+    "thumb": "/img/products/motor-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Franklin Electric 6\" 7.5kW"
+   },
+   {
+    "id": "img-borehole-blue-1",
+    "url": "/img/products/borehole-blue.svg",
+    "thumb": "/img/products/borehole-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Franklin Electric 6\" 7.5kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Franklin Electric 6\" 7.5kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-21-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "7.5",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-21-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-21-2",
+    "name": "ნომინალური დენი",
+    "value": "17.5",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-21-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-21-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-21-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "6\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-21-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-21-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-21-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "350",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-21-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 3900,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-10-25T07:12:00.000Z",
+  "updatedAt": "2026-10-25T07:12:00.000Z"
+ },
+ {
+  "id": "p-0022",
+  "slug": "coverco-mac-6-11kw",
+  "name": "ჩასაძირი ძრავა 6\" Coverco",
+  "model": "MAC 6\" 11kW",
+  "brand": "Coverco",
+  "categoryId": "cat-borehole-motors",
+  "description": "Coverco MAC 6\" 11kW — 6 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-steel-0",
+    "url": "/img/products/motor-steel.svg",
+    "thumb": "/img/products/motor-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Coverco MAC 6\" 11kW"
+   },
+   {
+    "id": "img-borehole-steel-1",
+    "url": "/img/products/borehole-steel.svg",
+    "thumb": "/img/products/borehole-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Coverco MAC 6\" 11kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 6\" Coverco MAC 6\" 11kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-22-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "11",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-22-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-22-2",
+    "name": "ნომინალური დენი",
+    "value": "24",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-22-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-22-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-22-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "6\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-22-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-22-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-22-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "350",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-22-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "on_order",
+  "price": 5200,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-23T14:24:00.000Z",
+  "updatedAt": "2026-10-23T14:24:00.000Z"
+ },
+ {
+  "id": "p-0023",
+  "slug": "pedrollo-4pd-2-2kw",
+  "name": "ჩასაძირი ძრავა 4\" Pedrollo",
+  "model": "4PD 2.2kW",
+  "brand": "Pedrollo",
+  "categoryId": "cat-borehole-motors",
+  "description": "Pedrollo 4PD 2.2kW — 4 დიუმიანი ჩასაძირი ძრავა ჭაბურღილის ტუმბოებისთვის. ჰერმეტული კონსტრუქცია, წყლით გაგრილება და თერმული დაცვა უზრუნველყოფს უწყვეტ მუშაობას მძიმე პირობებში. თავსებადია NEMA სტანდარტის ჰიდრავლიკურ ნაწილებთან.",
+  "images": [
+   {
+    "id": "img-motor-red-0",
+    "url": "/img/products/motor-red.svg",
+    "thumb": "/img/products/motor-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 2.2kW"
+   },
+   {
+    "id": "img-borehole-red-1",
+    "url": "/img/products/borehole-red.svg",
+    "thumb": "/img/products/borehole-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 2.2kW"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი ძრავა 4\" Pedrollo 4PD 2.2kW"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-23-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "2.2",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-23-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-23-2",
+    "name": "ნომინალური დენი",
+    "value": "5.5",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-23-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-23-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-23-5",
+    "name": "ძრავის დიამეტრი",
+    "value": "4\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-23-6",
+    "name": "მიერთების სტანდარტი",
+    "value": "NEMA",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-23-7",
+    "name": "დაცვის კლასი",
+    "value": "IP68",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-23-8",
+    "name": "ჩაძირვის მაქს. სიღრმე",
+    "value": "150",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-23-9",
+    "name": "იზოლაციის კლასი",
+    "value": "B",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "out_of_stock",
+  "price": 1240,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-21T21:36:00.000Z",
+  "updatedAt": "2026-10-21T21:36:00.000Z"
+ },
+ {
+  "id": "p-0024",
+  "slug": "pedrollo-4sr-2-13",
+  "name": "ჭაბურღილის ტუმბო Pedrollo",
+  "model": "4SR 2/13",
+  "brand": "Pedrollo",
+  "categoryId": "cat-pumps",
+  "description": "Pedrollo 4SR 2/13 — 4\" ჭაბურღილის ტუმბო ძრავით, განკუთვნილი ღრმა ჭაბურღილებიდან სუფთა წყლის ამოსატუმბად. ჰიდრავლიკა დამზადებულია უჟანგავი ფოლადისა და ტექნოპოლიმერისგან, ქვიშისადმი მდგრადი მუშა თვლებით.",
+  "images": [
+   {
+    "id": "img-borehole-red-0",
+    "url": "/img/products/borehole-red.svg",
+    "thumb": "/img/products/borehole-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Pedrollo 4SR 2/13"
+   },
+   {
+    "id": "img-motor-red-1",
+    "url": "/img/products/motor-red.svg",
+    "thumb": "/img/products/motor-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Pedrollo 4SR 2/13"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Pedrollo 4SR 2/13"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-24-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.75",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-24-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-24-2",
+    "name": "ნომინალური დენი",
+    "value": "5.4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-24-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-24-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-24-5",
+    "name": "მაქს. წარმადობა",
+    "value": "50",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-24-6",
+    "name": "მაქს. დაწნევა",
+    "value": "88",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-24-7",
+    "name": "გამავალი დიამეტრი",
+    "value": "1¼\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-24-8",
+    "name": "ქვიშის დასაშვები შემცველობა",
+    "value": "150",
+    "unit": "გ/მ³",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1350,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-10-20T04:48:00.000Z",
+  "updatedAt": "2026-10-20T04:48:00.000Z"
+ },
+ {
+  "id": "p-0025",
+  "slug": "dab-s4-4-14",
+  "name": "ჭაბურღილის ტუმბო DAB",
+  "model": "S4 4/14",
+  "brand": "DAB",
+  "categoryId": "cat-pumps",
+  "description": "DAB S4 4/14 — 4\" ჭაბურღილის ტუმბო ძრავით, განკუთვნილი ღრმა ჭაბურღილებიდან სუფთა წყლის ამოსატუმბად. ჰიდრავლიკა დამზადებულია უჟანგავი ფოლადისა და ტექნოპოლიმერისგან, ქვიშისადმი მდგრადი მუშა თვლებით.",
+  "images": [
+   {
+    "id": "img-borehole-green-0",
+    "url": "/img/products/borehole-green.svg",
+    "thumb": "/img/products/borehole-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო DAB S4 4/14"
+   },
+   {
+    "id": "img-motor-green-1",
+    "url": "/img/products/motor-green.svg",
+    "thumb": "/img/products/motor-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო DAB S4 4/14"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო DAB S4 4/14"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-25-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-25-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-25-2",
+    "name": "ნომინალური დენი",
+    "value": "7.4",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-25-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-25-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-25-5",
+    "name": "მაქს. წარმადობა",
+    "value": "80",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-25-6",
+    "name": "მაქს. დაწნევა",
+    "value": "96",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-25-7",
+    "name": "გამავალი დიამეტრი",
+    "value": "1¼\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-25-8",
+    "name": "ქვიშის დასაშვები შემცველობა",
+    "value": "150",
+    "unit": "გ/მ³",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 1580,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-18T12:00:00.000Z",
+  "updatedAt": "2026-10-18T12:00:00.000Z"
+ },
+ {
+  "id": "p-0026",
+  "slug": "leo-4xrm-3-14",
+  "name": "ჭაბურღილის ტუმბო Leo",
+  "model": "4XRm 3/14",
+  "brand": "Leo",
+  "categoryId": "cat-pumps",
+  "description": "Leo 4XRm 3/14 — 4\" ჭაბურღილის ტუმბო ძრავით, განკუთვნილი ღრმა ჭაბურღილებიდან სუფთა წყლის ამოსატუმბად. ჰიდრავლიკა დამზადებულია უჟანგავი ფოლადისა და ტექნოპოლიმერისგან, ქვიშისადმი მდგრადი მუშა თვლებით.",
+  "images": [
+   {
+    "id": "img-borehole-steel-0",
+    "url": "/img/products/borehole-steel.svg",
+    "thumb": "/img/products/borehole-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Leo 4XRm 3/14"
+   },
+   {
+    "id": "img-motor-steel-1",
+    "url": "/img/products/motor-steel.svg",
+    "thumb": "/img/products/motor-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Leo 4XRm 3/14"
+   },
+   {
+    "id": "img-cable-steel-2",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჭაბურღილის ტუმბო Leo 4XRm 3/14"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-26-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "1.1",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-26-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-26-2",
+    "name": "ნომინალური დენი",
+    "value": "7.2",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-26-3",
+    "name": "ბრუნვის სიჩქარე",
+    "value": "2850",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-26-4",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-26-5",
+    "name": "მაქს. წარმადობა",
+    "value": "60",
+    "unit": "ლ/წთ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-26-6",
+    "name": "მაქს. დაწნევა",
+    "value": "90",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-26-7",
+    "name": "გამავალი დიამეტრი",
+    "value": "1¼\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-26-8",
+    "name": "ქვიშის დასაშვები შემცველობა",
+    "value": "150",
+    "unit": "გ/მ³",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 960,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-16T19:12:00.000Z",
+  "updatedAt": "2026-10-16T19:12:00.000Z"
+ },
+ {
+  "id": "p-0027",
+  "slug": "skf-6203-2rs",
+  "name": "ბურთულოვანი საკისარი SKF",
+  "model": "6203-2RS",
+  "brand": "SKF",
+  "categoryId": "cat-bearings",
+  "description": "SKF 6203-2RS — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-steel-0",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6203-2RS"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6203-2RS"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-27-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "17",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-27-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "40",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-27-2",
+    "name": "სიგანე (B)",
+    "value": "12",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-27-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "9.95",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-27-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "9500",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-27-5",
+    "name": "დაცვის ტიპი",
+    "value": "რეზინის ჩობალი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 18,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-15T02:24:00.000Z",
+  "updatedAt": "2026-10-15T02:24:00.000Z"
+ },
+ {
+  "id": "p-0028",
+  "slug": "skf-6204-2z",
+  "name": "ბურთულოვანი საკისარი SKF",
+  "model": "6204-2Z",
+  "brand": "SKF",
+  "categoryId": "cat-bearings",
+  "description": "SKF 6204-2Z — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-steel-0",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6204-2Z"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6204-2Z"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-28-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "20",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-28-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "47",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-28-2",
+    "name": "სიგანე (B)",
+    "value": "14",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-28-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "13.5",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-28-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "8085",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-28-5",
+    "name": "დაცვის ტიპი",
+    "value": "ლითონის ფარი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 22,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-10-13T09:36:00.000Z",
+  "updatedAt": "2026-10-13T09:36:00.000Z"
+ },
+ {
+  "id": "p-0029",
+  "slug": "fag-6305-2rsr",
+  "name": "ბურთულოვანი საკისარი FAG",
+  "model": "6305-2RSR",
+  "brand": "FAG",
+  "categoryId": "cat-bearings",
+  "description": "FAG 6305-2RSR — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-navy-0",
+    "url": "/img/products/bearing-navy.svg",
+    "thumb": "/img/products/bearing-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი FAG 6305-2RSR"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი FAG 6305-2RSR"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-29-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "25",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-29-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "62",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-29-2",
+    "name": "სიგანე (B)",
+    "value": "17",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-29-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "23.6",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-29-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "6129",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-29-5",
+    "name": "დაცვის ტიპი",
+    "value": "რეზინის ჩობალი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 34,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-11T16:48:00.000Z",
+  "updatedAt": "2026-10-11T16:48:00.000Z"
+ },
+ {
+  "id": "p-0030",
+  "slug": "nsk-6206ddu",
+  "name": "ბურთულოვანი საკისარი NSK",
+  "model": "6206DDU",
+  "brand": "NSK",
+  "categoryId": "cat-bearings",
+  "description": "NSK 6206DDU — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-blue-0",
+    "url": "/img/products/bearing-blue.svg",
+    "thumb": "/img/products/bearing-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი NSK 6206DDU"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი NSK 6206DDU"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-30-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "30",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-30-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "62",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-30-2",
+    "name": "სიგანე (B)",
+    "value": "16",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-30-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "20.3",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-30-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "6129",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-30-5",
+    "name": "დაცვის ტიპი",
+    "value": "რეზინის ჩობალი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 29,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-10T00:00:00.000Z",
+  "updatedAt": "2026-10-10T00:00:00.000Z"
+ },
+ {
+  "id": "p-0031",
+  "slug": "skf-6306-2rs1",
+  "name": "ბურთულოვანი საკისარი SKF",
+  "model": "6306-2RS1",
+  "brand": "SKF",
+  "categoryId": "cat-bearings",
+  "description": "SKF 6306-2RS1 — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-steel-0",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6306-2RS1"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი SKF 6306-2RS1"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-31-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "30",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-31-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "72",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-31-2",
+    "name": "სიგანე (B)",
+    "value": "19",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-31-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "29.6",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-31-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "5278",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-31-5",
+    "name": "დაცვის ტიპი",
+    "value": "რეზინის ჩობალი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 41,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-08T07:12:00.000Z",
+  "updatedAt": "2026-10-08T07:12:00.000Z"
+ },
+ {
+  "id": "p-0032",
+  "slug": "fag-6202-2z",
+  "name": "ბურთულოვანი საკისარი FAG",
+  "model": "6202-2Z",
+  "brand": "FAG",
+  "categoryId": "cat-bearings",
+  "description": "FAG 6202-2Z — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-navy-0",
+    "url": "/img/products/bearing-navy.svg",
+    "thumb": "/img/products/bearing-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი FAG 6202-2Z"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი FAG 6202-2Z"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-32-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "15",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-32-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "35",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-32-2",
+    "name": "სიგანე (B)",
+    "value": "11",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-32-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "7.8",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-32-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "10857",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-32-5",
+    "name": "დაცვის ტიპი",
+    "value": "ლითონის ფარი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 14,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-06T14:24:00.000Z",
+  "updatedAt": "2026-10-06T14:24:00.000Z"
+ },
+ {
+  "id": "p-0033",
+  "slug": "nsk-6305zz",
+  "name": "ბურთულოვანი საკისარი NSK",
+  "model": "6305ZZ",
+  "brand": "NSK",
+  "categoryId": "cat-bearings",
+  "description": "NSK 6305ZZ — ერთრიგიანი რადიალური ბურთულოვანი საკისარი ორმხრივი დაცვით. გამოიყენება ელექტროძრავებსა და ტუმბოებში. ქარხნული შეზეთვა და ზუსტი დამუშავება უზრუნველყოფს ჩუმ და ხანგრძლივ მუშაობას.",
+  "images": [
+   {
+    "id": "img-bearing-blue-0",
+    "url": "/img/products/bearing-blue.svg",
+    "thumb": "/img/products/bearing-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი NSK 6305ZZ"
+   },
+   {
+    "id": "img-bearing-steel-1",
+    "url": "/img/products/bearing-steel.svg",
+    "thumb": "/img/products/bearing-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბურთულოვანი საკისარი NSK 6305ZZ"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-33-0",
+    "name": "შიდა დიამეტრი (d)",
+    "value": "25",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-33-1",
+    "name": "გარე დიამეტრი (D)",
+    "value": "62",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-33-2",
+    "name": "სიგანე (B)",
+    "value": "17",
+    "unit": "მმ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-33-3",
+    "name": "დინამიკური დატვირთვა (C)",
+    "value": "23.6",
+    "unit": "kN",
+    "group": "technical"
+   },
+   {
+    "id": "sp-33-4",
+    "name": "მაქს. ბრუნვის სიჩქარე",
+    "value": "6129",
+    "unit": "RPM",
+    "group": "rated"
+   },
+   {
+    "id": "sp-33-5",
+    "name": "დაცვის ტიპი",
+    "value": "ლითონის ფარი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "out_of_stock",
+  "price": 31,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-04T21:36:00.000Z",
+  "updatedAt": "2026-10-04T21:36:00.000Z"
+ },
+ {
+  "id": "p-0034",
+  "slug": "dm-control-mp-1-5-m",
+  "name": "ტუმბოს მართვის პანელი DM Control",
+  "model": "MP-1.5 M",
+  "brand": "DM Control",
+  "categoryId": "cat-electrical",
+  "description": "ტუმბოს მართვის პანელი DM Control MP-1.5 M — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-panel-navy-0",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ტუმბოს მართვის პანელი DM Control MP-1.5 M"
+   },
+   {
+    "id": "img-panel-steel-1",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ტუმბოს მართვის პანელი DM Control MP-1.5 M"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-34-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "0.37 – 1.5",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-34-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-34-2",
+    "name": "მაქს. დენი",
+    "value": "12",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-34-3",
+    "name": "დაცვა",
+    "value": "მშრალი სვლა, გადატვირთვა",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-34-4",
+    "name": "დაცვის კლასი",
+    "value": "IP55",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 420,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-10-03T04:48:00.000Z",
+  "updatedAt": "2026-10-03T04:48:00.000Z"
+ },
+ {
+  "id": "p-0035",
+  "slug": "dm-control-mp-7-5-t",
+  "name": "სამფაზიანი მართვის პანელი DM Control",
+  "model": "MP-7.5 T",
+  "brand": "DM Control",
+  "categoryId": "cat-electrical",
+  "description": "სამფაზიანი მართვის პანელი DM Control MP-7.5 T — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-panel-blue-0",
+    "url": "/img/products/panel-blue.svg",
+    "thumb": "/img/products/panel-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "სამფაზიანი მართვის პანელი DM Control MP-7.5 T"
+   },
+   {
+    "id": "img-panel-steel-1",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "სამფაზიანი მართვის პანელი DM Control MP-7.5 T"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-35-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "4 – 7.5",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-35-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "380",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-35-2",
+    "name": "მაქს. დენი",
+    "value": "18",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-35-3",
+    "name": "გაშვების ტიპი",
+    "value": "პირდაპირი (DOL)",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-35-4",
+    "name": "დაცვის კლასი",
+    "value": "IP55",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 980,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-10-01T12:00:00.000Z",
+  "updatedAt": "2026-10-01T12:00:00.000Z"
+ },
+ {
+  "id": "p-0036",
+  "slug": "italtecnica-brio-top",
+  "name": "ელექტრონული წნევის რეგულატორი Italtecnica",
+  "model": "Brio Top",
+  "brand": "Italtecnica",
+  "categoryId": "cat-electrical",
+  "description": "ელექტრონული წნევის რეგულატორი Italtecnica Brio Top — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-panel-steel-0",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ელექტრონული წნევის რეგულატორი Italtecnica Brio Top"
+   },
+   {
+    "id": "img-panel-steel-1",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ელექტრონული წნევის რეგულატორი Italtecnica Brio Top"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-36-0",
+    "name": "ნომინალური ძაბვა",
+    "value": "230",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-36-1",
+    "name": "მაქს. დენი",
+    "value": "12",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-36-2",
+    "name": "სიხშირე",
+    "value": "50",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-36-3",
+    "name": "ჩართვის წნევა",
+    "value": "1.5 – 3.0",
+    "unit": "ბარი",
+    "group": "technical"
+   },
+   {
+    "id": "sp-36-4",
+    "name": "მიერთება",
+    "value": "1\" × 1\"",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 210,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-09-29T19:12:00.000Z",
+  "updatedAt": "2026-09-29T19:12:00.000Z"
+ },
+ {
+  "id": "p-0037",
+  "slug": "schneider-electric-gv2me10",
+  "name": "ძრავის დამცავი ავტომატი Schneider Electric",
+  "model": "GV2ME10",
+  "brand": "Schneider Electric",
+  "categoryId": "cat-electrical",
+  "description": "ძრავის დამცავი ავტომატი Schneider Electric GV2ME10 — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-panel-green-0",
+    "url": "/img/products/panel-green.svg",
+    "thumb": "/img/products/panel-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ძრავის დამცავი ავტომატი Schneider Electric GV2ME10"
+   },
+   {
+    "id": "img-panel-steel-1",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ძრავის დამცავი ავტომატი Schneider Electric GV2ME10"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-37-0",
+    "name": "რეგულირების დიაპაზონი",
+    "value": "4 – 6.3",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-37-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "690",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-37-2",
+    "name": "პოლუსები",
+    "value": "3",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-37-3",
+    "name": "მონტაჟი",
+    "value": "DIN რელსი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 115,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-28T02:24:00.000Z",
+  "updatedAt": "2026-09-28T02:24:00.000Z"
+ },
+ {
+  "id": "p-0038",
+  "slug": "pedrollo-cable-4-1-5",
+  "name": "ჩასაძირი კაბელი Pedrollo",
+  "model": "Cable 4×1.5",
+  "brand": "Pedrollo",
+  "categoryId": "cat-electrical",
+  "description": "ჩასაძირი კაბელი Pedrollo Cable 4×1.5 — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-cable-steel-0",
+    "url": "/img/products/cable-steel.svg",
+    "thumb": "/img/products/cable-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი კაბელი Pedrollo Cable 4×1.5"
+   },
+   {
+    "id": "img-cable-red-1",
+    "url": "/img/products/cable-red.svg",
+    "thumb": "/img/products/cable-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჩასაძირი კაბელი Pedrollo Cable 4×1.5"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-38-0",
+    "name": "კვეთი",
+    "value": "4 × 1.5",
+    "unit": "მმ²",
+    "group": "rated"
+   },
+   {
+    "id": "sp-38-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "450/750",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-38-2",
+    "name": "გარსი",
+    "value": "წყალგაუმტარი EPR",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-38-3",
+    "name": "ფასი მითითებულია",
+    "value": "1 მეტრზე",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 6.5,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-26T09:36:00.000Z",
+  "updatedAt": "2026-09-26T09:36:00.000Z"
+ },
+ {
+  "id": "p-0039",
+  "slug": "leo-vfd-2-2",
+  "name": "სიხშირის გარდამქმნელი Leo",
+  "model": "VFD-2.2",
+  "brand": "Leo",
+  "categoryId": "cat-electrical",
+  "description": "სიხშირის გარდამქმნელი Leo VFD-2.2 — საიმედო ელექტრო კომპონენტი ტუმბოს სისტემის უსაფრთხო და ავტომატური მუშაობისთვის. აკმაყოფილებს ევროპულ სტანდარტებს და მარტივად მონტაჟდება.",
+  "images": [
+   {
+    "id": "img-panel-navy-0",
+    "url": "/img/products/panel-navy.svg",
+    "thumb": "/img/products/panel-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "სიხშირის გარდამქმნელი Leo VFD-2.2"
+   },
+   {
+    "id": "img-panel-steel-1",
+    "url": "/img/products/panel-steel.svg",
+    "thumb": "/img/products/panel-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "სიხშირის გარდამქმნელი Leo VFD-2.2"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-39-0",
+    "name": "ნომინალური სიმძლავრე",
+    "value": "2.2",
+    "unit": "kW",
+    "group": "rated"
+   },
+   {
+    "id": "sp-39-1",
+    "name": "ნომინალური ძაბვა",
+    "value": "220 → 220",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-39-2",
+    "name": "გამავალი სიხშირე",
+    "value": "0 – 400",
+    "unit": "Hz",
+    "group": "rated"
+   },
+   {
+    "id": "sp-39-3",
+    "name": "მართვა",
+    "value": "მუდმივი წნევა (PID)",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-39-4",
+    "name": "დაცვის კლასი",
+    "value": "IP20",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "on_order",
+  "price": 690,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-24T16:48:00.000Z",
+  "updatedAt": "2026-09-24T16:48:00.000Z"
+ },
+ {
+  "id": "p-0040",
+  "slug": "pedrollo-vimac-3m",
+  "name": "დონის ტივტივა 3 მ კაბელით",
+  "model": "VIMAC 3m",
+  "brand": "Pedrollo",
+  "categoryId": "cat-float-switches",
+  "description": "Pedrollo VIMAC 3m — მექანიკური ტივტივა წყლის დონის სამართავად რეზერვუარებში, ჭებში და დრენაჟის ჭაში. მუშაობს როგორც შევსების, ისე დაცლის რეჟიმში. 3 მეტრიანი კაბელი, ზემოქმედებისადმი მდგრადი პოლიპროპილენის კორპუსი.",
+  "images": [
+   {
+    "id": "img-float-orange-0",
+    "url": "/img/products/float-orange.svg",
+    "thumb": "/img/products/float-orange.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 3 მ კაბელით VIMAC 3m"
+   },
+   {
+    "id": "img-float-steel-1",
+    "url": "/img/products/float-steel.svg",
+    "thumb": "/img/products/float-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 3 მ კაბელით VIMAC 3m"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-40-0",
+    "name": "კაბელის სიგრძე",
+    "value": "3",
+    "unit": "მ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-40-1",
+    "name": "მაქს. დენი",
+    "value": "10",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-40-2",
+    "name": "ნომინალური ძაბვა",
+    "value": "250",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-40-3",
+    "name": "კორპუსის მასალა",
+    "value": "პოლიპროპილენი",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-40-4",
+    "name": "სამუშაო ტემპერატურა",
+    "value": "0 – 50",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 48,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-09-23T00:00:00.000Z",
+  "updatedAt": "2026-09-23T00:00:00.000Z"
+ },
+ {
+  "id": "p-0041",
+  "slug": "pedrollo-vimac-5m",
+  "name": "დონის ტივტივა 5 მ კაბელით",
+  "model": "VIMAC 5m",
+  "brand": "Pedrollo",
+  "categoryId": "cat-float-switches",
+  "description": "Pedrollo VIMAC 5m — მექანიკური ტივტივა წყლის დონის სამართავად რეზერვუარებში, ჭებში და დრენაჟის ჭაში. მუშაობს როგორც შევსების, ისე დაცლის რეჟიმში. 5 მეტრიანი კაბელი, ზემოქმედებისადმი მდგრადი პოლიპროპილენის კორპუსი.",
+  "images": [
+   {
+    "id": "img-float-orange-0",
+    "url": "/img/products/float-orange.svg",
+    "thumb": "/img/products/float-orange.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 5 მ კაბელით VIMAC 5m"
+   },
+   {
+    "id": "img-float-steel-1",
+    "url": "/img/products/float-steel.svg",
+    "thumb": "/img/products/float-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 5 მ კაბელით VIMAC 5m"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-41-0",
+    "name": "კაბელის სიგრძე",
+    "value": "5",
+    "unit": "მ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-41-1",
+    "name": "მაქს. დენი",
+    "value": "10",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-41-2",
+    "name": "ნომინალური ძაბვა",
+    "value": "250",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-41-3",
+    "name": "კორპუსის მასალა",
+    "value": "პოლიპროპილენი",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-41-4",
+    "name": "სამუშაო ტემპერატურა",
+    "value": "0 – 50",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 58,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-21T07:12:00.000Z",
+  "updatedAt": "2026-09-21T07:12:00.000Z"
+ },
+ {
+  "id": "p-0042",
+  "slug": "dab-float-switch-10m",
+  "name": "დონის ტივტივა 10 მ კაბელით",
+  "model": "Float Switch 10m",
+  "brand": "DAB",
+  "categoryId": "cat-float-switches",
+  "description": "DAB Float Switch 10m — მექანიკური ტივტივა წყლის დონის სამართავად რეზერვუარებში, ჭებში და დრენაჟის ჭაში. მუშაობს როგორც შევსების, ისე დაცლის რეჟიმში. 10 მეტრიანი კაბელი, ზემოქმედებისადმი მდგრადი პოლიპროპილენის კორპუსი.",
+  "images": [
+   {
+    "id": "img-float-blue-0",
+    "url": "/img/products/float-blue.svg",
+    "thumb": "/img/products/float-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 10 მ კაბელით Float Switch 10m"
+   },
+   {
+    "id": "img-float-steel-1",
+    "url": "/img/products/float-steel.svg",
+    "thumb": "/img/products/float-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 10 მ კაბელით Float Switch 10m"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-42-0",
+    "name": "კაბელის სიგრძე",
+    "value": "10",
+    "unit": "მ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-42-1",
+    "name": "მაქს. დენი",
+    "value": "10",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-42-2",
+    "name": "ნომინალური ძაბვა",
+    "value": "250",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-42-3",
+    "name": "კორპუსის მასალა",
+    "value": "პოლიპროპილენი",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-42-4",
+    "name": "სამუშაო ტემპერატურა",
+    "value": "0 – 50",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 72,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-19T14:24:00.000Z",
+  "updatedAt": "2026-09-19T14:24:00.000Z"
+ },
+ {
+  "id": "p-0043",
+  "slug": "leo-fs-5",
+  "name": "დონის ტივტივა 5 მ კაბელით",
+  "model": "FS-5",
+  "brand": "Leo",
+  "categoryId": "cat-float-switches",
+  "description": "Leo FS-5 — მექანიკური ტივტივა წყლის დონის სამართავად რეზერვუარებში, ჭებში და დრენაჟის ჭაში. მუშაობს როგორც შევსების, ისე დაცლის რეჟიმში. 5 მეტრიანი კაბელი, ზემოქმედებისადმი მდგრადი პოლიპროპილენის კორპუსი.",
+  "images": [
+   {
+    "id": "img-float-navy-0",
+    "url": "/img/products/float-navy.svg",
+    "thumb": "/img/products/float-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 5 მ კაბელით FS-5"
+   },
+   {
+    "id": "img-float-steel-1",
+    "url": "/img/products/float-steel.svg",
+    "thumb": "/img/products/float-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 5 მ კაბელით FS-5"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-43-0",
+    "name": "კაბელის სიგრძე",
+    "value": "5",
+    "unit": "მ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-43-1",
+    "name": "მაქს. დენი",
+    "value": "10",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-43-2",
+    "name": "ნომინალური ძაბვა",
+    "value": "250",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-43-3",
+    "name": "კორპუსის მასალა",
+    "value": "პოლიპროპილენი",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-43-4",
+    "name": "სამუშაო ტემპერატურა",
+    "value": "0 – 50",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 32,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-17T21:36:00.000Z",
+  "updatedAt": "2026-09-17T21:36:00.000Z"
+ },
+ {
+  "id": "p-0044",
+  "slug": "italtecnica-ital-20m",
+  "name": "დონის ტივტივა 20 მ კაბელით",
+  "model": "Ital 20m",
+  "brand": "Italtecnica",
+  "categoryId": "cat-float-switches",
+  "description": "Italtecnica Ital 20m — მექანიკური ტივტივა წყლის დონის სამართავად რეზერვუარებში, ჭებში და დრენაჟის ჭაში. მუშაობს როგორც შევსების, ისე დაცლის რეჟიმში. 20 მეტრიანი კაბელი, ზემოქმედებისადმი მდგრადი პოლიპროპილენის კორპუსი.",
+  "images": [
+   {
+    "id": "img-float-green-0",
+    "url": "/img/products/float-green.svg",
+    "thumb": "/img/products/float-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 20 მ კაბელით Ital 20m"
+   },
+   {
+    "id": "img-float-steel-1",
+    "url": "/img/products/float-steel.svg",
+    "thumb": "/img/products/float-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "დონის ტივტივა 20 მ კაბელით Ital 20m"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-44-0",
+    "name": "კაბელის სიგრძე",
+    "value": "20",
+    "unit": "მ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-44-1",
+    "name": "მაქს. დენი",
+    "value": "10",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-44-2",
+    "name": "ნომინალური ძაბვა",
+    "value": "250",
+    "unit": "V",
+    "group": "rated"
+   },
+   {
+    "id": "sp-44-3",
+    "name": "კორპუსის მასალა",
+    "value": "პოლიპროპილენი",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-44-4",
+    "name": "სამუშაო ტემპერატურა",
+    "value": "0 – 50",
+    "unit": "°C",
+    "group": "technical"
+   }
+  ],
+  "availability": "on_order",
+  "price": 95,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-16T04:48:00.000Z",
+  "updatedAt": "2026-09-16T04:48:00.000Z"
+ },
+ {
+  "id": "p-0045",
+  "slug": "irritec-drip-16mm-20cm",
+  "name": "წვეთოვანი სარწყავი მილი 16 მმ",
+  "model": "Drip 16mm 20cm",
+  "brand": "Irritec",
+  "categoryId": "cat-irrigation-pipes",
+  "description": "წვეთოვანი სარწყავი მილი 16 მმ (Irritec Drip 16mm 20cm) — მაღალი ხარისხის UV-მდგრადი მასალა, განკუთვნილია ბაღის, სათბურისა და ფერმერული მეურნეობის სარწყავი სისტემებისთვის. წვეთამებს შორის 20 სმ. ფასი მითითებულია 1 მეტრზე; ხელმისაწვდომია ხვიებად.",
+  "images": [
+   {
+    "id": "img-pipe-green-0",
+    "url": "/img/products/pipe-green.svg",
+    "thumb": "/img/products/pipe-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "წვეთოვანი სარწყავი მილი 16 მმ Drip 16mm 20cm"
+   },
+   {
+    "id": "img-pipe-steel-1",
+    "url": "/img/products/pipe-steel.svg",
+    "thumb": "/img/products/pipe-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "წვეთოვანი სარწყავი მილი 16 მმ Drip 16mm 20cm"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-45-0",
+    "name": "დიამეტრი",
+    "value": "16",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-45-1",
+    "name": "სამუშაო წნევა",
+    "value": "2.5",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-45-2",
+    "name": "ხვიის სიგრძე",
+    "value": "500",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-45-3",
+    "name": "მასალა",
+    "value": "LDPE / HDPE",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-45-4",
+    "name": "შენიშვნა",
+    "value": "წვეთამებს შორის 20 სმ",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 0.45,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-09-14T12:00:00.000Z",
+  "updatedAt": "2026-09-14T12:00:00.000Z"
+ },
+ {
+  "id": "p-0046",
+  "slug": "irritec-drip-16mm-30cm",
+  "name": "წვეთოვანი სარწყავი მილი 16 მმ",
+  "model": "Drip 16mm 30cm",
+  "brand": "Irritec",
+  "categoryId": "cat-irrigation-pipes",
+  "description": "წვეთოვანი სარწყავი მილი 16 მმ (Irritec Drip 16mm 30cm) — მაღალი ხარისხის UV-მდგრადი მასალა, განკუთვნილია ბაღის, სათბურისა და ფერმერული მეურნეობის სარწყავი სისტემებისთვის. წვეთამებს შორის 30 სმ. ფასი მითითებულია 1 მეტრზე; ხელმისაწვდომია ხვიებად.",
+  "images": [
+   {
+    "id": "img-pipe-green-0",
+    "url": "/img/products/pipe-green.svg",
+    "thumb": "/img/products/pipe-green.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "წვეთოვანი სარწყავი მილი 16 მმ Drip 16mm 30cm"
+   },
+   {
+    "id": "img-pipe-steel-1",
+    "url": "/img/products/pipe-steel.svg",
+    "thumb": "/img/products/pipe-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "წვეთოვანი სარწყავი მილი 16 მმ Drip 16mm 30cm"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-46-0",
+    "name": "დიამეტრი",
+    "value": "16",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-46-1",
+    "name": "სამუშაო წნევა",
+    "value": "2.5",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-46-2",
+    "name": "ხვიის სიგრძე",
+    "value": "500",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-46-3",
+    "name": "მასალა",
+    "value": "LDPE / HDPE",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-46-4",
+    "name": "შენიშვნა",
+    "value": "წვეთამებს შორის 30 სმ",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 0.4,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-12T19:12:00.000Z",
+  "updatedAt": "2026-09-12T19:12:00.000Z"
+ },
+ {
+  "id": "p-0047",
+  "slug": "pestan-pe-32-pn10",
+  "name": "პოლიეთილენის მილი 32 მმ",
+  "model": "PE 32 PN10",
+  "brand": "Pestan",
+  "categoryId": "cat-irrigation-pipes",
+  "description": "პოლიეთილენის მილი 32 მმ (Pestan PE 32 PN10) — მაღალი ხარისხის UV-მდგრადი მასალა, განკუთვნილია ბაღის, სათბურისა და ფერმერული მეურნეობის სარწყავი სისტემებისთვის. PN10. ფასი მითითებულია 1 მეტრზე; ხელმისაწვდომია ხვიებად.",
+  "images": [
+   {
+    "id": "img-pipe-navy-0",
+    "url": "/img/products/pipe-navy.svg",
+    "thumb": "/img/products/pipe-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "პოლიეთილენის მილი 32 მმ PE 32 PN10"
+   },
+   {
+    "id": "img-pipe-steel-1",
+    "url": "/img/products/pipe-steel.svg",
+    "thumb": "/img/products/pipe-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "პოლიეთილენის მილი 32 მმ PE 32 PN10"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-47-0",
+    "name": "დიამეტრი",
+    "value": "32",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-47-1",
+    "name": "სამუშაო წნევა",
+    "value": "10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-47-2",
+    "name": "ხვიის სიგრძე",
+    "value": "100",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-47-3",
+    "name": "მასალა",
+    "value": "LDPE / HDPE",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-47-4",
+    "name": "შენიშვნა",
+    "value": "PN10",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 2.9,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-11T02:24:00.000Z",
+  "updatedAt": "2026-09-11T02:24:00.000Z"
+ },
+ {
+  "id": "p-0048",
+  "slug": "pestan-pe-50-pn10",
+  "name": "პოლიეთილენის მილი 50 მმ",
+  "model": "PE 50 PN10",
+  "brand": "Pestan",
+  "categoryId": "cat-irrigation-pipes",
+  "description": "პოლიეთილენის მილი 50 მმ (Pestan PE 50 PN10) — მაღალი ხარისხის UV-მდგრადი მასალა, განკუთვნილია ბაღის, სათბურისა და ფერმერული მეურნეობის სარწყავი სისტემებისთვის. PN10. ფასი მითითებულია 1 მეტრზე; ხელმისაწვდომია ხვიებად.",
+  "images": [
+   {
+    "id": "img-pipe-navy-0",
+    "url": "/img/products/pipe-navy.svg",
+    "thumb": "/img/products/pipe-navy.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "პოლიეთილენის მილი 50 მმ PE 50 PN10"
+   },
+   {
+    "id": "img-pipe-steel-1",
+    "url": "/img/products/pipe-steel.svg",
+    "thumb": "/img/products/pipe-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "პოლიეთილენის მილი 50 მმ PE 50 PN10"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-48-0",
+    "name": "დიამეტრი",
+    "value": "50",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-48-1",
+    "name": "სამუშაო წნევა",
+    "value": "10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-48-2",
+    "name": "ხვიის სიგრძე",
+    "value": "100",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-48-3",
+    "name": "მასალა",
+    "value": "LDPE / HDPE",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-48-4",
+    "name": "შენიშვნა",
+    "value": "PN10",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 6.2,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-09T09:36:00.000Z",
+  "updatedAt": "2026-09-09T09:36:00.000Z"
+ },
+ {
+  "id": "p-0049",
+  "slug": "rain-lay-flat-2",
+  "name": "ბრტყელი სარწყავი შლანგი 2\"",
+  "model": "Lay-flat 2\"",
+  "brand": "Rain",
+  "categoryId": "cat-irrigation-pipes",
+  "description": "ბრტყელი სარწყავი შლანგი 2\" (Rain Lay-flat 2\") — მაღალი ხარისხის UV-მდგრადი მასალა, განკუთვნილია ბაღის, სათბურისა და ფერმერული მეურნეობის სარწყავი სისტემებისთვის. დასაკეცი. ფასი მითითებულია 1 მეტრზე; ხელმისაწვდომია ხვიებად.",
+  "images": [
+   {
+    "id": "img-pipe-blue-0",
+    "url": "/img/products/pipe-blue.svg",
+    "thumb": "/img/products/pipe-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბრტყელი სარწყავი შლანგი 2\" Lay-flat 2\""
+   },
+   {
+    "id": "img-pipe-steel-1",
+    "url": "/img/products/pipe-steel.svg",
+    "thumb": "/img/products/pipe-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ბრტყელი სარწყავი შლანგი 2\" Lay-flat 2\""
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-49-0",
+    "name": "დიამეტრი",
+    "value": "50",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-49-1",
+    "name": "სამუშაო წნევა",
+    "value": "10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-49-2",
+    "name": "ხვიის სიგრძე",
+    "value": "100",
+    "unit": "მ",
+    "group": "technical"
+   },
+   {
+    "id": "sp-49-3",
+    "name": "მასალა",
+    "value": "LDPE / HDPE",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-49-4",
+    "name": "შენიშვნა",
+    "value": "დასაკეცი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 3.8,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-07T16:48:00.000Z",
+  "updatedAt": "2026-09-07T16:48:00.000Z"
+ },
+ {
+  "id": "p-0050",
+  "slug": "varem-maxivarem-24l",
+  "name": "ჰიდროფორის ავზი 24 ლ",
+  "model": "Maxivarem 24L",
+  "brand": "Varem",
+  "categoryId": "cat-misc",
+  "description": "ჰიდროფორის ავზი 24 ლ — Varem Maxivarem 24L. ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-tank-blue-0",
+    "url": "/img/products/tank-blue.svg",
+    "thumb": "/img/products/tank-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰიდროფორის ავზი 24 ლ Maxivarem 24L"
+   },
+   {
+    "id": "img-tank-steel-1",
+    "url": "/img/products/tank-steel.svg",
+    "thumb": "/img/products/tank-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰიდროფორის ავზი 24 ლ Maxivarem 24L"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-50-0",
+    "name": "მოცულობა",
+    "value": "24",
+    "unit": "ლ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-50-1",
+    "name": "მაქს. წნევა",
+    "value": "10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-50-2",
+    "name": "მიერთება",
+    "value": "1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-50-3",
+    "name": "მემბრანა",
+    "value": "EPDM, შეცვლადი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 155,
+  "featured": true,
+  "published": true,
+  "createdAt": "2026-09-06T00:00:00.000Z",
+  "updatedAt": "2026-09-06T00:00:00.000Z"
+ },
+ {
+  "id": "p-0051",
+  "slug": "varem-maxivarem-100l",
+  "name": "ჰიდროფორის ავზი 100 ლ",
+  "model": "Maxivarem 100L",
+  "brand": "Varem",
+  "categoryId": "cat-misc",
+  "description": "ჰიდროფორის ავზი 100 ლ — Varem Maxivarem 100L. ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-tank-red-0",
+    "url": "/img/products/tank-red.svg",
+    "thumb": "/img/products/tank-red.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰიდროფორის ავზი 100 ლ Maxivarem 100L"
+   },
+   {
+    "id": "img-tank-steel-1",
+    "url": "/img/products/tank-steel.svg",
+    "thumb": "/img/products/tank-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰიდროფორის ავზი 100 ლ Maxivarem 100L"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-51-0",
+    "name": "მოცულობა",
+    "value": "100",
+    "unit": "ლ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-51-1",
+    "name": "მაქს. წნევა",
+    "value": "10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-51-2",
+    "name": "მიერთება",
+    "value": "1\"",
+    "unit": "",
+    "group": "technical"
+   },
+   {
+    "id": "sp-51-3",
+    "name": "მონტაჟი",
+    "value": "ვერტიკალური",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 420,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-04T07:12:00.000Z",
+  "updatedAt": "2026-09-04T07:12:00.000Z"
+ },
+ {
+  "id": "p-0052",
+  "slug": "aquasystem-vav-50l",
+  "name": "ჰიდროფორის ავზი 50 ლ",
+  "model": "VAV 50L",
+  "brand": "Aquasystem",
+  "categoryId": "cat-misc",
+  "description": "ჰიდროფორის ავზი 50 ლ — Aquasystem VAV 50L. ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-tank-steel-0",
+    "url": "/img/products/tank-steel.svg",
+    "thumb": "/img/products/tank-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ჰიდროფორის ავზი 50 ლ VAV 50L"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-52-0",
+    "name": "მოცულობა",
+    "value": "50",
+    "unit": "ლ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-52-1",
+    "name": "მაქს. წნევა",
+    "value": "8",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-52-2",
+    "name": "მიერთება",
+    "value": "1\"",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 260,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-09-02T14:24:00.000Z",
+  "updatedAt": "2026-09-02T14:24:00.000Z"
+ },
+ {
+  "id": "p-0053",
+  "slug": "italtecnica-pm-5-1-4",
+  "name": "წნევის რელე",
+  "model": "PM/5 1/4\"",
+  "brand": "Italtecnica",
+  "categoryId": "cat-misc",
+  "description": "წნევის რელე — Italtecnica PM/5 1/4\". ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-gauge-steel-0",
+    "url": "/img/products/gauge-steel.svg",
+    "thumb": "/img/products/gauge-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "წნევის რელე PM/5 1/4\""
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-53-0",
+    "name": "რეგულირების დიაპაზონი",
+    "value": "1 – 5",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-53-1",
+    "name": "მაქს. დენი",
+    "value": "12",
+    "unit": "A",
+    "group": "rated"
+   },
+   {
+    "id": "sp-53-2",
+    "name": "მიერთება",
+    "value": "1/4\"",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 38,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-08-31T21:36:00.000Z",
+  "updatedAt": "2026-08-31T21:36:00.000Z"
+ },
+ {
+  "id": "p-0054",
+  "slug": "watts-mdr-63",
+  "name": "მანომეტრი 0–10 ბარი",
+  "model": "MDR 63",
+  "brand": "Watts",
+  "categoryId": "cat-misc",
+  "description": "მანომეტრი 0–10 ბარი — Watts MDR 63. ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-gauge-blue-0",
+    "url": "/img/products/gauge-blue.svg",
+    "thumb": "/img/products/gauge-blue.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "მანომეტრი 0–10 ბარი MDR 63"
+   },
+   {
+    "id": "img-gauge-steel-1",
+    "url": "/img/products/gauge-steel.svg",
+    "thumb": "/img/products/gauge-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "მანომეტრი 0–10 ბარი MDR 63"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-54-0",
+    "name": "დიაპაზონი",
+    "value": "0 – 10",
+    "unit": "ბარი",
+    "group": "rated"
+   },
+   {
+    "id": "sp-54-1",
+    "name": "დიამეტრი",
+    "value": "63",
+    "unit": "მმ",
+    "group": "rated"
+   },
+   {
+    "id": "sp-54-2",
+    "name": "მიერთება",
+    "value": "1/4\" რადიალური",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 19,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-08-30T04:48:00.000Z",
+  "updatedAt": "2026-08-30T04:48:00.000Z"
+ },
+ {
+  "id": "p-0055",
+  "slug": "pedrollo-kit-5-way",
+  "name": "ხუთგზიანი ფიტინგი ჰიდროფორისთვის",
+  "model": "Kit 5-way",
+  "brand": "Pedrollo",
+  "categoryId": "cat-misc",
+  "description": "ხუთგზიანი ფიტინგი ჰიდროფორისთვის — Pedrollo Kit 5-way. ხარისხიანი აქსესუარი ტუმბოს სისტემის აწყობისა და სტაბილური წნევის შესანარჩუნებლად. მიწოდება საწყობიდან, საჭიროების შემთხვევაში — მონტაჟის კონსულტაცია.",
+  "images": [
+   {
+    "id": "img-gauge-orange-0",
+    "url": "/img/products/gauge-orange.svg",
+    "thumb": "/img/products/gauge-orange.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ხუთგზიანი ფიტინგი ჰიდროფორისთვის Kit 5-way"
+   },
+   {
+    "id": "img-gauge-steel-1",
+    "url": "/img/products/gauge-steel.svg",
+    "thumb": "/img/products/gauge-steel.svg",
+    "width": 800,
+    "height": 800,
+    "alt": "ხუთგზიანი ფიტინგი ჰიდროფორისთვის Kit 5-way"
+   }
+  ],
+  "specs": [
+   {
+    "id": "sp-55-0",
+    "name": "მიერთება",
+    "value": "1\"",
+    "unit": "",
+    "group": "rated"
+   },
+   {
+    "id": "sp-55-1",
+    "name": "მასალა",
+    "value": "სპილენძი",
+    "unit": "",
+    "group": "technical"
+   }
+  ],
+  "availability": "in_stock",
+  "price": 24,
+  "featured": false,
+  "published": true,
+  "createdAt": "2026-08-28T12:00:00.000Z",
+  "updatedAt": "2026-08-28T12:00:00.000Z"
+ }
+]
