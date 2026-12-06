@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SITE_URL } from '@/config';
 import { absoluteUrl } from '@/utils';
+import { BRAND, fullTitle } from '@/seo/shared';
 
 export interface SeoOptions {
   title: string;
@@ -14,7 +15,6 @@ export interface SeoOptions {
   canonicalPath?: string;
 }
 
-const BRAND = 'DM Service Georgia';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string | undefined) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -30,11 +30,13 @@ function setMeta(attr: 'name' | 'property', key: string, content: string | undef
   el.content = content;
 }
 
-function setLink(rel: string, href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+function setLink(rel: string, href: string, hreflang?: string) {
+  const sel = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.head.querySelector<HTMLLinkElement>(sel);
   if (!el) {
     el = document.createElement('link');
     el.rel = rel;
+    if (hreflang) el.hreflang = hreflang;
     document.head.appendChild(el);
   }
   el.href = href;
@@ -45,7 +47,7 @@ export function useSeo(o: SeoOptions): void {
   const { pathname } = useLocation();
   const json = o.jsonLd ? JSON.stringify(o.jsonLd) : '';
   useEffect(() => {
-    const title = o.title.includes(BRAND) ? o.title : `${o.title} | ${BRAND}`;
+    const title = fullTitle(o.title);
     document.title = title;
     const url = `${SITE_URL}${o.canonicalPath ?? pathname}`;
     setMeta('name', 'description', o.description);
@@ -59,6 +61,10 @@ export function useSeo(o: SeoOptions): void {
     setMeta('property', 'og:image', o.image ? absoluteUrl(o.image) : absoluteUrl('/og-image.png'));
     setMeta('name', 'twitter:card', 'summary_large_image');
     setLink('canonical', url);
+    // The site has one real language (Georgian); EN/RU are a visitor-side
+    // translation and are never indexed, so the only alternate is the page itself.
+    setLink('alternate', url, 'ka');
+    setLink('alternate', url, 'x-default');
 
     document.head.querySelectorAll('script[data-seo-jsonld]').forEach((s) => s.remove());
     if (json) {

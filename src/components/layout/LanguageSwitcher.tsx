@@ -55,7 +55,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           aria-pressed={lang === l}
           title={NAME[l]}
           className={cn(
-            'flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-bold transition',
+            'flex items-center gap-1 rounded-md px-1 py-1 text-xs font-bold transition sm:px-1.5',
             lang === l ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900',
           )}
         >

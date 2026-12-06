@@ -23,17 +23,17 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ light, className }: { light?: boolean; className?: string }) {
   const s = useSettings();
   return (
-    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label={`${s.companyName} — მთავარი`}>
+    <Link to="/" className={cn('flex min-w-0 items-center gap-2.5', className)} aria-label={`${s.companyName} — მთავარი`}>
       {s.logoUrl ? (
-        <img src={s.logoUrl} alt={s.companyName} width={160} height={40} className="h-10 w-auto object-contain" />
+        <img src={s.logoUrl} alt={s.companyName} width={160} height={40} className="h-10 w-auto max-w-full object-contain" />
       ) : (
         <>
           <LogoMark className="h-10 w-10 shrink-0" />
-          <span className="leading-tight">
-            <span translate="no" className={cn('notranslate block text-[15px] font-extrabold tracking-tight', light ? 'text-white' : 'text-navy-900')}>
+          <span className="min-w-0 leading-tight">
+            <span translate="no" className={cn('notranslate line-clamp-2 text-[15px] font-extrabold tracking-tight sm:truncate', light ? 'text-white' : 'text-navy-900')}>
               {s.companyName}
             </span>
-            <span className={cn('block text-[11px] font-medium', light ? 'text-navy-200' : 'text-slate-500')}>
+            <span className={cn('hidden truncate text-[11px] font-medium sm:block', light ? 'text-navy-200' : 'text-slate-500')}>
               {s.companyTagline}
             </span>
           </span>

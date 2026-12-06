@@ -38,7 +38,7 @@ export const ProductCard = memo(function ProductCard({ product: p, categoryName,
       </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="mb-1 flex min-w-0 items-center gap-2 text-xs font-medium text-slate-500">
-          <span translate="no" className="notranslate truncate whitespace-nowrap font-semibold uppercase tracking-wide text-aqua-700">{p.brand}</span>
+          <span translate="no" className="notranslate truncate whitespace-nowrap font-semibold uppercase tracking-wide text-navy-600">{p.brand}</span>
           {categoryName && (
             <>
               <span className="hidden text-slate-300 sm:inline">•</span>
@@ -58,7 +58,7 @@ export const ProductCard = memo(function ProductCard({ product: p, categoryName,
           <p className={price ? 'text-lg font-bold text-navy-900' : 'text-sm font-medium text-slate-500'}>
             {price ?? 'ფასი მოთხოვნით'}
           </p>
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-navy-50 text-navy-700 transition group-hover:bg-aqua-500 group-hover:text-navy-950">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-navy-50 text-navy-700 transition group-hover:bg-aqua-400 group-hover:text-navy-950">
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </span>
         </div>

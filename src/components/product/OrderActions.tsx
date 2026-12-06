@@ -17,7 +17,7 @@ export function OrderActions({ name, model, url }: { name: string; model: string
           დარეკვა
         </a>
         <a href={telHref(s.phone)} className="btn-ghost py-3" aria-label={`ტელეფონი ${s.phone}`}>
-          <Phone className="h-4 w-4 text-aqua-600" aria-hidden />
+          <Phone className="h-4 w-4 text-navy-500" aria-hidden />
           <span className="whitespace-nowrap">{s.phone}</span>
         </a>
       </div>

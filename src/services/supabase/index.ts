@@ -141,6 +141,19 @@ async function listAll(prefix = ''): Promise<StoredFile[]> {
   }
 }
 
+/** Every product's images. Paged: the API returns at most 1000 rows per request. */
+async function allProductImages(): Promise<ProductImage[][]> {
+  const sb = await getClient();
+  const out: ProductImage[][] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from('products').select('images').order('id').range(from, from + 999);
+    fail(error);
+    const rows = (data ?? []) as { images: ProductImage[] }[];
+    out.push(...rows.map((r) => r.images ?? []));
+    if (rows.length < 1000) return out;
+  }
+}
+
 async function upload(path: string, blob: Blob): Promise<string> {
   const sb = await getClient();
   const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, {
@@ -390,16 +403,16 @@ export function createSupabaseService(): DataService {
 
       async cleanup() {
         const sb = await getClient();
-        const [files, products, categories, settings] = await Promise.all([
+        const [files, productImages, categories, settings] = await Promise.all([
           listAll(),
-          sb.from('products').select('images'),
+          allProductImages(),
           sb.from('categories').select('image'),
           sb.from('settings').select('data').eq('id', 1).maybeSingle(),
         ]);
-        fail(products.error ?? categories.error ?? settings.error);
+        fail(categories.error ?? settings.error);
         const used = new Set<string>();
-        for (const p of (products.data ?? []) as { images: ProductImage[] }[]) {
-          for (const img of p.images ?? []) [pathOf(img.url), pathOf(img.thumb)].forEach((x) => x && used.add(x));
+        for (const images of productImages) {
+          for (const img of images) [pathOf(img.url), pathOf(img.thumb)].forEach((x) => x && used.add(x));
         }
         for (const c of (categories.data ?? []) as { image: string }[]) {
           const x = pathOf(c.image);

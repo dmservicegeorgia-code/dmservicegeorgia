@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { PAGE_SIZE, ROUTES, SORT_LABELS } from '@/config';
-import { useCategories, useDebounce, useQuery, useSeo } from '@/hooks';
+import { PAGE_SIZE, ROUTES, SITE_URL, SORT_LABELS } from '@/config';
+import { useCategories, useDebounce, useQuery, useSeo, useSettings } from '@/hooks';
+import { breadcrumbLd, categoryMeta, collectionLd, homeMeta, storeLd, websiteLd } from '@/seo/shared';
 import type { Paginated, ProductSort, ProductSummary } from '@/types';
 import { cn } from '@/utils';
 import { EmptyState, Pagination } from '@/components/ui';
@@ -51,24 +52,20 @@ export default function CatalogPage() {
   );
 
   const title = category ? category.name : q ? `ძებნა: „${q}“` : 'ყველა პროდუქცია';
+  const settings = useSettings();
+  const meta = category ? categoryMeta(category) : homeMeta();
   useSeo({
-    title: category ? `${category.name} — ფასები და მოდელები` : 'DM Service Georgia — ტუმბოები, ძრავები, სერვისი ბათუმში',
-    description: category
-      ? `${category.name}: ${category.description}. იხილეთ მოდელები, ტექნიკური მახასიათებლები და შეუკვეთეთ WhatsApp-ით.`
-      : 'ტუმბოები, ჭაბურღილის ძრავები, საკისრები, ელექტრო აღჭურვილობა და სარწყავი სისტემები — სრული კატალოგი ტექნიკური მახასიათებლებით.',
+    title: q ? `ძებნა: „${q}“` : meta.title,
+    description: meta.description,
     image: category?.image,
     noindex: !!q,
     canonicalPath: category ? ROUTES.category(category.slug) : ROUTES.products,
     jsonLd: category
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'პროდუქცია', item: '/' },
-            { '@type': 'ListItem', position: 2, name: category.name },
-          ],
-        }
-      : undefined,
+      ? [
+          collectionLd(category, meta, data?.items ?? [], SITE_URL, ROUTES.product),
+          breadcrumbLd([{ name: 'პროდუქცია', path: ROUTES.products }, { name: category.name, path: ROUTES.category(category.slug) }], SITE_URL),
+        ]
+      : [storeLd(settings, SITE_URL), websiteLd(settings, SITE_URL)],
   });
 
   if (slug && !catLoading && categories && !category) return <NotFoundPage />;
@@ -84,10 +81,10 @@ export default function CatalogPage() {
       <div className="container-x mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
         {/* Sidebar */}
         <aside className="hidden lg:block" aria-label="კატეგორიები">
-          <div className="sticky top-24 space-y-1 rounded-2xl bg-white p-3 shadow-card ring-1 ring-slate-900/5">
+          <div className="sticky top-24 space-y-1 rounded-2xl bg-white/80 p-3 shadow-card ring-1 ring-navy-900/5 backdrop-blur">
             <Link
               to={{ pathname: ROUTES.products, search: q ? `?q=${encodeURIComponent(q)}` : '' }}
-              className={cn('flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold', !slug ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-slate-50')}
+              className={cn('flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold', !slug ? 'bg-navy-800 text-white' : 'text-slate-700 hover:bg-slate-50')}
             >
               ყველა პროდუქცია
             </Link>
@@ -97,11 +94,11 @@ export default function CatalogPage() {
                 to={ROUTES.category(c.slug)}
                 className={cn(
                   'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium',
-                  c.slug === slug ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-slate-50',
+                  c.slug === slug ? 'bg-navy-800 text-white' : 'text-slate-700 hover:bg-slate-50',
                 )}
               >
                 {c.name}
-                <span className={cn('shrink-0 text-xs', c.slug === slug ? 'text-navy-200' : 'text-slate-400')}>{c.productCount}</span>
+                <span className={cn('shrink-0 text-xs', c.slug === slug ? 'text-aqua-300' : 'text-slate-400')}>{c.productCount}</span>
               </Link>
             ))}
           </div>
@@ -110,14 +107,14 @@ export default function CatalogPage() {
         <div className="min-w-0">
           {/* Mobile category chips */}
           <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden" role="navigation" aria-label="კატეგორიები">
-            <Link to={ROUTES.products} className={cn('shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1', !slug ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-slate-700 ring-slate-200')}>
+            <Link to={ROUTES.products} className={cn('shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1', !slug ? 'bg-navy-800 text-white ring-navy-800' : 'bg-white text-slate-700 ring-slate-200')}>
               ყველა
             </Link>
             {categories?.map((c) => (
               <Link
                 key={c.id}
                 to={ROUTES.category(c.slug)}
-                className={cn('shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1', c.slug === slug ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-slate-700 ring-slate-200')}
+                className={cn('shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1', c.slug === slug ? 'bg-navy-800 text-white ring-navy-800' : 'bg-white text-slate-700 ring-slate-200')}
               >
                 {c.name}
               </Link>
@@ -127,7 +124,7 @@ export default function CatalogPage() {
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <h1 className="flex-1 text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
               {title}
-              <span className="ml-2 align-middle text-sm font-medium text-slate-500" aria-live="polite">
+              <span className="ml-2 align-middle text-sm font-medium text-slate-700" aria-live="polite">
                 {data ? `${data.total}` : ''}
               </span>
             </h1>

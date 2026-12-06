@@ -3,7 +3,8 @@ import { ArrowRight, BadgeCheck, Headset, ShieldCheck, Truck } from 'lucide-reac
 import { ROUTES, SITE_URL } from '@/config';
 import { useCategories, useQuery, useSeo } from '@/hooks';
 import type { Product, ProductSummary } from '@/types';
-import { absoluteUrl, formatPrice, truncate } from '@/utils';
+import { formatPrice } from '@/utils';
+import { breadcrumbLd, productLd, productMeta } from '@/seo/shared';
 import { AvailabilityBadge, Breadcrumbs, EmptyState, SectionHeading, Skeleton } from '@/components/ui';
 import { ProductGallery } from '@/components/product/ProductGallery';
 import { SpecTable } from '@/components/product/SpecTable';
@@ -27,12 +28,6 @@ function ProductSkeleton() {
   );
 }
 
-const availabilitySchema: Record<Product['availability'], string> = {
-  in_stock: 'https://schema.org/InStock',
-  on_order: 'https://schema.org/PreOrder',
-  out_of_stock: 'https://schema.org/OutOfStock',
-};
-
 export default function ProductPage() {
   const { slug = '' } = useParams();
   const { data: product, loading, error } = useQuery<Product | null>(`product:${slug}`, (api) => api.products.getBySlug(slug));
@@ -45,51 +40,24 @@ export default function ProductPage() {
   );
 
   const url = `${SITE_URL}${ROUTES.product(slug)}`;
+  const meta = visible ? productMeta(visible) : null;
   useSeo({
-    title: visible ? `${visible.name} ${visible.model}` : 'პროდუქტი',
-    description: visible ? truncate(`${visible.brand} ${visible.model} — ${visible.description}`, 160) : undefined,
+    title: meta?.title ?? 'პროდუქტი',
+    description: meta?.description,
     image: visible?.images[0]?.url,
     type: 'product',
+    canonicalPath: ROUTES.product(slug),
     jsonLd: visible
       ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Product',
-            name: visible.name,
-            model: visible.model,
-            sku: visible.model,
-            brand: { '@type': 'Brand', name: visible.brand },
-            description: visible.description,
-            image: visible.images.map((i) => absoluteUrl(i.url)),
-            category: category?.name,
-            url,
-            additionalProperty: visible.specs.map((s) => ({
-              '@type': 'PropertyValue',
-              name: s.name,
-              value: s.value,
-              ...(s.unit ? { unitText: s.unit } : {}),
-            })),
-            ...(visible.price !== null
-              ? {
-                  offers: {
-                    '@type': 'Offer',
-                    price: visible.price,
-                    priceCurrency: 'GEL',
-                    availability: availabilitySchema[visible.availability],
-                    url,
-                  },
-                }
-              : {}),
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'მთავარი', item: SITE_URL },
-              ...(category ? [{ '@type': 'ListItem', position: 2, name: category.name, item: `${SITE_URL}${ROUTES.category(category.slug)}` }] : []),
-              { '@type': 'ListItem', position: category ? 3 : 2, name: visible.name },
+          productLd(visible, category?.name, SITE_URL, url),
+          breadcrumbLd(
+            [
+              { name: 'პროდუქცია', path: ROUTES.products },
+              ...(category ? [{ name: category.name, path: ROUTES.category(category.slug) }] : []),
+              { name: visible.name, path: ROUTES.product(visible.slug) },
             ],
-          },
+            SITE_URL,
+          ),
         ]
       : undefined,
   });
@@ -118,7 +86,7 @@ export default function ProductPage() {
 
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span translate="no" className="notranslate rounded-full bg-aqua-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-aqua-800">{visible.brand}</span>
+            <span translate="no" className="notranslate rounded-full bg-aqua-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy-800">{visible.brand}</span>
             <AvailabilityBadge value={visible.availability} />
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-[2rem]">{visible.name}</h1>
@@ -127,7 +95,7 @@ export default function ProductPage() {
             {category && (
               <>
                 <span className="mx-2 text-slate-300">|</span>
-                <Link to={ROUTES.category(category.slug)} className="font-medium text-aqua-700 hover:underline">{category.name}</Link>
+                <Link to={ROUTES.category(category.slug)} className="font-medium text-navy-600 hover:underline">{category.name}</Link>
               </>
             )}
           </p>
@@ -168,7 +136,7 @@ export default function ProductPage() {
               const I = Icon as typeof ShieldCheck;
               return (
                 <li key={t as string} className="flex items-center gap-2">
-                  <I className="h-4 w-4 shrink-0 text-aqua-600" aria-hidden />
+                  <I className="h-4 w-4 shrink-0 text-navy-500" aria-hidden />
                   {t as string}
                 </li>
               );

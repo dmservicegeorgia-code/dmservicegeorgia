@@ -1,21 +1,17 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSeo, useSettings } from '@/hooks';
 import { telHref } from '@/utils';
+import { ROUTES, SITE_URL } from '@/config';
+import { breadcrumbLd, contactMeta, storeLd } from '@/seo/shared';
 import { ContactButtons } from '@/components/layout/ContactButtons';
 
 export default function ContactPage() {
   const s = useSettings();
+  const meta = contactMeta(s);
   useSeo({
-    title: 'კონტაქტი',
-    description: `დაგვიკავშირდით: ${s.phone}, ${s.email}. მისამართი: ${s.address}. ${s.workingHours}.`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      name: s.companyName,
-      telephone: s.phone,
-      email: s.email,
-      address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'ბათუმი', addressCountry: 'GE' },
-    },
+    title: meta.title,
+    description: meta.description,
+    jsonLd: [storeLd(s, SITE_URL), breadcrumbLd([{ name: 'პროდუქცია', path: ROUTES.products }, { name: 'კონტაქტი', path: ROUTES.contact }], SITE_URL)],
   });
   const rows = [
     { icon: Phone, value: s.phone, href: telHref(s.phone) },
@@ -29,9 +25,9 @@ export default function ContactPage() {
       <ul className="mt-6 space-y-3">
         {rows.map((r) => (
           <li key={r.value} className="flex items-center gap-3 text-lg">
-            <r.icon className="h-5 w-5 shrink-0 text-aqua-600" aria-hidden />
+            <r.icon className="h-5 w-5 shrink-0 text-navy-500" aria-hidden />
             {r.href ? (
-              <a href={r.href} className="font-semibold text-navy-900 hover:text-aqua-700" {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <a href={r.href} className="font-semibold text-navy-900 hover:text-navy-600" {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 {r.value}
               </a>
             ) : (

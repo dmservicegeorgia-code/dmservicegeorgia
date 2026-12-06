@@ -16,7 +16,7 @@ export default function Dashboard() {
         { label: 'დამალული', value: data.hidden, icon: EyeOff, tone: 'bg-slate-100 text-slate-600' },
         { label: 'რჩეული', value: data.featured, icon: Star, tone: 'bg-amber-50 text-amber-700' },
         { label: 'ამოწურული', value: data.outOfStock, icon: PackageX, tone: 'bg-red-50 text-red-700' },
-        { label: 'კატეგორია', value: data.categories, icon: FolderTree, tone: 'bg-aqua-50 text-aqua-700' },
+        { label: 'კატეგორია', value: data.categories, icon: FolderTree, tone: 'bg-aqua-50 text-navy-600' },
       ]
     : [];
   const max = Math.max(1, ...(data?.byCategory.map((c) => c.count) ?? [1]));
@@ -68,7 +68,7 @@ export default function Dashboard() {
         <Panel
           title="ბოლოს განახლებული"
           actions={
-            <Link to="/admin/products" className="inline-flex items-center gap-1 text-sm font-semibold text-aqua-700">
+            <Link to="/admin/products" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-600">
               ყველა <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           }

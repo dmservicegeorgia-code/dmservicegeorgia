@@ -201,7 +201,7 @@ export default function SettingsPage() {
                 hint={
                   <>
                     ქვეყნის კოდით, „+“-ის გარეშე.{' '}
-                    <a href={whatsappHref(s.whatsapp, 'ტესტი')} target="_blank" rel="noopener noreferrer" className="font-semibold text-aqua-700 underline">
+                    <a href={whatsappHref(s.whatsapp, 'ტესტი')} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-600 underline">
                       შეამოწმეთ ბმული
                     </a>
                   </>

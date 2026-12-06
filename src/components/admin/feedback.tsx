@@ -51,7 +51,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   const tone = {
     success: 'text-emerald-600',
     error: 'text-red-600',
-    info: 'text-aqua-600',
+    info: 'text-navy-500',
   };
 
   return (
@@ -75,7 +75,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
         {dialog && (
           <Modal onClose={() => close(false)} title={dialog.title} size="sm">
             <div className="flex gap-4">
-              <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-full', dialog.danger ? 'bg-red-50 text-red-600' : 'bg-aqua-50 text-aqua-700')}>
+              <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-full', dialog.danger ? 'bg-red-50 text-red-600' : 'bg-aqua-50 text-navy-600')}>
                 <AlertTriangle className="h-5 w-5" aria-hidden />
               </span>
               <p className="pt-2 text-sm text-slate-600">{dialog.text}</p>

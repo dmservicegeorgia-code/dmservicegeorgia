@@ -107,7 +107,7 @@ export interface Crumb {
 export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
   return (
     <nav aria-label="ნავიგაციის ბილიკი" className={cn('text-sm', className)}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-slate-700">
         <li>
           <Link to="/" className="inline-flex items-center gap-1 hover:text-navy-700">
             <Home className="h-3.5 w-3.5" aria-hidden />
@@ -222,7 +222,7 @@ export function SectionHeading({
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         {eyebrow && (
-          <p className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-aqua-700">
+          <p className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-navy-600">
             <span className="h-px w-6 bg-aqua-500" />
             {eyebrow}
           </p>

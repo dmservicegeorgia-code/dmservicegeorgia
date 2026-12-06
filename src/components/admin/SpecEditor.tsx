@@ -97,7 +97,7 @@ export function SpecEditor({ specs, onChange, errors }: { specs: ProductSpec[]; 
                   key={p.name}
                   type="button"
                   onClick={() => add(g.id, p.name, p.unit)}
-                  className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-aqua-50 hover:text-aqua-800"
+                  className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-aqua-50 hover:text-navy-700"
                 >
                   + {p.name}
                 </button>

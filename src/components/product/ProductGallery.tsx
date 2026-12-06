@@ -81,7 +81,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                 aria-current={i === index}
                 className={cn(
                   'block overflow-hidden rounded-xl bg-slate-100 ring-2 transition',
-                  i === index ? 'ring-aqua-500' : 'ring-transparent hover:ring-slate-300',
+                  i === index ? 'ring-navy-500' : 'ring-transparent hover:ring-slate-300',
                 )}
               >
                 <Img src={img.thumb} alt="" width={120} height={120} className="aspect-square w-full object-cover" />

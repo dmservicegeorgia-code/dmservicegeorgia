@@ -266,7 +266,7 @@ export default function ProductsList() {
                               <span className="h-12 w-12 shrink-0 rounded-lg bg-slate-100" />
                             )}
                             <span className="min-w-0">
-                              <span className="block max-w-[280px] truncate font-semibold text-navy-900 hover:text-aqua-700">{p.name}</span>
+                              <span className="block max-w-[280px] truncate font-semibold text-navy-900 hover:text-navy-600">{p.name}</span>
                               <span className="block text-xs text-slate-500">
                                 {p.brand} · {p.model} · {formatDate(p.createdAt)}
                               </span>
@@ -281,7 +281,7 @@ export default function ProductsList() {
                             onChange={(e) => patch(p, { availability: e.target.value as Availability }, 'მარაგის სტატუსი განახლდა')}
                             aria-label="მარაგის სტატუსი"
                             className={cn(
-                              'rounded-lg border-0 py-1.5 pl-2.5 pr-7 text-xs font-semibold ring-1 ring-inset focus:ring-2 focus:ring-aqua-500',
+                              'rounded-lg border-0 py-1.5 pl-2.5 pr-7 text-xs font-semibold ring-1 ring-inset focus:ring-2 focus:ring-navy-500',
                               p.availability === 'in_stock' && 'bg-emerald-50 text-emerald-700 ring-emerald-200',
                               p.availability === 'on_order' && 'bg-amber-50 text-amber-700 ring-amber-200',
                               p.availability === 'out_of_stock' && 'bg-slate-100 text-slate-600 ring-slate-200',

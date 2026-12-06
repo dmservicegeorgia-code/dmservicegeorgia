@@ -1,0 +1,105 @@
+// Automated SEO audit of the production build (run after `npm run build`):
+//   npm run seo:check
+// Fails (exit 1) on any error; prints warnings for things worth a look.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const errors = [];
+const warnings = [];
+const err = (page, msg) => errors.push(`${page}: ${msg}`);
+const warn = (page, msg) => warnings.push(`${page}: ${msg}`);
+
+function htmlFiles(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return f === 'assets' || f === '.vite' ? [] : htmlFiles(p);
+    return f === 'index.html' ? [p] : [];
+  });
+}
+
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const one = (html, re) => html.match(re)?.[1];
+
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+const siteUrl = robots.match(/Sitemap:\s*(\S+)\/sitemap\.xml/)?.[1];
+if (!siteUrl) err('robots.txt', 'no Sitemap line');
+if (!/Disallow: \/admin/.test(robots)) err('robots.txt', '/admin is not disallowed');
+
+const pages = new Map();
+for (const file of htmlFiles(dist)) {
+  const rel = relative(dist, dirname(file)).split('\\').join('/');
+  const path = rel ? `/${rel}` : '/';
+  pages.set(path, readFileSync(file, 'utf8'));
+}
+
+const titles = new Map();
+const descriptions = new Map();
+for (const [path, html] of pages) {
+  const url = `${siteUrl}${path}`;
+  const title = decode(one(html, /<title>([\s\S]*?)<\/title>/) ?? '');
+  const desc = decode(one(html, /<meta name="description" content="([^"]*)"/) ?? '');
+  const canonical = one(html, /<link rel="canonical" href="([^"]*)"/);
+  const lang = one(html, /<html[^>]*\slang="([^"]+)"/);
+  const prerender = one(html, /<div id="prerender">([\s\S]*?)<\/div>\s*(?:<\/body>|<script)/) ?? '';
+
+  if (!title) err(path, 'missing <title>');
+  else if (title.length > 75) warn(path, `long title (${title.length} chars): ${title}`);
+  if (!desc) err(path, 'missing meta description');
+  else if (desc.length < 70 || desc.length > 170) warn(path, `description length ${desc.length}`);
+  if (canonical !== url) err(path, `canonical ${canonical} ≠ ${url}`);
+  if (lang !== 'ka') err(path, `html lang="${lang}"`);
+  if (/noindex/.test(one(html, /<meta name="robots" content="([^"]*)"/) ?? '')) err(path, 'indexable page has noindex');
+  for (const hl of ['ka', 'x-default']) {
+    const href = one(html, new RegExp(`<link rel="alternate" hreflang="${hl}" href="([^"]*)"`));
+    if (href !== url) err(path, `hreflang ${hl} = ${href}`);
+  }
+  if (/translate\.google|goog-te|translate_a/.test(html)) err(path, 'Google Translate markup in static HTML');
+
+  const h1s = prerender.match(/<h1[\s>]/g) ?? [];
+  if (h1s.length !== 1) err(path, `${h1s.length} <h1> in pre-rendered content`);
+  for (const img of prerender.match(/<img [^>]*>/g) ?? []) if (!/\salt="[^"]+"/.test(img)) err(path, 'image without alt');
+
+  // JSON-LD must parse and contain the expected types.
+  const types = [];
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(m[1]);
+      for (const o of [data].flat()) types.push(o['@type']);
+      for (const o of [data].flat()) {
+        if (o['@type'] === 'Product') {
+          if (!o.name || !o.image?.length || !o.brand?.name) err(path, 'Product JSON-LD incomplete');
+          if (o.offers && (o.offers.priceCurrency !== 'GEL' || !(Number(o.offers.price) >= 0))) err(path, 'bad Offer');
+        }
+      }
+    } catch (e) {
+      err(path, `invalid JSON-LD: ${e.message}`);
+    }
+  }
+  const need = path === '/' ? ['Store', 'WebSite'] : path.startsWith('/products/') ? ['Product', 'BreadcrumbList'] : path.startsWith('/category/') ? ['CollectionPage', 'BreadcrumbList'] : ['Store', 'BreadcrumbList'];
+  for (const t of need) if (!types.includes(t)) err(path, `missing ${t} JSON-LD`);
+
+  // Every internal link in the static HTML must point at a real page.
+  for (const m of prerender.matchAll(/<a href="(\/[^"#?]*)"/g)) if (!pages.has(m[1])) err(path, `broken link ${m[1]}`);
+
+  if (titles.has(title)) err(path, `duplicate title with ${titles.get(title)}`);
+  titles.set(title, path);
+  if (descriptions.has(desc)) warn(path, `duplicate description with ${descriptions.get(desc)}`);
+  descriptions.set(desc, path);
+}
+
+// Sitemap ⇔ pages.
+const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+const locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1])));
+for (const path of pages.keys()) if (!locs.has(`${siteUrl}${path}`)) err('sitemap.xml', `missing ${path}`);
+for (const loc of locs) if (!pages.has(loc.slice(siteUrl.length) || '/')) err('sitemap.xml', `unknown URL ${loc}`);
+
+const shell = readFileSync(join(dist, '200.html'), 'utf8');
+if (!/<meta name="robots" content="noindex">/.test(shell)) err('200.html', 'SPA fallback must be noindex');
+
+for (const w of warnings) console.log(`warn  ${w}`);
+for (const e of errors) console.log(`ERROR ${e}`);
+console.log(`\nSEO check: ${pages.size} pages, ${locs.size} sitemap URLs, ${errors.length} errors, ${warnings.length} warnings`);
+process.exit(errors.length ? 1 : 0);

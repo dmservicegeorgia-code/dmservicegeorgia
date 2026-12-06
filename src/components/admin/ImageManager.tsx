@@ -122,7 +122,7 @@ export function ImageManager({ images, onChange, alt }: { images: ProductImage[]
               onDragEnd={() => setDragIndex(null)}
               className={cn(
                 'group relative overflow-hidden rounded-xl bg-slate-100 ring-2 transition',
-                i === 0 ? 'ring-aqua-500' : 'ring-transparent',
+                i === 0 ? 'ring-navy-500' : 'ring-transparent',
                 dragIndex === i && 'opacity-40',
               )}
             >
@@ -203,7 +203,7 @@ export function ImageManager({ images, onChange, alt }: { images: ProductImage[]
           onDrop={onDrop}
           className={cn(
             'flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-8 text-center transition',
-            dragOver ? 'border-aqua-500 bg-aqua-50' : 'border-slate-300 bg-slate-50',
+            dragOver ? 'border-navy-500 bg-aqua-50' : 'border-slate-300 bg-slate-50',
           )}
         >
           <ImagePlus className="h-8 w-8 text-slate-400" aria-hidden />
