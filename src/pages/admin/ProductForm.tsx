@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Copy, ExternalLink, Loader2, Save, Trash2 } from 'lucide-react';
+import { ArrowLeft, Copy, Eye, ExternalLink, Loader2, Save, Star, Trash2 } from 'lucide-react';
 import { AVAILABILITY_LABELS, ROUTES } from '@/config';
 import { useCategories, useQuery } from '@/hooks';
 import { getApi } from '@/services';
@@ -325,9 +325,9 @@ export default function ProductForm() {
                   error={errors.price}
                   placeholder="ცარიელი = „ფასი მოთხოვნით“"
                 />
-                <div className="space-y-4 border-t border-slate-100 pt-4">
-                  <Toggle checked={form.published} onChange={(v) => set('published', v)} label="საიტზე გამოქვეყნება" description="გამორთვისას პროდუქტი დაიმალება" />
-                  <Toggle checked={form.featured} onChange={(v) => set('featured', v)} label="რჩეული პროდუქტი" description="გამოჩნდება მთავარ გვერდზე" />
+                <div className="space-y-2.5 border-t border-slate-100 pt-4">
+                  <Toggle icon={<Eye />} checked={form.published} onChange={(v) => set('published', v)} label="საიტზე გამოქვეყნება" description="გამორთვისას პროდუქტი დაიმალება" />
+                  <Toggle icon={<Star />} checked={form.featured} onChange={(v) => set('featured', v)} label="რჩეული პროდუქტი" description="გამოჩნდება მთავარ გვერდზე" />
                 </div>
               </div>
             </Panel>

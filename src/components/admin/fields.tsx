@@ -82,18 +82,38 @@ export function Toggle({
   label,
   description,
   disabled,
+  icon,
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
   label: string;
   description?: string;
   disabled?: boolean;
+  /** Optional icon shown in a tile on the left (card style). */
+  icon?: ReactNode;
 }) {
   return (
-    <label className={cn('flex cursor-pointer items-start justify-between gap-4', disabled && 'cursor-not-allowed opacity-60')}>
-      <span>
+    <label
+      className={cn(
+        'flex cursor-pointer items-center gap-3 rounded-xl p-3 ring-1 transition-colors',
+        checked ? 'bg-navy-50/70 ring-navy-200' : 'bg-white ring-slate-200 hover:bg-slate-50',
+        disabled && 'cursor-not-allowed opacity-60',
+      )}
+    >
+      {icon && (
+        <span
+          className={cn(
+            'grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors [&>svg]:h-[18px] [&>svg]:w-[18px]',
+            checked ? 'bg-navy-800 text-aqua-400' : 'bg-slate-100 text-slate-400',
+          )}
+          aria-hidden
+        >
+          {icon}
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-slate-800">{label}</span>
-        {description && <span className="block text-xs text-slate-500">{description}</span>}
+        {description && <span className="block text-xs leading-snug text-slate-500">{description}</span>}
       </span>
       <button
         type="button"
@@ -102,9 +122,17 @@ export function Toggle({
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cn('relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors', checked ? 'bg-aqua-500' : 'bg-slate-300')}
+        className={cn(
+          'relative h-6 w-11 shrink-0 overflow-hidden rounded-full transition-colors',
+          checked ? 'bg-navy-700' : 'bg-slate-300',
+        )}
       >
-        <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-[22px]' : 'translate-x-0.5')} />
+        <span
+          className={cn(
+            'absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200',
+            checked ? 'translate-x-5' : 'translate-x-0',
+          )}
+        />
       </button>
     </label>
   );
