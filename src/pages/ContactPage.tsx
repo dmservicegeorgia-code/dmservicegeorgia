@@ -1,6 +1,6 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react';
 import { useSeo, useSettings } from '@/hooks';
-import { telHref } from '@/utils';
+import { phonesOf, telHref } from '@/utils';
 import { ROUTES, SITE_URL } from '@/config';
 import { breadcrumbLd, contactMeta, storeLd } from '@/seo/shared';
 import { ContactButtons } from '@/components/layout/ContactButtons';
@@ -13,8 +13,8 @@ export default function ContactPage() {
     description: meta.description,
     jsonLd: [storeLd(s, SITE_URL), breadcrumbLd([{ name: 'პროდუქცია', path: ROUTES.products }, { name: 'კონტაქტი', path: ROUTES.contact }], SITE_URL)],
   });
-  const rows = [
-    { icon: Phone, value: s.phone, href: telHref(s.phone) },
+  const rows: { icon: LucideIcon; value: string; href?: string }[] = [
+    ...phonesOf(s).map((p) => ({ icon: Phone, value: p, href: telHref(p) })),
     { icon: Mail, value: s.email, href: `mailto:${s.email}` },
     { icon: MapPin, value: s.address, href: s.mapUrl },
     { icon: Clock, value: s.workingHours },

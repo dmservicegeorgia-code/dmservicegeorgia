@@ -23,6 +23,7 @@ function validate(s: SiteSettings): Record<string, string> {
   const e: Record<string, string> = {};
   if (!s.companyName.trim()) e.companyName = 'შეიყვანეთ კომპანიის სახელი';
   if (s.phone.replace(/\D/g, '').length < 9) e.phone = 'ტელეფონის ნომერი არასწორია';
+  if (s.phone2?.trim() && s.phone2.replace(/\D/g, '').length < 9) e.phone2 = 'ტელეფონის ნომერი არასწორია';
   const wa = s.whatsapp.replace(/\D/g, '');
   if (wa.length < 11 || wa.length > 15) e.whatsapp = 'მიუთითეთ საერთაშორისო ფორმატით, მაგ. 995555123456';
   if (s.email && !/^\S+@\S+\.\S+$/.test(s.email)) e.email = 'ელ. ფოსტა არასწორია';
@@ -190,6 +191,7 @@ export default function SettingsPage() {
           <Panel title="საკონტაქტო არხები" description="გამოიყენება საიტის ყველა ღილაკში (დარეკვა, WhatsApp)">
             <div className="space-y-4">
               <TextField label="ტელეფონი" required type="tel" value={s.phone} onChange={(e) => set('phone', e.target.value)} error={errors.phone} placeholder="+995 555 12 34 56" />
+              <TextField label="მეორე ტელეფონი" type="tel" value={s.phone2 ?? ''} onChange={(e) => set('phone2', e.target.value)} error={errors.phone2} placeholder="არასავალდებულო" />
               <TextField
                 label="WhatsApp ნომერი"
                 required

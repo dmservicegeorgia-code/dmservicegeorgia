@@ -46,6 +46,11 @@ export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
+/** The site's phone numbers, main first; empty entries dropped. */
+export function phonesOf(s: { phone: string; phone2?: string }): string[] {
+  return [s.phone, s.phone2 ?? ''].map((p) => p.trim()).filter(Boolean);
+}
+
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }

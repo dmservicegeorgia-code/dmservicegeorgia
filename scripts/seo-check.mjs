@@ -16,7 +16,7 @@ function htmlFiles(dir) {
   return readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) return f === 'assets' || f === '.vite' ? [] : htmlFiles(p);
-    return f === 'index.html' ? [p] : [];
+    return f.endsWith('.html') && f !== '200.html' ? [p] : [];
   });
 }
 
@@ -30,8 +30,9 @@ if (!/Disallow: \/admin/.test(robots)) err('robots.txt', '/admin is not disallow
 
 const pages = new Map();
 for (const file of htmlFiles(dist)) {
-  const rel = relative(dist, dirname(file)).split('\\').join('/');
-  const path = rel ? `/${rel}` : '/';
+  const rel = relative(dist, file).split('\\').join('/');
+  if (rel !== 'index.html' && rel.endsWith('/index.html')) err(rel, 'use <path>.html, not <path>/index.html (avoids trailing-slash redirects)');
+  const path = rel === 'index.html' ? '/' : `/${rel.replace(/\.html$/, '')}`;
   pages.set(path, readFileSync(file, 'utf8'));
 }
 

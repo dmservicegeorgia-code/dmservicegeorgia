@@ -1,0 +1,6 @@
+# Netlify / Cloudflare Pages routing (Vercel uses vercel.json instead).
+/products   /   301
+/about      /   301
+# Pre-rendered pages are real files and are served first; anything else
+# (admin, search URLs, unknown paths) gets the app shell.
+/*          /200.html   200

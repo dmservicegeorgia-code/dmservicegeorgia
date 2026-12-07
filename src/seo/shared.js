@@ -164,17 +164,17 @@ export function storeLd(s, base) {
     currenciesAccepted: 'GEL',
     ...(s.mapUrl ? { hasMap: s.mapUrl } : {}),
     ...(sameAs.length ? { sameAs } : {}),
-    ...(s.whatsapp
-      ? {
-          contactPoint: {
-            '@type': 'ContactPoint',
-            contactType: 'sales',
-            telephone: s.phone,
-            url: `https://wa.me/${s.whatsapp}`,
-            availableLanguage: ['ka', 'ru', 'en'],
-          },
-        }
-      : {}),
+    // Every phone number on the site; WhatsApp is on the main one.
+    contactPoint: [s.phone, s.phone2]
+      .filter((p) => p && p.trim())
+      .map((p, i) => ({
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: p.trim(),
+        areaServed: 'GE',
+        availableLanguage: ['ka', 'ru', 'en'],
+        ...(i === 0 && s.whatsapp ? { url: `https://wa.me/${s.whatsapp}` } : {}),
+      })),
   };
 }
 

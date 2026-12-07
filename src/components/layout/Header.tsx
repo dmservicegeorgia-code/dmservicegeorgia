@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, Phone, X } from 'lucide-react';
 import { ROUTES } from '@/config';
 import { useSettings } from '@/hooks';
-import { cn, telHref } from '@/utils';
+import { cn, phonesOf, telHref } from '@/utils';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
@@ -79,10 +79,12 @@ export function Header() {
               {n.label}
             </NavLink>
           ))}
-          <a href={telHref(s.phone)} className="btn-primary mt-2 w-full py-3">
-            <Phone className="h-4 w-4" aria-hidden />
-            {s.phone}
-          </a>
+          {phonesOf(s).map((p, i) => (
+            <a key={p} href={telHref(p)} className={cn(i === 0 ? 'btn-primary mt-2' : 'btn-ghost', 'notranslate w-full py-3')} translate="no">
+              <Phone className="h-4 w-4" aria-hidden />
+              {p}
+            </a>
+          ))}
         </nav>
       )}
     </header>

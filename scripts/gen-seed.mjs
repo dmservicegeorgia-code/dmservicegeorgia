@@ -313,6 +313,7 @@ const settings = {
   companyTagline: 'ტუმბოები და სამრეწველო აღჭურვილობა',
   logoUrl: '',
   phone: '+995 591 196 612',
+  phone2: '+995 555 377 322',
   whatsapp: '995591196612',
   email: 'dmservicegeorgia@gmail.com',
   address: 'ბათუმი, ბაგრატიონის ქ. N141',

@@ -1,6 +1,6 @@
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { useSettings } from '@/hooks';
-import { telHref } from '@/utils';
+import { phonesOf, telHref } from '@/utils';
 
 export function Footer() {
   const s = useSettings();
@@ -9,10 +9,15 @@ export function Footer() {
       <div className="container-x flex flex-col gap-3 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p className="font-semibold text-white">© {new Date().getFullYear()} {s.companyName}</p>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-6">
-          <a href={telHref(s.phone)} className="inline-flex items-center gap-2 font-semibold text-white">
+          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
             <Phone className="h-4 w-4 text-aqua-400" aria-hidden />
-            {s.phone}
-          </a>
+            {phonesOf(s).map((p, i) => (
+              <span key={p} className="inline-flex items-center gap-2">
+                {i > 0 && <span className="text-navy-400" aria-hidden>·</span>}
+                <a href={telHref(p)} className="notranslate whitespace-nowrap font-semibold text-white hover:text-aqua-300" translate="no">{p}</a>
+              </span>
+            ))}
+          </span>
           <span className="inline-flex items-center gap-2">
             <MapPin className="h-4 w-4 text-aqua-400" aria-hidden />
             {s.address}

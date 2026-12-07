@@ -119,6 +119,10 @@ function buildPages({ products, categories, settings }) {
   const catById = new Map(categories.map((c) => [c.id, c]));
   const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const store = storeLd(settings, SITE_URL);
+  const phoneLinks = [settings.phone, settings.phone2]
+    .filter((p) => p && p.trim())
+    .map((p) => `<a href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p.trim())}</a>`)
+    .join(', ');
   const lastmodOf = (list) => list.reduce((m, p) => ((p.updatedAt ?? p.createdAt) > m ? (p.updatedAt ?? p.createdAt) : m), '').slice(0, 10) || undefined;
   const pages = [];
 
@@ -168,7 +172,7 @@ ${p.images[0] ? `<img src="${esc(p.images[0].url)}" alt="${esc(p.images[0].alt ?
 <p>მწარმოებელი: ${esc(p.brand)} · მოდელი: ${esc(p.model)} · ${esc(AVAIL[p.availability])}${p.price !== null ? ` · ${p.price} ₾` : ''}</p>
 <p>${esc(p.description)}</p>
 ${specs ? `<h2>ტექნიკური მახასიათებლები</h2><table>${specs}</table>` : ''}
-<p>შეკვეთა: <a href="tel:${esc((settings.phone ?? '').replace(/\s/g, ''))}">${esc(settings.phone)}</a></p>
+<p>შეკვეთა: ${phoneLinks}</p>
 ${related.length ? `<h2>მსგავსი პროდუქცია</h2>${productLinks(related)}` : ''}</article>`,
     });
   }
@@ -180,14 +184,14 @@ ${related.length ? `<h2>მსგავსი პროდუქცია</h2>${
     bc: [HOME, { name: service.title, path: '/service' }],
     ld: [store],
     body: `<h1>${esc(service.title)}</h1><p>${esc(service.text)}</p><ul>${service.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-<p><a href="tel:${esc((settings.phone ?? '').replace(/\s/g, ''))}">${esc(settings.phone)}</a></p>`,
+<p>${phoneLinks}</p>`,
   });
   pages.push({
     path: '/contact',
     ...contactMeta(settings),
     bc: [HOME, { name: 'კონტაქტი', path: '/contact' }],
     ld: [store],
-    body: `<h1>კონტაქტი</h1><address>${esc(settings.address)}<br><a href="tel:${esc((settings.phone ?? '').replace(/\s/g, ''))}">${esc(settings.phone)}</a><br><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><br>${esc(settings.workingHours)}</address>`,
+    body: `<h1>კონტაქტი</h1><address>${esc(settings.address)}<br>${phoneLinks}<br><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><br>${esc(settings.workingHours)}</address>`,
   });
   return pages;
 }
@@ -274,7 +278,10 @@ const data = await loadData();
 const pages = buildPages(data);
 
 for (const page of pages) {
-  const file = page.path === '/' ? join(dist, 'index.html') : join(dist, page.path, 'index.html');
+  // `/contact` → contact.html (not contact/index.html): Netlify, Vercel (cleanUrls)
+  // and Cloudflare Pages all serve it at /contact with no trailing-slash redirect,
+  // so the URL Google crawls is exactly the canonical one.
+  const file = page.path === '/' ? join(dist, 'index.html') : join(dist, `${page.path}.html`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, render(template, page));
 }

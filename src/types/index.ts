@@ -96,6 +96,8 @@ export interface SiteSettings {
   companyTagline: string;
   logoUrl: string;
   phone: string;
+  /** Optional second phone number (shown next to the main one). */
+  phone2?: string;
   whatsapp: string;
   email: string;
   address: string;

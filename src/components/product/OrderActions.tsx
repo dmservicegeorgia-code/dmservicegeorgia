@@ -1,9 +1,10 @@
 import { MessageCircle, Phone, PhoneCall } from 'lucide-react';
 import { useSettings } from '@/hooks';
-import { productWhatsappMessage, telHref, whatsappHref } from '@/utils';
+import { phonesOf, productWhatsappMessage, telHref, whatsappHref } from '@/utils';
 
 export function OrderActions({ name, model, url }: { name: string; model: string; url: string }) {
   const s = useSettings();
+  const phones = phonesOf(s);
   const wa = whatsappHref(s.whatsapp, productWhatsappMessage(name, model, url));
   return (
     <div className="space-y-3">
@@ -11,16 +12,28 @@ export function OrderActions({ name, model, url }: { name: string; model: string
         <MessageCircle className="h-5 w-5" aria-hidden />
         შეკვეთა WhatsApp-ით
       </a>
-      <div className="grid grid-cols-2 gap-3">
-        <a href={telHref(s.phone)} className="btn-primary py-3">
-          <PhoneCall className="h-4 w-4" aria-hidden />
-          დარეკვა
-        </a>
-        <a href={telHref(s.phone)} className="btn-ghost py-3" aria-label={`ტელეფონი ${s.phone}`}>
-          <Phone className="h-4 w-4 text-navy-500" aria-hidden />
-          <span className="whitespace-nowrap">{s.phone}</span>
-        </a>
-      </div>
+      {phones.length > 1 ? (
+        // Two numbers: one call button per number.
+        <div className="grid grid-cols-2 gap-3">
+          {phones.map((p, i) => (
+            <a key={p} href={telHref(p)} className={`${i === 0 ? 'btn-primary' : 'btn-ghost'} notranslate px-2 py-3`} translate="no" aria-label={`დარეკვა ${p}`}>
+              <PhoneCall className={`h-4 w-4 shrink-0 ${i === 0 ? '' : 'text-navy-500'}`} aria-hidden />
+              <span className="whitespace-nowrap">{p.replace(/^\+995\s*/, '')}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          <a href={telHref(s.phone)} className="btn-primary py-3">
+            <PhoneCall className="h-4 w-4" aria-hidden />
+            დარეკვა
+          </a>
+          <a href={telHref(s.phone)} className="btn-ghost py-3" aria-label={`ტელეფონი ${s.phone}`}>
+            <Phone className="h-4 w-4 text-navy-500" aria-hidden />
+            <span className="whitespace-nowrap">{s.phone}</span>
+          </a>
+        </div>
+      )}
       <p className="text-center text-xs text-slate-500">{s.workingHours}</p>
     </div>
   );

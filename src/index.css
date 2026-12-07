@@ -25,6 +25,18 @@ html, body { overflow-x: clip; }
   .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent; animation: shimmer 1.4s infinite; }
 }
 @keyframes shimmer { 100% { transform: translateX(100%); } }
+/* WhatsApp button: white rim + soft shadow, one gentle glow every 5 s
+   instead of constant blinking. */
+.wa-float {
+  --wa-base: 0 0 0 3px #fff, 0 10px 28px -6px rgba(15,122,95,.55);
+  box-shadow: var(--wa-base);
+  animation: wa-glow 5s ease-out 2s infinite;
+}
+.wa-float:hover { animation: none; box-shadow: 0 0 0 3px #fff, 0 14px 34px -6px rgba(15,122,95,.7); }
+@keyframes wa-glow {
+  0%, 70% { box-shadow: var(--wa-base), 0 0 0 3px rgba(37,211,102,.45); }
+  90%, 100% { box-shadow: var(--wa-base), 0 0 0 16px rgba(37,211,102,0); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
