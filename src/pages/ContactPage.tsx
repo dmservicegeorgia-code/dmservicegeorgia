@@ -4,24 +4,29 @@ import { phonesOf, telHref } from '@/utils';
 import { ROUTES, SITE_URL } from '@/config';
 import { breadcrumbLd, contactMeta, storeLd } from '@/seo/shared';
 import { ContactButtons } from '@/components/layout/ContactButtons';
+import { tx, useI18n } from '@/i18n';
 
 export default function ContactPage() {
   const s = useSettings();
-  const meta = contactMeta(s);
+  const { t, to, lang } = useI18n();
+  const meta = contactMeta(s, lang);
   useSeo({
     title: meta.title,
     description: meta.description,
-    jsonLd: [storeLd(s, SITE_URL), breadcrumbLd([{ name: 'პროდუქცია', path: ROUTES.products }, { name: 'კონტაქტი', path: ROUTES.contact }], SITE_URL)],
+    jsonLd: [
+      storeLd(s, SITE_URL, lang),
+      breadcrumbLd([{ name: t('products'), path: to(ROUTES.products) }, { name: t('contact'), path: to(ROUTES.contact) }], SITE_URL),
+    ],
   });
   const rows: { icon: LucideIcon; value: string; href?: string }[] = [
     ...phonesOf(s).map((p) => ({ icon: Phone, value: p, href: telHref(p) })),
     { icon: Mail, value: s.email, href: `mailto:${s.email}` },
-    { icon: MapPin, value: s.address, href: s.mapUrl },
-    { icon: Clock, value: s.workingHours },
+    { icon: MapPin, value: tx(s.address, lang), href: s.mapUrl },
+    { icon: Clock, value: tx(s.workingHours, lang) },
   ];
   return (
     <div className="container-x max-w-3xl py-10">
-      <h1 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">კონტაქტი</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{t('contact')}</h1>
       <ul className="mt-6 space-y-3">
         {rows.map((r) => (
           <li key={r.value} className="flex items-center gap-3 text-lg">
@@ -36,7 +41,7 @@ export default function ContactPage() {
           </li>
         ))}
       </ul>
-      <ContactButtons className="mt-8" message="გამარჯობა, მაქვს შეკითხვა." />
+      <ContactButtons className="mt-8" message={t('waContact')} />
     </div>
   );
 }

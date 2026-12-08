@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSettings } from '@/hooks';
 import { cn } from '@/utils';
+import { tx, useI18n } from '@/i18n';
 
 /** DM brand mark — vector redraw of the company logo (indigo, white swooshes, yellow DM). */
 export function LogoMark({ className }: { className?: string }) {
@@ -22,8 +23,9 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ light, className }: { light?: boolean; className?: string }) {
   const s = useSettings();
+  const { to, lang } = useI18n();
   return (
-    <Link to="/" className={cn('flex min-w-0 items-center gap-2.5', className)} aria-label={`${s.companyName} — მთავარი`}>
+    <Link to={to('/')} className={cn('flex min-w-0 items-center gap-2.5', className)}>
       {s.logoUrl ? (
         <img src={s.logoUrl} alt={s.companyName} width={160} height={40} className="h-10 w-auto max-w-full object-contain" />
       ) : (
@@ -34,7 +36,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
               {s.companyName}
             </span>
             <span className={cn('hidden truncate text-[11px] font-medium sm:block', light ? 'text-navy-200' : 'text-slate-500')}>
-              {s.companyTagline}
+              {tx(s.companyTagline, lang)}
             </span>
           </span>
         </>

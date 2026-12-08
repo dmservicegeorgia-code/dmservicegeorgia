@@ -1,9 +1,9 @@
 import { memo, type ImgHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Home, PackageSearch } from 'lucide-react';
-import { AVAILABILITY_LABELS } from '@/config';
 import type { Availability } from '@/types';
 import { cn } from '@/utils';
+import { useI18n } from '@/i18n';
 
 /* ---------- Image ---------- */
 type ImgProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'width' | 'height'> & {
@@ -40,10 +40,11 @@ export function Skeleton({ className }: { className?: string }) {
 
 /* ---------- Spinner ---------- */
 export function Spinner({ className }: { className?: string }) {
+  const { t } = useI18n();
   return (
     <span
       role="status"
-      aria-label="იტვირთება"
+      aria-label={t('loading')}
       className={cn('inline-block h-5 w-5 animate-spin rounded-full border-2 border-current border-r-transparent', className)}
     />
   );
@@ -61,6 +62,7 @@ const dotStyle: Record<Availability, string> = {
   out_of_stock: 'bg-slate-400',
 };
 export function AvailabilityBadge({ value, className }: { value: Availability; className?: string }) {
+  const { t } = useI18n();
   return (
     <span
       className={cn(
@@ -70,7 +72,7 @@ export function AvailabilityBadge({ value, className }: { value: Availability; c
       )}
     >
       <span className={cn('h-1.5 w-1.5 rounded-full', dotStyle[value])} />
-      {AVAILABILITY_LABELS[value]}
+      {t(value)}
     </span>
   );
 }
@@ -105,13 +107,14 @@ export interface Crumb {
   to?: string;
 }
 export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
+  const { t, to } = useI18n();
   return (
-    <nav aria-label="ნავიგაციის ბილიკი" className={cn('text-sm', className)}>
+    <nav aria-label={t('breadcrumb')} className={cn('text-sm', className)}>
       <ol className="flex flex-wrap items-center gap-1.5 text-slate-700">
         <li>
-          <Link to="/" className="inline-flex items-center gap-1 hover:text-navy-700">
+          <Link to={to('/')} className="inline-flex items-center gap-1 hover:text-navy-700">
             <Home className="h-3.5 w-3.5" aria-hidden />
-            <span>პროდუქცია</span>
+            <span>{t('products')}</span>
           </Link>
         </li>
         {items.map((c, i) => (
@@ -157,17 +160,18 @@ export function Pagination({
   onChange: (page: number) => void;
   className?: string;
 }) {
+  const { t } = useI18n();
   if (totalPages <= 1) return null;
   const btn =
     'grid h-10 min-w-10 place-items-center rounded-xl px-3 text-sm font-semibold transition-colors disabled:opacity-40';
   return (
-    <nav aria-label="გვერდები" className={cn('flex items-center justify-center gap-1.5', className)}>
+    <nav aria-label={t('pages')} className={cn('flex items-center justify-center gap-1.5', className)}>
       <button
         type="button"
         className={cn(btn, 'bg-white ring-1 ring-slate-200 hover:bg-slate-50')}
         onClick={() => onChange(page - 1)}
         disabled={page <= 1}
-        aria-label="წინა გვერდი"
+        aria-label={t('prevPage')}
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -196,7 +200,7 @@ export function Pagination({
         className={cn(btn, 'bg-white ring-1 ring-slate-200 hover:bg-slate-50')}
         onClick={() => onChange(page + 1)}
         disabled={page >= totalPages}
-        aria-label="შემდეგი გვერდი"
+        aria-label={t('nextPage')}
       >
         <ChevronRight className="h-4 w-4" />
       </button>

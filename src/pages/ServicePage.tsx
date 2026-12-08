@@ -4,18 +4,25 @@ import { ROUTES, SITE_URL } from '@/config';
 import { breadcrumbLd, serviceMeta, storeLd } from '@/seo/shared';
 import { ContactButtons } from '@/components/layout/ContactButtons';
 import { LogoMark } from '@/components/layout/Logo';
+import { tx, useI18n } from '@/i18n';
 
 /** Icons cycle over the service list (the list itself is edited in the admin). */
 const ICONS: LucideIcon[] = [Wrench, Cog, Settings2, Zap, Droplets, Gauge];
 
 export default function ServicePage() {
   const s = useSettings();
-  const { title, text, items } = s.service;
-  const meta = serviceMeta(s);
+  const { t, to, lang } = useI18n();
+  const title = tx(s.service.title, lang);
+  const text = tx(s.service.text, lang);
+  const items = s.service.items.map((i) => tx(i, lang));
+  const meta = serviceMeta(s, lang);
   useSeo({
     title: meta.title,
     description: meta.description,
-    jsonLd: [storeLd(s, SITE_URL), breadcrumbLd([{ name: 'პროდუქცია', path: ROUTES.products }, { name: title, path: ROUTES.service }], SITE_URL)],
+    jsonLd: [
+      storeLd(s, SITE_URL, lang),
+      breadcrumbLd([{ name: t('products'), path: to(ROUTES.products) }, { name: title, path: to(ROUTES.service) }], SITE_URL),
+    ],
   });
 
   return (
@@ -29,7 +36,7 @@ export default function ServicePage() {
         <div className="relative max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-aqua-500 px-3.5 py-1.5 text-sm font-bold text-navy-950 shadow-sm">
             <Wrench className="h-4 w-4" aria-hidden />
-            სერვისი
+            {t('serviceBadge')}
           </span>
           <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1>
           <div className="mt-4 h-1.5 w-20 rounded-full bg-aqua-500" aria-hidden />
@@ -42,7 +49,7 @@ export default function ServicePage() {
         <section className="mt-10" aria-labelledby="services-heading">
           <h2 id="services-heading" className="flex items-center gap-3 text-xl font-bold text-navy-900 sm:text-2xl">
             <span className="h-7 w-1.5 rounded-full bg-aqua-500" aria-hidden />
-            რას ვაკეთებთ
+            {t('whatWeDo')}
           </h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => {
@@ -72,24 +79,24 @@ export default function ServicePage() {
         <div className="h-1.5 bg-gradient-to-r from-navy-800 via-navy-600 to-aqua-500" aria-hidden />
         <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <h2 className="text-xl font-bold text-navy-900 sm:text-2xl">დაგვიკავშირდით</h2>
-            <p className="mt-1.5 text-slate-700">დაგვირეკეთ ან მოგვწერეთ WhatsApp-ზე: გეტყვით ფასს და ვადას.</p>
+            <h2 className="text-xl font-bold text-navy-900 sm:text-2xl">{t('contactUs')}</h2>
+            <p className="mt-1.5 text-slate-700">{t('contactUsText')}</p>
             <ul className="mt-4 space-y-2 text-sm text-slate-700">
               {s.address && (
                 <li className="flex items-center gap-2.5">
                   <MapPin className="h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                  {s.address}
+                  {tx(s.address, lang)}
                 </li>
               )}
               {s.workingHours && (
                 <li className="flex items-center gap-2.5">
                   <Clock className="h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                  {s.workingHours}
+                  {tx(s.workingHours, lang)}
                 </li>
               )}
             </ul>
           </div>
-          <ContactButtons className="md:max-w-sm md:justify-end" message="გამარჯობა, მაინტერესებს შეკეთება / სერვისი." />
+          <ContactButtons className="md:max-w-sm md:justify-end" message={t('waService')} />
         </div>
       </section>
     </div>

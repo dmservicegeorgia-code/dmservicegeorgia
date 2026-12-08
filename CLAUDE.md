@@ -13,6 +13,7 @@ Georgian. The owner writes in Georgian, so reply in Georgian.
 
 ## Rules
 
+- The public site has three languages with their own URLs: Georgian (no prefix), Russian (`/ru`), English (`/en`). Interface text and translations are in `src/i18n/dict.js`; the admin stays Georgian only.
 - SEO: follow `SEO.md`.
   - All titles, descriptions and JSON-LD come from `src/seo/shared.js`, which both the React pages and the prerender script use.
   - Run `npm run build && npm run seo:check` after touching pages, routes or SEO.

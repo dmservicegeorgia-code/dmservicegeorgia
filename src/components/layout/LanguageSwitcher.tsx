@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/utils';
-import { currentLang, initTranslation, LANGS, setLang, type Lang } from './translate';
+import { LANG_LABEL, LANG_NAME, LANGS, langPath, useI18n, type Lang } from '@/i18n';
 
 /** Small inline SVG flags: emoji flags don't render on Windows. */
 function Flag({ lang }: { lang: Lang }) {
@@ -35,34 +35,30 @@ function Flag({ lang }: { lang: Lang }) {
   );
 }
 
-const LABEL: Record<Lang, string> = { ka: 'GE', en: 'EN', ru: 'RU' };
-const NAME: Record<Lang, string> = { ka: 'ქართული', en: 'English', ru: 'Русский' };
-
+/** Links to the same page in each language (real URLs: /, /ru/…, /en/…). */
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const [lang, setState] = useState<Lang>('ka');
-  useEffect(() => {
-    setState(currentLang());
-    initTranslation();
-  }, []);
-
+  const { lang, path, t } = useI18n();
+  const { search } = useLocation();
   return (
-    <div className={cn('notranslate flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5', className)} translate="no" role="group" aria-label="ენა / Language">
+    <nav className={cn('flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5', className)} aria-label={t('language')}>
       {LANGS.map((l) => (
-        <button
+        <Link
           key={l}
-          type="button"
-          onClick={() => setLang(l)}
-          aria-pressed={lang === l}
-          title={NAME[l]}
+          to={{ pathname: langPath(l, path), search }}
+          hrefLang={l}
+          lang={l}
+          aria-current={lang === l ? 'page' : undefined}
+          title={LANG_NAME[l]}
           className={cn(
             'flex items-center gap-1 rounded-md px-1 py-1 text-xs font-bold transition sm:px-1.5',
-            lang === l ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900',
+            lang === l ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-600 hover:text-navy-900',
           )}
         >
           <Flag lang={l} />
-          <span className="hidden sm:inline">{LABEL[l]}</span>
-        </button>
+          <span className="hidden sm:inline">{LANG_LABEL[l]}</span>
+          <span className="sr-only sm:hidden">{LANG_NAME[l]}</span>
+        </Link>
       ))}
-    </div>
+    </nav>
   );
 }

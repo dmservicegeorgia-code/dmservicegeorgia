@@ -1,6 +1,7 @@
 // Post-build pre-rendering for SEO (no headless browser, no extra deps).
 //
-// For every public route it writes dist/<route>/index.html containing:
+// For every public route, in Georgian (/), Russian (/ru) and English (/en), it
+// writes dist/<route>.html containing:
 //   - a unique <title>, meta description, canonical, Open Graph and JSON-LD
 //   - the page's real text content (h1, breadcrumbs, description, spec table,
 //     product links) as semantic HTML inside #prerender
@@ -31,6 +32,7 @@ import {
   storeLd,
   websiteLd,
 } from '../src/seo/shared.js';
+import { categoryText, langPath, LANGS, OG_LOCALE, productDescription, productName, productSpecs, t, tx } from '../src/i18n/dict.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -118,19 +120,12 @@ function breadcrumbs(items) {
   };
 }
 
-const productLinks = (list) =>
-  `<ul>${list
-    .map((p) => `<li><a href="/products/${esc(p.slug)}">${esc(p.name)} ${esc(p.model)}</a> — ${esc(p.brand)}</li>`)
-    .join('')}</ul>`;
-
-const HOME = { name: 'პროდუქცია', path: '/' };
-const AVAIL = { in_stock: 'მარაგშია', on_order: 'შეკვეთით', out_of_stock: 'ამოიწურა' };
-
 /* ------------------------------ pages ----------------------------- */
+// Every public page is built once per language: Georgian at /, Russian at /ru,
+// English at /en. `base` is the path without the language prefix (for hreflang).
 function buildPages({ products, categories, settings }) {
   const catById = new Map(categories.map((c) => [c.id, c]));
   const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const store = storeLd(settings, SITE_URL);
   const phoneLinks = [settings.phone, settings.phone2]
     .filter((p) => p && p.trim())
     .map((p) => `<a href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p.trim())}</a>`)
@@ -138,73 +133,93 @@ function buildPages({ products, categories, settings }) {
   const lastmodOf = (list) => list.reduce((m, p) => ((p.updatedAt ?? p.createdAt) > m ? (p.updatedAt ?? p.createdAt) : m), '').slice(0, 10) || undefined;
   const pages = [];
 
-  // Homepage = the full catalog: every category and every product link.
-  pages.push({
-    path: '/',
-    ...homeMeta(),
-    ld: [store, websiteLd(settings, SITE_URL)],
-    lastmod: lastmodOf(products),
-    body: `<h1>ყველა პროდუქცია</h1>
-<nav aria-label="კატეგორიები"><ul>${categories.map((c) => `<li><a href="/category/${esc(c.slug)}">${esc(c.name)}</a></li>`).join('')}</ul></nav>
+  for (const lang of LANGS) {
+    const L = (path) => langPath(lang, path);
+    const tt = (key) => t(lang, key);
+    const store = storeLd(settings, SITE_URL, lang);
+    const catOf = (p) => catById.get(p.categoryId);
+    const nameOf = (p) => productName(p, lang, catOf(p)?.slug);
+    const HOME = { name: tt('products'), path: L('/') };
+    const productLinks = (list) =>
+      `<ul>${list
+        .map((p) => `<li><a href="${esc(L(`/products/${p.slug}`))}">${esc(nameOf(p))} ${esc(p.model)}</a> — ${esc(p.brand)}</li>`)
+        .join('')}</ul>`;
+    const page = (base, rest) => pages.push({ lang, base, path: L(base), ...rest });
+
+    // Homepage = the full catalog: every category and every product link.
+    page('/', {
+      ...homeMeta(lang),
+      ld: [store, websiteLd(settings, SITE_URL, lang)],
+      lastmod: lastmodOf(products),
+      lcp: newest[0]?.images[0]?.thumb,
+      body: `<h1>${esc(tt('allProducts'))}</h1>
+<nav aria-label="${esc(tt('categories'))}"><ul>${categories.map((c) => `<li><a href="${esc(L(`/category/${c.slug}`))}">${esc(categoryText(c, lang).name)}</a></li>`).join('')}</ul></nav>
 ${productLinks(newest)}`,
-  });
-
-  for (const c of categories) {
-    const items = newest.filter((p) => p.categoryId === c.id);
-    const meta = categoryMeta(c);
-    pages.push({
-      path: `/category/${c.slug}`,
-      ...meta,
-      image: c.image,
-      lastmod: lastmodOf(items),
-      bc: [HOME, { name: c.name, path: `/category/${c.slug}` }],
-      ld: [collectionLd(c, meta, items, SITE_URL, (slug) => `/products/${slug}`)],
-      body: `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${productLinks(items)}`,
     });
-  }
 
-  for (const p of products) {
-    const c = catById.get(p.categoryId);
-    const url = `${SITE_URL}/products/${p.slug}`;
-    const specs = p.specs
-      .map((s) => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.value)}${s.unit ? ` ${esc(s.unit)}` : ''}</td></tr>`)
-      .join('');
-    const related = products.filter((x) => x.categoryId === p.categoryId && x.id !== p.id).slice(0, 4);
-    pages.push({
-      path: `/products/${p.slug}`,
-      ...productMeta(p),
-      image: p.images[0]?.url,
-      images: p.images,
-      type: 'product',
-      lastmod: (p.updatedAt ?? p.createdAt).slice(0, 10),
-      bc: [HOME, ...(c ? [{ name: c.name, path: `/category/${c.slug}` }] : []), { name: p.name, path: `/products/${p.slug}` }],
-      ld: [productLd(p, c?.name, SITE_URL, url)],
-      body: `<article><h1>${esc(p.name)} ${esc(p.model)}</h1>
-${p.images[0] ? `<img src="${esc(p.images[0].url)}" alt="${esc(p.images[0].alt ?? `${p.name} ${p.model}`)}" width="${p.images[0].width}" height="${p.images[0].height}">` : ''}
-<p>მწარმოებელი: ${esc(p.brand)} · მოდელი: ${esc(p.model)} · ${esc(AVAIL[p.availability])}${p.price !== null ? ` · ${p.price} ₾` : ''}</p>
-<p>${esc(p.description)}</p>
-${specs ? `<h2>ტექნიკური მახასიათებლები</h2><table>${specs}</table>` : ''}
-<p>შეკვეთა: ${phoneLinks}</p>
-${related.length ? `<h2>მსგავსი პროდუქცია</h2>${productLinks(related)}` : ''}</article>`,
-    });
-  }
+    for (const c of categories) {
+      const items = newest.filter((p) => p.categoryId === c.id);
+      const meta = categoryMeta(c, lang);
+      const ct = categoryText(c, lang);
+      page(`/category/${c.slug}`, {
+        ...meta,
+        image: c.image,
+        lastmod: lastmodOf(items),
+        lcp: items[0]?.images[0]?.thumb,
+        bc: [HOME, { name: ct.name, path: L(`/category/${c.slug}`) }],
+        ld: [collectionLd(c, meta, items, SITE_URL, (slug) => `/products/${slug}`, lang)],
+        body: `<h1>${esc(ct.name)}</h1><p>${esc(ct.description)}</p>${productLinks(items)}`,
+      });
+    }
 
-  const service = settings.service ?? { title: 'სერვისი და შეკეთება', text: '', items: [] };
-  pages.push({
-    path: '/service',
-    ...serviceMeta(settings),
-    bc: [HOME, { name: service.title, path: '/service' }],
-    ld: [store],
-    body: `<h1>${esc(service.title)}</h1><p>${esc(service.text)}</p><ul>${service.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+    for (const p of products) {
+      const c = catOf(p);
+      const ct = c ? categoryText(c, lang) : null;
+      const url = `${SITE_URL}${L(`/products/${p.slug}`)}`;
+      const name = nameOf(p);
+      const specs = productSpecs(p.specs, lang)
+        .map((s) => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.value)}${s.unit ? ` ${esc(s.unit)}` : ''}</td></tr>`)
+        .join('');
+      const related = products.filter((x) => x.categoryId === p.categoryId && x.id !== p.id).slice(0, 4);
+      const img = p.images[0];
+      const alt = (lang === 'ka' && img?.alt) || `${name} ${p.model}`;
+      page(`/products/${p.slug}`, {
+        ...productMeta(p, lang, c?.slug),
+        image: img?.url,
+        lcp: img?.url,
+        images: p.images.map((i) => ({ ...i, alt: (lang === 'ka' && i.alt) || `${name} ${p.model}` })),
+        type: 'product',
+        lastmod: (p.updatedAt ?? p.createdAt).slice(0, 10),
+        bc: [HOME, ...(c ? [{ name: ct.name, path: L(`/category/${c.slug}`) }] : []), { name, path: L(`/products/${p.slug}`) }],
+        ld: [productLd(p, ct?.name, SITE_URL, url, lang, c?.slug)],
+        body: `<article><h1>${esc(name)} ${esc(p.model)}</h1>
+${img ? `<img src="${esc(img.url)}" alt="${esc(alt)}" width="${img.width}" height="${img.height}">` : ''}
+<p>${esc(tt('brand'))}: ${esc(p.brand)} · ${esc(tt('model'))}: ${esc(p.model)} · ${esc(tt(p.availability))}${p.price !== null ? ` · ${p.price} ₾` : ''}</p>
+<p>${esc(productDescription(p, lang, c?.slug))}</p>
+${specs ? `<h2>${esc(tt('specs'))}</h2><table>${specs}</table>` : ''}
+<p>${esc(tt('orderWhatsapp'))}: ${phoneLinks}</p>
+${related.length ? `<h2>${esc(tt('related'))}</h2>${productLinks(related)}` : ''}</article>`,
+      });
+    }
+
+    const service = settings.service ?? { title: 'სერვისი და შეკეთება', text: '', items: [] };
+    const serviceTitle = tx(service.title, lang);
+    page('/service', {
+      ...serviceMeta(settings, lang),
+      bc: [HOME, { name: serviceTitle, path: L('/service') }],
+      ld: [store],
+      body: `<h1>${esc(serviceTitle)}</h1><p>${esc(tx(service.text, lang))}</p><h2>${esc(tt('whatWeDo'))}</h2><ul>${service.items
+        .map((i) => `<li>${esc(tx(i, lang))}</li>`)
+        .join('')}</ul>
 <p>${phoneLinks}</p>`,
-  });
-  pages.push({
-    path: '/contact',
-    ...contactMeta(settings),
-    bc: [HOME, { name: 'კონტაქტი', path: '/contact' }],
-    ld: [store],
-    body: `<h1>კონტაქტი</h1><address>${esc(settings.address)}<br>${phoneLinks}<br><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><br>${esc(settings.workingHours)}</address>`,
-  });
+    });
+    page('/contact', {
+      ...contactMeta(settings, lang),
+      bc: [HOME, { name: tt('contact'), path: L('/contact') }],
+      ld: [store],
+      body: `<h1>${esc(tt('contact'))}</h1><address>${esc(tx(settings.address, lang))}<br>${phoneLinks}<br><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><br>${esc(tx(settings.workingHours, lang))}</address>`,
+    });
+  }
   return pages;
 }
 
@@ -237,31 +252,50 @@ const ROUTE_ENTRY = (path) =>
   : null;
 
 /* ------------------------------ render ---------------------------- */
+const GSC = (ENV.VITE_GSC_VERIFICATION ?? '').trim();
+// The catalog data comes from Supabase: open the connection while the JS loads.
+const DATA_ORIGIN = ENV.VITE_DATA_SOURCE === 'supabase' ? (ENV.VITE_SUPABASE_URL ?? '').replace(/\/$/, '') : '';
+const href = (path) => `${SITE_URL}${path}`;
+
 function render(template, page) {
   const title = fullTitle(page.title);
-  const url = `${SITE_URL}${page.path === '/' ? '/' : page.path}`;
+  const url = href(page.path);
   const bc = page.bc ? breadcrumbs(page.bc) : null;
   const ld = [...(page.ld ?? []), ...(bc ? [bc.ld] : [])];
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(page.description)}">`,
     `<meta name="robots" content="index, follow">`,
+    GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : '',
     `<link rel="canonical" href="${esc(url)}">`,
-    `<link rel="alternate" hreflang="ka" href="${esc(url)}">`,
-    `<link rel="alternate" hreflang="x-default" href="${esc(url)}">`,
+    // Reciprocal hreflang: every language version lists all three + x-default (Georgian).
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(href(langPath(l, page.base)))}">`),
+    `<link rel="alternate" hreflang="x-default" href="${esc(href(langPath('ka', page.base)))}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(page.description)}">`,
     `<meta property="og:type" content="${page.type ?? 'website'}">`,
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:site_name" content="${BRAND}">`,
-    `<meta property="og:locale" content="ka_GE">`,
+    `<meta property="og:locale" content="${OG_LOCALE[page.lang]}">`,
+    ...LANGS.filter((l) => l !== page.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`),
     `<meta property="og:image" content="${esc(abs(page.image))}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(page.description)}">`,
+    `<meta name="twitter:image" content="${esc(abs(page.image))}">`,
     ld.length ? jsonLd(ld.length === 1 ? ld[0] : ld) : '',
-    ...preloads(ROUTE_ENTRY(page.path)),
-  ].join('\n    ');
+    DATA_ORIGIN ? `<link rel="preconnect" href="${esc(DATA_ORIGIN)}" crossorigin>` : '',
+    // The first product photo is the Largest Contentful Paint: fetch it right away.
+    page.lcp ? `<link rel="preload" as="image" href="${esc(page.lcp)}" fetchpriority="high">` : '',
+    ...preloads(ROUTE_ENTRY(page.base)),
+  ]
+    .filter(Boolean)
+    .join('\n    ');
 
   return template
+    .replace(/<html lang="[^"]*"/, `<html lang="${page.lang}"`)
+    // RU/EN pages show no Georgian letters: don't force-download the Georgian font subset.
+    .replace(page.lang === 'ka' ? /^$/ : /\s*<link rel="preload" href="\/fonts\/noto-sans-georgian-georgian\.woff2"[^>]*>/, '')
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     .replace('</head>', `    ${head}\n  </head>`)
@@ -272,15 +306,18 @@ function sitemap(pages) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = pages
     .map((p) => {
-      const loc = `${SITE_URL}${p.path}`;
+      // Language alternates (same set as the hreflang tags in the page).
+      const alts = [...LANGS.map((l) => [l, langPath(l, p.base)]), ['x-default', langPath('ka', p.base)]]
+        .map(([l, path]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(href(path))}"/>`)
+        .join('');
       // Image entries help product photos appear in Google Images.
       const imgs = (p.images ?? [])
         .map((i) => `<image:image><image:loc>${esc(abs(i.url))}</image:loc></image:image>`)
         .join('');
-      return `  <url><loc>${esc(loc)}</loc><lastmod>${p.lastmod ?? today}</lastmod>${imgs}</url>`;
+      return `  <url><loc>${esc(href(p.path))}</loc><lastmod>${p.lastmod ?? today}</lastmod>${alts}${imgs}</url>`;
     })
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
 }
 
 /* ------------------------------- main ----------------------------- */

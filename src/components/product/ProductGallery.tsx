@@ -3,8 +3,10 @@ import { ChevronLeft, ChevronRight, ImageOff, X, ZoomIn } from 'lucide-react';
 import type { ProductImage } from '@/types';
 import { cn } from '@/utils';
 import { Img } from '@/components/ui';
+import { useI18n } from '@/i18n';
 
 export function ProductGallery({ images, name }: { images: ProductImage[]; name: string }) {
+  const { t, lang } = useI18n();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const count = images.length;
@@ -43,12 +45,12 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
           type="button"
           onClick={() => setZoom(true)}
           className="block w-full cursor-zoom-in"
-          aria-label="სურათის გადიდება"
+          aria-label={t('enlargeImage')}
         >
           <Img
             key={current.id}
             src={current.url}
-            alt={current.alt || name}
+            alt={(lang === 'ka' && current.alt) || name}
             width={current.width}
             height={current.height}
             priority={index === 0}
@@ -60,10 +62,10 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
         </span>
         {count > 1 && (
           <>
-            <button type="button" className={cn(navBtn, 'left-3')} onClick={() => go(-1)} aria-label="წინა სურათი">
+            <button type="button" className={cn(navBtn, 'left-3')} onClick={() => go(-1)} aria-label={t('prevImage')}>
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" className={cn(navBtn, 'right-3')} onClick={() => go(1)} aria-label="შემდეგი სურათი">
+            <button type="button" className={cn(navBtn, 'right-3')} onClick={() => go(1)} aria-label={t('nextImage')}>
               <ChevronRight className="h-5 w-5" />
             </button>
           </>
@@ -71,13 +73,13 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
       </div>
 
       {count > 1 && (
-        <ul className="mt-3 grid grid-cols-5 gap-2 sm:gap-3" aria-label="სურათები">
+        <ul className="mt-3 grid grid-cols-5 gap-2 sm:gap-3" aria-label={t('images')}>
           {images.map((img, i) => (
             <li key={img.id}>
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`სურათი ${i + 1}`}
+                aria-label={`${t('image')} ${i + 1}`}
                 aria-current={i === index}
                 className={cn(
                   'block overflow-hidden rounded-xl bg-slate-100 ring-2 transition',
@@ -102,14 +104,14 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
           <button
             type="button"
             className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
-            aria-label="დახურვა"
+            aria-label={t('close')}
             onClick={() => setZoom(false)}
           >
             <X className="h-6 w-6" />
           </button>
           <img
             src={current.url}
-            alt={current.alt || name}
+            alt={(lang === 'ka' && current.alt) || name}
             width={current.width}
             height={current.height}
             className="max-h-[88vh] w-auto max-w-full rounded-2xl object-contain"
@@ -124,7 +126,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                   e.stopPropagation();
                   go(-1);
                 }}
-                aria-label="წინა სურათი"
+                aria-label={t('prevImage')}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -135,7 +137,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                   e.stopPropagation();
                   go(1);
                 }}
-                aria-label="შემდეგი სურათი"
+                aria-label={t('nextImage')}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

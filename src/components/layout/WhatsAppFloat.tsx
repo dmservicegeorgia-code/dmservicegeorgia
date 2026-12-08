@@ -1,5 +1,6 @@
 import { useSettings } from '@/hooks';
 import { whatsappHref } from '@/utils';
+import { useI18n } from '@/i18n';
 
 /** Official WhatsApp glyph (24×24). */
 const WA_PATH =
@@ -7,12 +8,13 @@ const WA_PATH =
 
 export function WhatsAppFloat() {
   const s = useSettings();
+  const { t } = useI18n();
   return (
     <a
-      href={whatsappHref(s.whatsapp, 'გამარჯობა, მაინტერესებს თქვენი პროდუქცია.')}
+      href={whatsappHref(s.whatsapp, t('waHello'))}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="მოგვწერეთ WhatsApp-ში"
+      aria-label={t('writeUsWhatsapp')}
       className="wa-float group fixed bottom-5 right-5 z-50 flex items-center rounded-full bg-gradient-to-br from-[#2bd46a] to-[#0f7a5f] p-1 text-white transition-[transform] duration-300 hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
     >
       <span className="grid h-12 w-12 place-items-center">
@@ -21,7 +23,7 @@ export function WhatsAppFloat() {
         </svg>
       </span>
       <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:max-w-[140px] group-hover:pr-4 group-hover:opacity-100 sm:inline">
-        მოგვწერეთ
+        {t('writeUs')}
       </span>
     </a>
   );

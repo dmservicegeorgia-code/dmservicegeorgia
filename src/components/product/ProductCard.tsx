@@ -5,22 +5,26 @@ import { ROUTES } from '@/config';
 import type { ProductSummary } from '@/types';
 import { formatPrice } from '@/utils';
 import { AvailabilityBadge, Img, Skeleton } from '@/components/ui';
+import { productName, useI18n } from '@/i18n';
 
 interface Props {
   product: ProductSummary;
   categoryName?: string;
+  categorySlug?: string;
   priority?: boolean;
 }
 
-export const ProductCard = memo(function ProductCard({ product: p, categoryName, priority }: Props) {
+export const ProductCard = memo(function ProductCard({ product: p, categoryName, categorySlug, priority }: Props) {
+  const { t, to, lang } = useI18n();
   const price = formatPrice(p.price);
+  const name = productName(p, lang, categorySlug);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
       <div className="relative aspect-square overflow-hidden bg-slate-100">
         {p.image ? (
           <Img
             src={p.image.thumb}
-            alt={p.image.alt || `${p.name} ${p.model}`}
+            alt={(lang === 'ka' && p.image.alt) || `${name} ${p.model}`}
             width={400}
             height={400}
             sizes="(min-width:1280px) 280px, (min-width:640px) 33vw, 50vw"
@@ -47,16 +51,16 @@ export const ProductCard = memo(function ProductCard({ product: p, categoryName,
           )}
         </p>
         <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-navy-900">
-          <Link to={ROUTES.product(p.slug)} className="after:absolute after:inset-0 focus:outline-none">
-            {p.name}
+          <Link to={to(ROUTES.product(p.slug))} className="after:absolute after:inset-0 focus:outline-none">
+            {name}
           </Link>
         </h3>
         <p className="mt-1 text-sm text-slate-500">
-          მოდელი: <span className="font-medium text-slate-700">{p.model}</span>
+          {t('model')}: <span className="font-medium text-slate-700">{p.model}</span>
         </p>
         <div className="mt-auto flex items-end justify-between pt-4">
           <p className={price ? 'text-lg font-bold text-navy-900' : 'text-sm font-medium text-slate-500'}>
-            {price ?? 'ფასი მოთხოვნით'}
+            {price ?? t('priceOnRequest')}
           </p>
           <span className="grid h-9 w-9 place-items-center rounded-full bg-navy-50 text-navy-700 transition group-hover:bg-aqua-400 group-hover:text-navy-950">
             <ArrowUpRight className="h-4 w-4" aria-hidden />

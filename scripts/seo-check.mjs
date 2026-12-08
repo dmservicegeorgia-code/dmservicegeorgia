@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { langPath, LANGS, splitLang } from '../src/i18n/dict.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -44,6 +45,7 @@ for (const [path, html] of pages) {
   const desc = decode(one(html, /<meta name="description" content="([^"]*)"/) ?? '');
   const canonical = one(html, /<link rel="canonical" href="([^"]*)"/);
   const lang = one(html, /<html[^>]*\slang="([^"]+)"/);
+  const { lang: urlLang, path: base } = splitLang(path);
   const prerender = one(html, /<div id="prerender">([\s\S]*?)<\/div>\s*(?:<\/body>|<script)/) ?? '';
 
   if (!title) err(path, 'missing <title>');
@@ -51,12 +53,16 @@ for (const [path, html] of pages) {
   if (!desc) err(path, 'missing meta description');
   else if (desc.length < 70 || desc.length > 170) warn(path, `description length ${desc.length}`);
   if (canonical !== url) err(path, `canonical ${canonical} ≠ ${url}`);
-  if (lang !== 'ka') err(path, `html lang="${lang}"`);
+  if (lang !== urlLang) err(path, `html lang="${lang}", URL language ${urlLang}`);
+  if (urlLang !== 'ka' && /[\u10A0-\u10FF]/.test(`${title} ${desc}`)) err(path, 'Georgian text in RU/EN title or description');
   if (/noindex/.test(one(html, /<meta name="robots" content="([^"]*)"/) ?? '')) err(path, 'indexable page has noindex');
-  for (const hl of ['ka', 'x-default']) {
+  // Reciprocal hreflang: all three languages + x-default (Georgian), each an existing page.
+  for (const hl of [...LANGS, 'x-default']) {
     const href = one(html, new RegExp(`<link rel="alternate" hreflang="${hl}" href="([^"]*)"`));
-    if (href !== url) err(path, `hreflang ${hl} = ${href}`);
+    const want = `${siteUrl}${langPath(hl === 'x-default' ? 'ka' : hl, base)}`;
+    if (href !== want) err(path, `hreflang ${hl} = ${href}, expected ${want}`);
   }
+  if (!new RegExp(`<link rel="alternate" hreflang="${urlLang}" href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(html)) err(path, 'hreflang does not include the page itself');
   if (/translate\.google|goog-te|translate_a/.test(html)) err(path, 'Google Translate markup in static HTML');
 
   const h1s = prerender.match(/<h1[\s>]/g) ?? [];
@@ -79,7 +85,8 @@ for (const [path, html] of pages) {
       err(path, `invalid JSON-LD: ${e.message}`);
     }
   }
-  const need = path === '/' ? ['Store', 'WebSite'] : path.startsWith('/products/') ? ['Product', 'BreadcrumbList'] : path.startsWith('/category/') ? ['CollectionPage', 'BreadcrumbList'] : ['Store', 'BreadcrumbList'];
+  const need = base === '/' ? ['Store', 'WebSite'] : base.startsWith('/products/') ? ['Product', 'BreadcrumbList'] : base.startsWith('/category/') ? ['CollectionPage', 'BreadcrumbList'] : ['Store', 'BreadcrumbList'];
+  for (const tw of ['twitter:title', 'twitter:description', 'twitter:image']) if (!html.includes(`<meta name="${tw}"`)) err(path, `missing ${tw}`);
   for (const t of need) if (!types.includes(t)) err(path, `missing ${t} JSON-LD`);
 
   // Every internal link in the static HTML must point at a real page.
@@ -91,9 +98,15 @@ for (const [path, html] of pages) {
   descriptions.set(desc, path);
 }
 
+// Every hreflang target is a real page.
+for (const [path, html] of pages)
+  for (const m of html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g))
+    if (!pages.has(m[1].slice(siteUrl.length) || '/')) err(path, `hreflang target missing: ${m[1]}`);
+
 // Sitemap ⇔ pages.
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 const locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1])));
+if ((sitemap.match(/<xhtml:link /g) ?? []).length !== locs.size * (LANGS.length + 1)) err('sitemap.xml', 'every URL needs ka/ru/en/x-default alternates');
 for (const path of pages.keys()) if (!locs.has(`${siteUrl}${path}`)) err('sitemap.xml', `missing ${path}`);
 for (const loc of locs) if (!pages.has(loc.slice(siteUrl.length) || '/')) err('sitemap.xml', `unknown URL ${loc}`);
 

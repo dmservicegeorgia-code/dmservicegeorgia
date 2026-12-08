@@ -60,10 +60,6 @@ export function whatsappHref(number: string, message?: string): string {
   return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 }
 
-export function productWhatsappMessage(name: string, model: string, url: string): string {
-  return `გამარჯობა, მაინტერესებს აღნიშნული პროდუქტი: ${name}, მოდელი: ${model}. გთხოვთ მომაწოდოთ დამატებითი ინფორმაცია. ${url}`;
-}
-
 export function truncate(text: string, max: number): string {
   return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
