@@ -29,8 +29,8 @@ export default function ServicePage() {
     <div className="container-x max-w-5xl py-8 sm:py-12">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 px-6 py-10 text-white shadow-lift sm:px-10 sm:py-14">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-aqua-400/25 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-navy-400/30 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -right-28 -top-32 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgba(222,222,46,.28),transparent)]" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-36 -left-24 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(129,127,214,.35),transparent)]" aria-hidden />
         <LogoMark className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 rotate-[-8deg] opacity-[0.12] sm:h-72 sm:w-72" />
 
         <div className="relative max-w-2xl">
@@ -57,14 +57,14 @@ export default function ServicePage() {
               return (
                 <li
                   key={item}
-                  className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-navy-100 bg-white/90 p-5 shadow-card backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-navy-300 hover:shadow-lift"
+                  className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-navy-100 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-navy-300 hover:shadow-lift"
                 >
                   <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-aqua-500 transition-transform duration-300 group-hover:scale-x-100" aria-hidden />
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy-700 to-navy-900 text-aqua-400 shadow-sm">
                     <Icon className="h-6 w-6" aria-hidden />
                   </span>
                   <span className="pr-5 pt-0.5 font-semibold leading-snug text-navy-900">{item}</span>
-                  <span className="absolute right-4 top-3 text-xs font-bold text-navy-200" aria-hidden>
+                  <span className="absolute right-4 top-3 text-xs font-bold text-slate-500" aria-hidden>
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </li>
@@ -75,7 +75,7 @@ export default function ServicePage() {
       )}
 
       {/* Contact */}
-      <section className="mt-10 overflow-hidden rounded-3xl border border-navy-100 bg-white/90 shadow-card backdrop-blur">
+      <section className="mt-10 overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-card">
         <div className="h-1.5 bg-gradient-to-r from-navy-800 via-navy-600 to-aqua-500" aria-hidden />
         <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
