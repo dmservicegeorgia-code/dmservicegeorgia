@@ -52,7 +52,19 @@ function loadEnvFiles() {
 }
 // Same env files Vite reads (real environment variables win, e.g. on Vercel).
 const ENV = { ...loadEnvFiles(), ...process.env };
-const SITE_URL = (ENV.VITE_SITE_URL ?? 'https://dmservice.ge').replace(/\/$/, '');
+// Same fallback as vite.config.ts: the Vercel production address until a domain is set.
+const SITE_URL = (
+  ENV.VITE_SITE_URL || (ENV.VERCEL_PROJECT_PRODUCTION_URL ? `https://${ENV.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dmservice.ge')
+).replace(/\/$/, '');
+
+// A Vercel build without the Supabase variables would publish the demo data:
+// stop the build instead, with a message saying what to add.
+if (ENV.VERCEL && !(ENV.VITE_DATA_SOURCE === 'supabase' && ENV.VITE_SUPABASE_URL && ENV.VITE_SUPABASE_ANON_KEY)) {
+  console.error(
+    '\n✖ Vercel → Settings → Environment Variables: add VITE_DATA_SOURCE=supabase, VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then redeploy.\n',
+  );
+  process.exit(1);
+}
 
 async function loadData() {
   const env = ENV;
