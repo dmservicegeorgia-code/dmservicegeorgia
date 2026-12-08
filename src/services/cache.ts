@@ -4,6 +4,8 @@ interface Entry {
   data?: unknown;
   promise?: Promise<unknown>;
   expires: number;
+  /** Came with the page HTML (build time): shown at once, refreshed in the background. */
+  seeded?: boolean;
 }
 
 const store = new Map<string, Entry>();
@@ -34,8 +36,21 @@ export function cachedFetch<T>(key: string, fn: () => Promise<T>, ttl = CACHE_TT
       throw err;
     },
   );
-  store.set(key, { data: hit?.data, promise, expires: 0 });
+  store.set(key, { data: hit?.data, promise, expires: 0, seeded: hit?.seeded });
   return promise;
+}
+
+/**
+ * Data embedded in the pre-rendered HTML (see scripts/prerender.mjs). The first
+ * screen renders from it without waiting for the API (fast LCP on mobile); the
+ * live data is still fetched right away and replaces it.
+ */
+export function seed(entries: Record<string, unknown>): void {
+  for (const [key, data] of Object.entries(entries)) if (!store.has(key)) store.set(key, { data, expires: 0, seeded: true });
+}
+
+export function isSeeded(key: string): boolean {
+  return !!store.get(key)?.seeded;
 }
 
 export function peek<T>(key: string): T | undefined {

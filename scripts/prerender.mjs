@@ -90,7 +90,7 @@ async function loadData() {
       }
     };
     const [products, categories, [settings]] = await Promise.all([
-      getAll('products?select=id,slug,name,model,brand,categoryId:category_id,description,images,specs,availability,price,published,createdAt:created_at,updatedAt:updated_at&published=is.true&order=created_at.desc,id.asc'),
+      getAll('products?select=id,slug,name,model,brand,categoryId:category_id,description,images,specs,availability,price,featured,published,createdAt:created_at,updatedAt:updated_at&published=is.true&order=created_at.desc,id.asc'),
       get('categories?select=id,slug,name,description,image,order:sort_order&order=sort_order.asc'),
       get('settings?select=data&id=eq.1').then((rows) => rows.map((r) => r.data)),
     ]);
@@ -123,9 +123,41 @@ function breadcrumbs(items) {
 /* ------------------------------ pages ----------------------------- */
 // Every public page is built once per language: Georgian at /, Russian at /ru,
 // English at /en. `base` is the path without the language prefix (for hreflang).
+// Same page size and "newest" order as the catalog (src/config PAGE_SIZE, sort=newest).
+const PAGE_SIZE = 12;
+const summary = (p) => ({
+  id: p.id,
+  slug: p.slug,
+  name: p.name,
+  model: p.model,
+  brand: p.brand,
+  categoryId: p.categoryId,
+  image: p.images?.[0] ?? null,
+  availability: p.availability,
+  price: p.price,
+  featured: !!p.featured,
+  published: true,
+  createdAt: p.createdAt,
+});
+const firstPage = (list) => ({
+  items: list.slice(0, PAGE_SIZE).map(summary),
+  total: list.length,
+  page: 1,
+  pageSize: PAGE_SIZE,
+  totalPages: Math.max(1, Math.ceil(list.length / PAGE_SIZE)),
+});
+
 function buildPages({ products, categories, settings }) {
   const catById = new Map(categories.map((c) => [c.id, c]));
-  const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  // First-screen data for the app (keys = useQuery keys in the pages; see src/main.tsx).
+  const countBy = new Map();
+  for (const p of products) countBy.set(p.categoryId, (countBy.get(p.categoryId) ?? 0) + 1);
+  const baseSeed = {
+    settings,
+    categories: categories.map((c) => ({ ...c, productCount: countBy.get(c.id) ?? 0 })),
+  };
+  const listKey = (categoryId) => `products:${JSON.stringify({ c: categoryId, q: '', sort: 'newest', page: 1 })}`;
   const phoneLinks = [settings.phone, settings.phone2]
     .filter((p) => p && p.trim())
     .map((p) => `<a href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p.trim())}</a>`)
@@ -152,6 +184,7 @@ function buildPages({ products, categories, settings }) {
       ld: [store, websiteLd(settings, SITE_URL, lang)],
       lastmod: lastmodOf(products),
       lcp: newest[0]?.images[0]?.thumb,
+      seed: { ...baseSeed, [listKey(undefined)]: firstPage(newest) },
       body: `<h1>${esc(tt('allProducts'))}</h1>
 <nav aria-label="${esc(tt('categories'))}"><ul>${categories.map((c) => `<li><a href="${esc(L(`/category/${c.slug}`))}">${esc(categoryText(c, lang).name)}</a></li>`).join('')}</ul></nav>
 ${productLinks(newest)}`,
@@ -166,6 +199,7 @@ ${productLinks(newest)}`,
         image: c.image,
         lastmod: lastmodOf(items),
         lcp: items[0]?.images[0]?.thumb,
+        seed: { ...baseSeed, [listKey(c.id)]: firstPage(items) },
         bc: [HOME, { name: ct.name, path: L(`/category/${c.slug}`) }],
         ld: [collectionLd(c, meta, items, SITE_URL, (slug) => `/products/${slug}`, lang)],
         body: `<h1>${esc(ct.name)}</h1><p>${esc(ct.description)}</p>${productLinks(items)}`,
@@ -187,6 +221,7 @@ ${productLinks(newest)}`,
         ...productMeta(p, lang, c?.slug),
         image: img?.url,
         lcp: img?.url,
+        seed: { ...baseSeed, [`product:${p.slug}`]: p },
         images: p.images.map((i) => ({ ...i, alt: (lang === 'ka' && i.alt) || `${name} ${p.model}` })),
         type: 'product',
         lastmod: (p.updatedAt ?? p.createdAt).slice(0, 10),
@@ -208,6 +243,7 @@ ${related.length ? `<h2>${esc(tt('related'))}</h2>${productLinks(related)}` : ''
       ...serviceMeta(settings, lang),
       bc: [HOME, { name: serviceTitle, path: L('/service') }],
       ld: [store],
+      seed: baseSeed,
       body: `<h1>${esc(serviceTitle)}</h1><p>${esc(tx(service.text, lang))}</p><h2>${esc(tt('whatWeDo'))}</h2><ul>${service.items
         .map((i) => `<li>${esc(tx(i, lang))}</li>`)
         .join('')}</ul>
@@ -217,6 +253,7 @@ ${related.length ? `<h2>${esc(tt('related'))}</h2>${productLinks(related)}` : ''
       ...contactMeta(settings, lang),
       bc: [HOME, { name: tt('contact'), path: L('/contact') }],
       ld: [store],
+      seed: baseSeed,
       body: `<h1>${esc(tt('contact'))}</h1><address>${esc(tx(settings.address, lang))}<br>${phoneLinks}<br><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><br>${esc(tx(settings.workingHours, lang))}</address>`,
     });
   }
@@ -299,7 +336,8 @@ function render(template, page) {
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="prerender"></div>', `<div id="prerender">${bc ? bc.html : ''}<main>${page.body}</main></div>`);
+    .replace('<div id="prerender"></div>', `<div id="prerender">${bc ? bc.html : ''}<main>${page.body}</main></div>`)
+    .replace('<div id="root"></div>', `<div id="root"></div>${page.seed ? `\n    <script type="application/json" id="seed">${JSON.stringify(page.seed).replace(/</g, '\\u003c')}</script>` : ''}`);
 }
 
 function sitemap(pages) {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { cachedFetch, isFresh, peek, subscribe } from '@/services/cache';
+import { cachedFetch, isFresh, isSeeded, peek, subscribe } from '@/services/cache';
 import { getApi, type DataService } from '@/services';
 import { errorMessage } from '@/utils';
 
@@ -18,7 +18,7 @@ export function useQuery<T>(key: string | null, fetcher: (api: DataService) => P
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
   const [data, setData] = useState<T | undefined>(() => (key ? peek<T>(key) : undefined));
-  const [loading, setLoading] = useState<boolean>(() => !!key && !isFresh(key));
+  const [loading, setLoading] = useState<boolean>(() => !!key && !isFresh(key) && !isSeeded(key));
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
 
@@ -37,14 +37,17 @@ export function useQuery<T>(key: string | null, fetcher: (api: DataService) => P
       setError(null);
       return;
     }
-    setLoading(true);
+    // Seeded data is already on screen: refresh it quietly (no dimming / skeletons),
+    // and if that refresh fails, keep showing it instead of an error.
+    const quiet = isSeeded(key);
+    setLoading(!quiet);
     cachedFetch(key, () => getApi().then((api) => fetcherRef.current(api)))
       .then((d) => {
         if (!alive) return;
         setData(d);
         setError(null);
       })
-      .catch((e: unknown) => alive && setError(errorMessage(e)))
+      .catch((e: unknown) => alive && !quiet && setError(errorMessage(e)))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
