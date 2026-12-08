@@ -7,6 +7,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.dmservicegeorgia.ge"
+        }
+      ],
+      "destination": "https://dmservicegeorgia.ge/:path",
+      "permanent": true
+    },
+    {
       "source": "/products",
       "destination": "/",
       "permanent": true

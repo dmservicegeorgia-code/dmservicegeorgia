@@ -1,6 +1,6 @@
 import type { Availability, ProductSort } from '@/types';
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://dmservice.ge').replace(/\/$/, '');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://dmservicegeorgia.ge').replace(/\/$/, '');
 export const DATA_SOURCE = import.meta.env.VITE_DATA_SOURCE ?? 'mock';
 /** Public project URL + anon key (safe in the browser; RLS enforces access). Never the service key. */
 export const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '');

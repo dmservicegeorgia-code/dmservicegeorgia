@@ -36,7 +36,7 @@ console.log(r.ok ? '✓ კავშირი მუშაობს' : `! კა
 writeFileSync(
   file,
   [
-    `VITE_SITE_URL=${cur.VITE_SITE_URL || 'https://dmservice.ge'}`,
+    `VITE_SITE_URL=${cur.VITE_SITE_URL || 'https://dmservicegeorgia.ge'}`,
     'VITE_DATA_SOURCE=supabase',
     `VITE_SUPABASE_URL=${url}`,
     `VITE_SUPABASE_ANON_KEY=${key}`,

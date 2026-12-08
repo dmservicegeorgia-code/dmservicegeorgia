@@ -54,7 +54,7 @@ function loadEnvFiles() {
 const ENV = { ...loadEnvFiles(), ...process.env };
 // Same fallback as vite.config.ts: the Vercel production address until a domain is set.
 const SITE_URL = (
-  ENV.VITE_SITE_URL || (ENV.VERCEL_PROJECT_PRODUCTION_URL ? `https://${ENV.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dmservice.ge')
+  ENV.VITE_SITE_URL || (ENV.VERCEL_PROJECT_PRODUCTION_URL ? `https://${ENV.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dmservicegeorgia.ge')
 ).replace(/\/$/, '');
 
 // A Vercel build without the Supabase variables would publish the demo data:

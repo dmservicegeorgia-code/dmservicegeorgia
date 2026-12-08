@@ -92,11 +92,21 @@ This changes the site's routes, the admin panel (per-language fields) and the
 database. It was deliberately **not** done, because the owner asked not to change
 the site or the admin. Plan it as a separate project.
 
-## After deployment
+## Domain and after deployment
 
-1. Set `VITE_SITE_URL` to the real domain before building. Canonicals, sitemap
-   and JSON-LD all use it.
+The production domain is **dmservicegeorgia.ge** (Vercel). Until it is
+connected, Vercel builds use the project's own address
+(`VERCEL_PROJECT_PRODUCTION_URL`, i.e. `dmservicegeorgia.vercel.app`), so
+canonicals never point at a domain that does not work yet. Once the domain is
+added in Vercel, that variable becomes the custom domain and the next build
+switches canonicals, sitemap and JSON-LD to it automatically. Setting
+`VITE_SITE_URL=https://dmservicegeorgia.ge` in Vercel does the same explicitly.
+`vercel.json` already redirects `www.dmservicegeorgia.ge` to the bare domain.
+
+1. In Vercel → Settings → Domains, add `dmservicegeorgia.ge` and
+   `www.dmservicegeorgia.ge`, and create the DNS records Vercel shows at the
+   registrar. Then redeploy.
 2. Add the domain to Google Search Console and submit `/sitemap.xml`.
 3. Create or claim the Google Business Profile for the Batumi shop. Use the same
-   name, address and phone as on the site.
+   name, address and phone as on the site, and the domain as its website.
 4. Test a few pages in Google's Rich Results Test.
