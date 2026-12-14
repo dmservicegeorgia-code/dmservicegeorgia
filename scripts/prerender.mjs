@@ -123,41 +123,17 @@ function breadcrumbs(items) {
 /* ------------------------------ pages ----------------------------- */
 // Every public page is built once per language: Georgian at /, Russian at /ru,
 // English at /en. `base` is the path without the language prefix (for hreflang).
-// Same page size and "newest" order as the catalog (src/config PAGE_SIZE, sort=newest).
-const PAGE_SIZE = 12;
-const summary = (p) => ({
-  id: p.id,
-  slug: p.slug,
-  name: p.name,
-  model: p.model,
-  brand: p.brand,
-  categoryId: p.categoryId,
-  image: p.images?.[0] ?? null,
-  availability: p.availability,
-  price: p.price,
-  featured: !!p.featured,
-  published: true,
-  createdAt: p.createdAt,
-});
-const firstPage = (list) => ({
-  items: list.slice(0, PAGE_SIZE).map(summary),
-  total: list.length,
-  page: 1,
-  pageSize: PAGE_SIZE,
-  totalPages: Math.max(1, Math.ceil(list.length / PAGE_SIZE)),
-});
-
 function buildPages({ products, categories, settings }) {
   const catById = new Map(categories.map((c) => [c.id, c]));
   const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   // First-screen data for the app (keys = useQuery keys in the pages; see src/main.tsx).
-  const countBy = new Map();
-  for (const p of products) countBy.set(p.categoryId, (countBy.get(p.categoryId) ?? 0) + 1);
+  // Products and product counts are NOT embedded: they change in the admin
+  // without a rebuild, and stale ones would flash on screen before the live
+  // data replaced them. The app fetches them on load.
   const baseSeed = {
     settings,
-    categories: categories.map((c) => ({ ...c, productCount: countBy.get(c.id) ?? 0 })),
+    categories: categories.map(({ productCount: _n, ...c }) => c),
   };
-  const listKey = (categoryId) => `products:${JSON.stringify({ c: categoryId, q: '', sort: 'newest', page: 1 })}`;
   const phoneLinks = [settings.phone, settings.phone2]
     .filter((p) => p && p.trim())
     .map((p) => `<a href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p.trim())}</a>`)
@@ -184,7 +160,7 @@ function buildPages({ products, categories, settings }) {
       ld: [store, websiteLd(settings, SITE_URL, lang)],
       lastmod: lastmodOf(products),
       lcp: newest[0]?.images[0]?.thumb,
-      seed: { ...baseSeed, [listKey(undefined)]: firstPage(newest) },
+      seed: baseSeed,
       body: `<h1>${esc(tt('allProducts'))}</h1>
 <nav aria-label="${esc(tt('categories'))}"><ul>${categories.map((c) => `<li><a href="${esc(L(`/category/${c.slug}`))}">${esc(categoryText(c, lang).name)}</a></li>`).join('')}</ul></nav>
 ${productLinks(newest)}`,
@@ -199,7 +175,7 @@ ${productLinks(newest)}`,
         image: c.image,
         lastmod: lastmodOf(items),
         lcp: items[0]?.images[0]?.thumb,
-        seed: { ...baseSeed, [listKey(c.id)]: firstPage(items) },
+        seed: baseSeed,
         bc: [HOME, { name: ct.name, path: L(`/category/${c.slug}`) }],
         ld: [collectionLd(c, meta, items, SITE_URL, (slug) => `/products/${slug}`, lang)],
         body: `<h1>${esc(ct.name)}</h1><p>${esc(ct.description)}</p>${productLinks(items)}`,
@@ -221,7 +197,7 @@ ${productLinks(newest)}`,
         ...productMeta(p, lang, c?.slug),
         image: img?.url,
         lcp: img?.url,
-        seed: { ...baseSeed, [`product:${p.slug}`]: p },
+        seed: baseSeed,
         images: p.images.map((i) => ({ ...i, alt: (lang === 'ka' && i.alt) || `${name} ${p.model}` })),
         type: 'product',
         lastmod: (p.updatedAt ?? p.createdAt).slice(0, 10),
