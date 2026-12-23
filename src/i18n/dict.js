@@ -370,16 +370,29 @@ const NAME_RULES = [
   [/^ზედაპირული ვორტექსული ტუმბო$/, 'Поверхностный вихревой насос', 'Surface vortex pump'],
   [/^თვითშემწოვი ტუმბო ჩაშენებული ავტომატიკით$/, 'Самовсасывающий насос со встроенной автоматикой', 'Self-priming pump with built-in controller'],
   [/^ბურთულოვანი საკისარი$/, 'Шариковый подшипник', 'Ball bearing'],
+  [/^საკისარი$/, 'Подшипник', 'Bearing'],
+  [/^საკისრები$/, 'Подшипники', 'Bearings'],
+  [/^ზამბარიანი სალნიკი$/, 'Пружинный сальник', 'Spring mechanical seal'],
+  [/^ზამბარიანი სალნიკები$/, 'Пружинные сальники', 'Spring mechanical seals'],
+  [/^წყლის უკუსარქველი$/, 'Обратный клапан для воды', 'Water check valve'],
+  [/^უკუსარქველი$/, 'Обратный клапан', 'Check valve'],
+  [/^ნიპელი$/, 'Ниппель', 'Pipe nipple'],
 ];
+
+/** Brand/model typed as a placeholder ("#", "-") counts as empty. */
+export const realValue = (v) => (/[\p{L}\p{N}]/u.test(String(v ?? '')) ? String(v).trim() : '');
+
+/** "Name model" without a placeholder model. */
+export const nameWithModel = (name, p) => [name, realValue(p.model)].filter(Boolean).join(' ');
 
 /**
  * Product name in a language (without the model, like the Georgian name).
- * Known phrases are translated; anything else becomes "<category noun> <brand>",
- * so products added later in the admin still get a clean RU/EN name.
+ * Known phrases are translated; a name with no known translation is shown as
+ * written in the admin (Georgian), as the owner asked.
  */
 export function productName(p, lang, categorySlug) {
   if (lang === 'ka') return p.name;
-  const brand = String(p.brand ?? '').trim();
+  const brand = realValue(p.brand);
   let phrase = String(p.name ?? '').trim();
   let withBrand = false;
   if (brand && phrase.toLowerCase().endsWith(brand.toLowerCase())) {
@@ -390,9 +403,8 @@ export function productName(p, lang, categorySlug) {
   for (const rule of NAME_RULES) {
     if (rule[0].test(phrase)) return `${phrase.replace(rule[0], rule[idx])}${withBrand ? ` ${brand}` : ''}`;
   }
-  if (!hasGeorgian(p.name)) return p.name;
-  const noun = CATEGORY_I18N[categorySlug]?.[lang]?.noun ?? '';
-  return [noun, brand].filter(Boolean).join(' ') || p.model;
+  // No translation known: keep the name exactly as the owner wrote it (Georgian).
+  return p.name;
 }
 
 const SPEC_NAMES = {
@@ -507,13 +519,15 @@ export function productSpecs(specs, lang) {
 export function productDescription(p, lang, categorySlug) {
   if (lang === 'ka') return p.description;
   const name = productName(p, lang, categorySlug);
-  const brandInName = p.brand && name.toLowerCase().includes(String(p.brand).toLowerCase());
+  const brand = realValue(p.brand);
+  const brandInName = brand && name.toLowerCase().includes(brand.toLowerCase());
+  const head = `${nameWithModel(name, p)}${brand && !brandInName ? ` (${brand})` : ''}.`;
   const cat = CATEGORY_I18N[categorySlug]?.[lang]?.name;
   const price = p.price !== null && p.price !== undefined ? formatGel(p.price) : null;
   const avail = t(lang, p.availability);
   if (lang === 'ru') {
     return [
-      `${name} ${p.model}${p.brand && !brandInName ? ` (${p.brand})` : ''}.`,
+      head,
       price ? `Цена ${price} с НДС.` : 'Цена по запросу.',
       `${avail}.`,
       'Магазин в Батуми, доставка по всей Грузии. Консультация и заказ — по телефону или в WhatsApp.',
@@ -521,7 +535,7 @@ export function productDescription(p, lang, categorySlug) {
     ].filter(Boolean).join(' ');
   }
   return [
-    `${name} ${p.model}${p.brand && !brandInName ? ` (${p.brand})` : ''}.`,
+    head,
     price ? `Price ${price} incl. VAT.` : 'Price on request.',
     `${avail}.`,
     'Shop in Batumi, delivery across Georgia. Advice and orders by phone or WhatsApp.',

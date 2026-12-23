@@ -77,7 +77,8 @@ for (const [path, html] of pages) {
       for (const o of [data].flat()) types.push(o['@type']);
       for (const o of [data].flat()) {
         if (o['@type'] === 'Product') {
-          if (!o.name || !o.image?.length || !o.brand?.name) err(path, 'Product JSON-LD incomplete');
+          // Brand is optional for Google; products with a placeholder brand ("#") omit it.
+          if (!o.name || !o.image?.length || (o.brand && !o.brand.name)) err(path, 'Product JSON-LD incomplete');
           if (o.offers && (o.offers.priceCurrency !== 'GEL' || !(Number(o.offers.price) >= 0))) err(path, 'bad Offer');
         }
       }

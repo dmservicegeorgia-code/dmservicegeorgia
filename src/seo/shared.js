@@ -9,7 +9,7 @@
 // one primary keyword per page, no keyword stuffing, no hidden text, only
 // cities the business really serves (Batumi + delivery across Georgia).
 
-import { categoryText, formatGel, langPath, productDescription, productName, productSpecs, t, tx } from '../i18n/dict.js';
+import { categoryText, formatGel, langPath, nameWithModel, productDescription, productName, productSpecs, realValue, t, tx } from '../i18n/dict.js';
 
 export const BRAND = 'DM Service Georgia';
 
@@ -237,7 +237,7 @@ export function productMeta(p, lang = 'ka', categorySlug) {
     };
   }
   return {
-    title: `${name} ${p.model} — ${PRICE_WORD[lang]}`,
+    title: `${nameWithModel(name, p)} — ${PRICE_WORD[lang]}`,
     description: truncate(productDescription(p, lang, categorySlug), 165),
   };
 }
@@ -347,7 +347,7 @@ export function collectionLd(c, meta, products, base, productPath, lang = 'ka') 
               '@type': 'ListItem',
               position: i + 1,
               url: join(base, langPath(lang, productPath(p.slug))),
-              name: `${productName(p, lang, c.slug)} ${p.model}`,
+              name: nameWithModel(productName(p, lang, c.slug), p),
             })),
           },
         }
@@ -361,11 +361,9 @@ export function productLd(p, categoryName, base, url, lang = 'ka', categorySlug)
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${url}#product`,
-    name: `${name} ${p.model}`,
-    model: p.model,
-    sku: p.model,
-    mpn: p.model,
-    brand: { '@type': 'Brand', name: p.brand },
+    name: nameWithModel(name, p),
+    ...(realValue(p.model) ? { model: p.model, sku: p.model, mpn: p.model } : {}),
+    ...(realValue(p.brand) ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
     description: productDescription(p, lang, categorySlug),
     image: p.images.map((i) => abs(base, i.url)),
     ...(categoryName ? { category: categoryName } : {}),
